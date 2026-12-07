@@ -1,0 +1,166 @@
+const baseSvgProps = {
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: '1.8',
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+  'aria-hidden': 'true',
+};
+
+export function FieldIcon({ name, className = '' }) {
+  switch (name) {
+    case 'management':
+      return (
+        <svg {...baseSvgProps} className={className}>
+          <path d="M4 20h16" />
+          <rect x="5.5" y="12" width="3" height="8" rx="1" />
+          <rect x="10.5" y="8" width="3" height="12" rx="1" />
+          <rect x="15.5" y="4" width="3" height="16" rx="1" />
+        </svg>
+      );
+    case 'finance':
+      return (
+        <svg {...baseSvgProps} className={className}>
+          <path d="M3 17l6-6 4 4 7-8" />
+          <path d="M15 7h5v5" />
+          <path d="M3 20h18" />
+        </svg>
+      );
+    case 'analytics':
+      return (
+        <svg {...baseSvgProps} className={className}>
+          <rect x="6" y="6" width="12" height="12" rx="2.5" />
+          <rect x="9.5" y="9.5" width="5" height="5" rx="1" />
+          <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" />
+        </svg>
+      );
+    case 'marketing':
+      return (
+        <svg {...baseSvgProps} className={className}>
+          <path d="M4 11v2a2 2 0 0 0 2 2h2l7.5 3.5a1 1 0 0 0 1.5-.9V6.4a1 1 0 0 0-1.5-.9L8 9H6a2 2 0 0 0-2 2z" />
+          <path d="M8 15l1.2 4.2a1 1 0 0 0 1 .8h1.2" />
+          <path d="M19.5 9.5a3.5 3.5 0 0 1 0 5" />
+        </svg>
+      );
+    case 'technology':
+    default:
+      return (
+        <svg {...baseSvgProps} className={className}>
+          <path d="M7.5 18.5h9.5a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.2 9.4 3.8 3.8 0 0 0 7.5 18.5z" />
+        </svg>
+      );
+  }
+}
+
+export function SearchIcon({ className = '' }) {
+  return (
+    <svg {...baseSvgProps} className={className}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="M20 20l-3.6-3.6" />
+    </svg>
+  );
+}
+
+export function CloseIcon({ className = '' }) {
+  return (
+    <svg {...baseSvgProps} className={className}>
+      <path d="M18 6L6 18M6 6l12 12" />
+    </svg>
+  );
+}
+
+export function LaptopIcon({ className = '' }) {
+  return (
+    <svg {...baseSvgProps} className={className}>
+      <rect x="4" y="5" width="16" height="11" rx="2" />
+      <path d="M2 19h20" />
+    </svg>
+  );
+}
+
+export function GradCapIcon({ className = '' }) {
+  return (
+    <svg {...baseSvgProps} className={className}>
+      <path d="M2.5 9.5L12 5l9.5 4.5L12 14 2.5 9.5z" />
+      <path d="M6.5 11.5v4.5c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.5" />
+      <path d="M21 10v5" />
+    </svg>
+  );
+}
+
+export function ChevronDownIcon({ className = '' }) {
+  return (
+    <svg {...baseSvgProps} className={className}>
+      <path d="M6 9l6 6 6-6" />
+    </svg>
+  );
+}
+
+export function EmiCardIcon({ className = '' }) {
+  return (
+    <svg {...baseSvgProps} className={className}>
+      <rect x="2.5" y="5.5" width="19" height="13" rx="2.5" />
+      <path d="M2.5 10h19" />
+      <path d="M7 14.5h4" />
+    </svg>
+  );
+}
+
+export function FormatSwitchIcon({ className = '' }) {
+  return (
+    <svg {...baseSvgProps} className={className}>
+      <rect x="3" y="4.5" width="13" height="9.5" rx="2" />
+      <path d="M7 17h5" />
+      <rect x="15" y="10.5" width="6" height="9.5" rx="1.5" />
+    </svg>
+  );
+}
+
+export function MentorIcon({ className = '' }) {
+  return (
+    <svg {...baseSvgProps} className={className}>
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3.5 19a5.5 5.5 0 0 1 11 0" />
+      <circle cx="16.8" cy="9.2" r="2.4" />
+      <path d="M16.5 14a4.3 4.3 0 0 1 4 4.5" />
+    </svg>
+  );
+}
+
+export function DownloadIcon({ className = '' }) {
+  return (
+    <svg {...baseSvgProps} className={className}>
+      <path d="M12 4v11" />
+      <path d="M7.5 11.5L12 16l4.5-4.5" />
+      <path d="M4 19.5h16" />
+    </svg>
+  );
+}
+
+export function ArrowRightIcon({ className = '' }) {
+  return (
+    <svg {...baseSvgProps} className={className}>
+      <path d="M5 12h14" />
+      <path d="M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+export function CheckIcon({ className = '' }) {
+  return (
+    <svg {...baseSvgProps} className={className}>
+      <path d="M5 12.5l4.2 4.2L19 7" />
+    </svg>
+  );
+}
+
+export function EmptyFilterIcon({ className = '' }) {
+  return (
+    <svg {...baseSvgProps} className={className}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="M20 20l-3.6-3.6" />
+      <path d="M8.5 11h5" />
+    </svg>
+  );
+}

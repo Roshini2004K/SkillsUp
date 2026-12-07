@@ -1,0 +1,513 @@
+/* "Your Journey Starts Here" – Ascending Steps component */
+section.js-sec {
+  --bg: #ffffff;
+  --bg2: #f4f1fa;
+  --cream: #fafafc;
+  --ink: #1b1450;
+  --muted: #4f4468;
+  --line: #f6dfcf;
+  --p: #5b2bd6;
+  --s: #e8863f;
+  --c1: #5b2bd6;
+  --c2: #e8863f;
+  --c3: #4a22c0;
+  --c4: #1b1450;
+  --b2-bg: #ffc6a0;
+  --shadow: rgba(150, 80, 30, 0.16);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  padding: clamp(44px, 5vw, 56px) 0;
+  scroll-margin-top: 66px;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.js-sec *,
+.js-sec *::before,
+.js-sec *::after {
+  box-sizing: border-box;
+}
+
+.js-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- Header ---------- */
+.js-header {
+  max-width: 780px;
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+.js-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: var(--bg2);
+  border: 1px solid #e4dcf7;
+  color: var(--p);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.js-sec h1.js-heading {
+  margin: 18px 0 16px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(34px, 4.6vw, 58px);
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.js-desc {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.58;
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+/* ---------- Stage, SVG dotted path & nodes ---------- */
+.js-stage {
+  position: relative;
+}
+
+.js-path-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+
+.js-path-base {
+  fill: none;
+  stroke: #dcd4f5;
+  stroke-width: 3;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+}
+
+.js-path-progress {
+  fill: none;
+  stroke: var(--p);
+  stroke-width: 3.5;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+}
+
+.js-path-reveal {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 22;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.2s cubic-bezier(0.25, 0.85, 0.35, 1) 520ms;
+}
+
+.js-sec.is-visible .js-path-reveal {
+  stroke-dashoffset: 0;
+}
+
+.js-nodes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.js-node-anchor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+}
+
+.js-node {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  box-shadow: 0 10px 22px -6px rgba(27, 20, 80, 0.28);
+  display: grid;
+  place-items: center;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  transform: scale(0);
+  opacity: 0;
+  transition:
+    transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--node-delay, 700ms),
+    opacity 260ms ease var(--node-delay, 700ms);
+}
+
+/* Ensure WCAG AA contrast on orange step-2 node */
+.js-node--step-2 {
+  color: var(--ink);
+}
+
+.js-sec.is-visible .js-node {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.js-goal-pill {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) scale(0.8);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e4dcf7;
+  box-shadow: 0 8px 18px -6px rgba(27, 20, 80, 0.2);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--node-delay, 2500ms) + 120ms),
+    opacity 300ms ease calc(var(--node-delay, 2500ms) + 120ms);
+}
+
+.js-sec.is-visible .js-goal-pill {
+  transform: translateY(-50%) scale(1);
+  opacity: 1;
+}
+
+/* ---------- 4-column bottom-aligned ascending grid ---------- */
+.js-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+  padding-top: 96px;
+}
+
+.js-block {
+  position: relative;
+  min-height: var(--step-h, 310px);
+  padding: 20px 19px 22px;
+  border-radius: 26px 26px 0 0;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  box-shadow: 0 14px 32px -14px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  outline: none;
+  transition:
+    transform 320ms var(--ease),
+    box-shadow 320ms var(--ease);
+}
+
+.js-block:hover,
+.js-block:focus-within {
+  transform: translateY(-10px);
+  box-shadow: 0 24px 44px -16px rgba(27, 20, 80, 0.24);
+}
+
+.js-block:focus-visible {
+  outline: 3px solid var(--p);
+  outline-offset: 3px;
+}
+
+.js-icon-tile {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 13px;
+  flex: none;
+  transition: transform 320ms var(--ease);
+}
+
+.js-icon-tile svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.js-block:hover .js-icon-tile,
+.js-block:focus-within .js-icon-tile {
+  transform: rotate(-8deg) scale(1.12);
+}
+
+.js-step-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.js-sec h3.js-block-title {
+  margin: 0 0 8px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+
+.js-block-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.44;
+}
+
+/* Block 1: #F4F1FA, dark text, violet icon */
+.js-block--step-1 {
+  background: var(--bg2);
+  border-color: #e4ddf5;
+  color: var(--ink);
+}
+
+.js-block--step-1 .js-icon-tile {
+  background: #ffffff;
+  color: var(--p);
+  box-shadow: 0 8px 18px -8px rgba(91, 43, 214, 0.28);
+}
+
+.js-block--step-1 .js-step-label {
+  color: var(--p);
+}
+
+.js-block--step-1 .js-block-title {
+  color: var(--ink);
+}
+
+.js-block--step-1 .js-block-desc {
+  color: var(--muted);
+}
+
+/* Block 2: #FFC6A0, dark text, deep violet icon */
+.js-block--step-2 {
+  background: var(--b2-bg);
+  border-color: #f3b489;
+  color: var(--ink);
+}
+
+.js-block--step-2 .js-icon-tile {
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--c3);
+}
+
+.js-block--step-2 .js-step-label {
+  color: var(--c3);
+}
+
+.js-block--step-2 .js-block-title {
+  color: var(--ink);
+}
+
+.js-block--step-2 .js-block-desc {
+  color: #382c54;
+}
+
+/* Block 3: #5B2BD6, white text */
+.js-block--step-3 {
+  background: var(--p);
+  border-color: #4c22b8;
+  color: #ffffff;
+}
+
+.js-block--step-3 .js-icon-tile {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.js-block--step-3 .js-step-label {
+  color: #e9dfff;
+}
+
+.js-block--step-3 .js-block-title {
+  color: #ffffff;
+}
+
+.js-block--step-3 .js-block-desc {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Block 4: #1B1450, light text, orange icon */
+.js-block--step-4 {
+  background: var(--ink);
+  border-color: #2c236e;
+  color: #ffffff;
+}
+
+.js-block--step-4 .js-icon-tile {
+  background: rgba(232, 134, 63, 0.2);
+  color: var(--s);
+}
+
+.js-block--step-4 .js-step-label {
+  color: #f6b07a;
+}
+
+.js-block--step-4 .js-block-title {
+  color: #ffffff;
+}
+
+.js-block--step-4 .js-block-desc {
+  color: #dcd7f4;
+}
+
+/* 6px solid #1B1450 base line running under all four blocks */
+.js-baseline {
+  position: relative;
+  z-index: 2;
+  height: 6px;
+  width: 100%;
+  background: var(--ink);
+  border-radius: 999px;
+}
+
+/* ---------- Entrance animations ---------- */
+.js-fade {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 620ms var(--ease) var(--js-d, 0ms),
+    transform 620ms var(--ease) var(--js-d, 0ms);
+}
+
+.js-sec.is-visible .js-fade {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-sec:not(.is-visible) .js-block {
+  clip-path: inset(100% 0 0 0);
+  opacity: 0;
+}
+
+.js-sec.is-visible .js-block {
+  animation: js-block-rise 0.9s var(--ease) var(--step-delay, 240ms) backwards;
+}
+
+@keyframes js-block-rise {
+  from {
+    clip-path: inset(100% 0 0 0);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+/* ---------- Tablet (<= 980px): 2 columns, hide path & nodes ---------- */
+@media (max-width: 980px) {
+  .js-path-svg,
+  .js-nodes,
+  .js-baseline {
+    display: none;
+  }
+
+  .js-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding-top: 0;
+    align-items: stretch;
+  }
+
+  .js-block {
+    min-height: auto;
+    border-radius: 22px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .js-block--step-1 {
+    border-bottom-color: #e4ddf5;
+  }
+
+  .js-block--step-2 {
+    border-bottom-color: #f3b489;
+  }
+
+  .js-block--step-3 {
+    border-bottom-color: #4c22b8;
+  }
+
+  .js-block--step-4 {
+    border-bottom-color: #2c236e;
+  }
+}
+
+/* ---------- Mobile (<= 640px): 1 column ---------- */
+@media (max-width: 640px) {
+  section.js-sec {
+    padding: 56px 0;
+  }
+
+  .js-desc {
+    font-size: 16.5px;
+  }
+
+  .js-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .js-block {
+    padding: 22px 20px;
+  }
+}
+
+/* ---------- Reduced motion: show immediately, no motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .js-sec *,
+  .js-sec *::before,
+  .js-sec *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js-fade,
+  .js-sec:not(.is-visible) .js-block,
+  .js-block {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .js-path-reveal {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .js-node {
+    transform: scale(1) !important;
+    opacity: 1 !important;
+  }
+
+  .js-goal-pill {
+    transform: translateY(-50%) scale(1) !important;
+    opacity: 1 !important;
+  }
+
+  .js-block:hover,
+  .js-block:focus-within,
+  .js-block:hover .js-icon-tile,
+  .js-block:focus-within .js-icon-tile {
+    transform: none !important;
+  }
+}
