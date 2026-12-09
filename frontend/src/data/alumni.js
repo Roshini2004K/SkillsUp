@@ -7,7 +7,7 @@ export const ALUMNI_HEADER = {
   eyebrow: 'Alumni stories',
   title: 'Graduates advancing across industries',
   subtitle:
-    'Hear how working professionals balanced evening classes with career milestones. Names and stories below are sample content.',
+    'Illustrative learner profiles showing how professionals balance evening study with career planning. All profiles, names and outcomes below are fictional sample previews.',
 };
 
 export const ALUMNI_STORIES = [
@@ -20,7 +20,7 @@ export const ALUMNI_STORIES = [
     alt: 'Portrait of Priya S., sample Online MBA alumnus',
     initials: 'PS',
     tone: 'violet',
-    badge: 'Verified alumni · Sample',
+    badge: 'Sample story · Unverified',
     quote:
       'The live evening classes fit cleanly around my shift schedule. I stepped into a regional operations role before my final term wrapped up.',
     outcome: 'Promoted to Operations Manager · Sample',
@@ -34,7 +34,7 @@ export const ALUMNI_STORIES = [
     alt: 'Portrait of Daniel M., sample MBA Analytics alumnus',
     initials: 'DM',
     tone: 'blue',
-    badge: 'Verified alumni · Sample',
+    badge: 'Sample story · Unverified',
     quote:
       'My capstone project gave me an end-to-end analytics case study I could walk hiring panels through with complete confidence.',
     outcome: 'Transitioned into Analytics · Sample',
@@ -49,7 +49,7 @@ export const ALUMNI_STORIES = [
     alt: 'Portrait of Aisha H., sample PG Diploma alumnus',
     initials: 'AH',
     tone: 'navy',
-    badge: 'Verified alumni · Sample',
+    badge: 'Sample story · Unverified',
     quote:
       'Transparent tuition, 0% monthly instalments, and responsive academic advisors made enrolling the easiest career decision I have made.',
     outcome: 'Expanded to UK Team Lead · Sample',

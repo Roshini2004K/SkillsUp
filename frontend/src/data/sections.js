@@ -1,4 +1,10 @@
-export const TRUST_ACCREDITATIONS = ['UGC', 'AICTE', 'NAAC A+', 'WES', 'AACSB'];
+export const TRUST_ACCREDITATIONS = [
+  '5 Partner Tracks (Sample)',
+  'Online & Optional Hybrid',
+  '0% EMI Estimator',
+  'Applied Capstones',
+  'Registry (TBC)',
+];
 
 export const WHY_ITEMS = [
   {

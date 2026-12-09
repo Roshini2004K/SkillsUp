@@ -2,10 +2,10 @@
 // Replace with audited university outcome metrics before production launch.
 
 export const STATS_HEADER = {
-  eyebrow: 'Program highlights',
-  title: 'Measured outcomes across every cohort',
-  subtitle: 'Key learner and career indicators drawn from sample alumni surveys.',
-  sampleNote: 'Sample metrics shown for illustration.',
+  eyebrow: 'Program highlights (Sample)',
+  title: 'Illustrative cohort indicators across tracks',
+  subtitle: 'Sample metrics showing prospective cohort structure; awaiting audited university reporting.',
+  sampleNote: 'Sample placeholder indicators — not audited placement or survey statistics.',
 };
 
 export const PROGRAM_STATS = [

@@ -118,8 +118,12 @@ export default function ProgramsSection({
                     <br />
                     <span className="emi2">or {formatINR(p.fee / p.months)}/mo at 0% EMI</span>
                   </span>
-                  <RippleLink className="card-apply" rippleTone="brand" href="#apply">
-                    Apply now →
+                  <RippleLink
+                    className="card-apply"
+                    rippleTone="brand"
+                    href={`/apply?course=${encodeURIComponent(p.slug)}`}
+                  >
+                    Apply Now →
                   </RippleLink>
                 </div>
               </article>

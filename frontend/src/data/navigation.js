@@ -1,57 +1,128 @@
-// Primary and secondary navigation links for Header & SearchOverlay.
-// Every anchor target corresponds to a real section ID in the DOM.
+// Primary and secondary navigation links for Header, Footer & SearchOverlay.
+// Every link resolves to a real React Router page.
 
 export const PRIMARY_NAV_LINKS = [
-  { label: 'Admissions', href: '#admissions', sectionId: 'admissions' },
-  { label: 'Fees', href: '#fees', sectionId: 'fees' },
-  { label: 'Contact', href: '#apply', sectionId: 'apply' },
+  { label: 'Home', href: '/', end: true },
+  { label: 'Our Programs', href: '/courses', matchPrefix: '/courses', isPrograms: true },
+  { label: 'Admissions', href: '/admissions', matchPrefix: '/admissions' },
+  { label: 'About Us', href: '/about', matchPrefix: '/about' },
+  { label: 'Contact', href: '/contact', matchPrefix: '/contact' },
 ];
 
-export const MORE_NAV_ITEMS = [
+export const EXPLORE_NAV_ITEMS = [
   {
-    href: '#learning',
-    sectionId: 'learning',
-    title: 'Learning experience',
-    subtitle: 'How classes and support work',
-    icon: 'book',
-  },
-  {
-    href: '#alumni',
-    sectionId: 'alumni',
-    title: 'Careers and alumni',
-    subtitle: 'Outcomes and success stories',
-    icon: 'briefcase',
-  },
-  {
-    href: '#about',
-    sectionId: 'about',
-    title: 'About and accreditation',
-    subtitle: 'Degree validity and recognition',
+    href: '/eligibility',
+    title: 'Eligibility',
+    subtitle: 'MBA & PG Diploma requirements',
     icon: 'shield',
   },
   {
-    href: '#faq',
-    sectionId: 'faq',
-    title: 'FAQ',
-    subtitle: 'Answers to common questions',
+    href: '/fees',
+    title: 'Fee Information',
+    subtitle: 'Country-based tuition & EMI plans',
+    icon: 'briefcase',
+  },
+  {
+    href: '/stories',
+    title: 'Student Stories',
+    subtitle: 'Alumni career transitions & outcomes',
+    icon: 'book',
+  },
+  {
+    href: '/faq',
+    title: 'FAQs',
+    subtitle: 'Answers on admissions & Smart Campus',
     icon: 'help',
+  },
+  {
+    href: '/privacy',
+    title: 'Privacy Policy',
+    subtitle: 'Demo storage & data handling notice',
+    icon: 'shield',
+  },
+  {
+    href: '/terms',
+    title: 'Terms & Conditions',
+    subtitle: 'Programme policies & enrolment rules',
+    icon: 'book',
+  },
+  {
+    href: '/faculty-info',
+    title: 'Faculty & Advisors',
+    subtitle: 'Academic mentors & programme leads',
+    icon: 'shield',
+  },
+  {
+    href: '/degree',
+    title: 'Degree Validity',
+    subtitle: 'Accreditation & university recognition',
+    icon: 'book',
+  },
+  {
+    href: '/program',
+    title: 'Program Overview',
+    subtitle: 'Online & hybrid learning structure',
+    icon: 'chart',
+  },
+  {
+    href: '/universities',
+    title: 'Universities & Partners',
+    subtitle: 'Partner institutions & tracks',
+    icon: 'book',
+  },
+  {
+    href: '/scholarships',
+    title: 'Scholarships & Aid',
+    subtitle: 'Financial assistance & 0% EMI info',
+    icon: 'briefcase',
+  },
+  {
+    href: '/careers',
+    title: 'Careers & Support',
+    subtitle: 'Portfolio clinics & career pathways',
+    icon: 'briefcase',
+  },
+  {
+    href: '/resources',
+    title: 'Resources & Guides',
+    subtitle: 'Checklists, outlines & fee planner',
+    icon: 'book',
+  },
+  {
+    href: '/verify',
+    title: 'Certificate Verification',
+    subtitle: 'Credential ID lookup & status',
+    icon: 'shield',
   },
 ];
 
+// Preserved alias for any existing consumers
+export const MORE_NAV_ITEMS = EXPLORE_NAV_ITEMS;
+
 export const SEARCH_SECTIONS = [
-  { label: 'Admissions and how to apply', href: '#admissions' },
-  { label: 'Fees and EMI calculator', href: '#fees' },
-  { label: 'Scholarships and financing', href: '#fees' },
-  { label: 'Degree validity and accreditation', href: '#about' },
-  { label: 'Curriculum and how learning works', href: '#learning' },
-  { label: 'Careers and alumni outcomes', href: '#alumni' },
-  { label: 'Frequently asked questions', href: '#faq' },
-  { label: 'Talk to an advisor', href: '#apply' },
+  { label: 'Our Programs — browse & filter', href: '/courses' },
+  { label: 'Admissions & application guide', href: '/admissions' },
+  { label: 'Eligibility criteria', href: '/eligibility' },
+  { label: 'Fee Information & calculator', href: '/fees' },
+  { label: 'Student Stories & alumni', href: '/stories' },
+  { label: 'Faculty & Advisors', href: '/faculty-info' },
+  { label: 'FAQs', href: '/faq' },
+  { label: 'About Us & learning model', href: '/about' },
+  { label: 'Degree Validity & recognition', href: '/degree' },
+  { label: 'Program Overview', href: '/program' },
+  { label: 'Universities & Academic Partners', href: '/universities' },
+  { label: 'Scholarships & Financial Aid', href: '/scholarships' },
+  { label: 'Careers & Career Support', href: '/careers' },
+  { label: 'Resources & Downloads', href: '/resources' },
+  { label: 'Certificate Verification', href: '/verify' },
+  { label: 'Privacy Policy', href: '/privacy' },
+  { label: 'Terms & Conditions', href: '/terms' },
+  { label: 'Contact & talk to an advisor', href: '/contact' },
 ];
 
 export const QUICK_SEARCHES = [
   'Executive MBA',
   'Data Analytics',
-  'Fees and EMI',
-  'Admissions',
+  'Digital Finance',
+  'Digital Marketing',
 ];

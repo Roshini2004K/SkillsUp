@@ -1,8 +1,9 @@
+import { Link } from 'react-router-dom';
 import Card from '../components/Card';
 import CertificateCard from '../components/CertificateCard';
 import Footer from '../components/Footer';
 import LeadForm from '../components/LeadForm';
-import Navbar from '../components/Navbar';
+import Header from '../components/Header';
 import Section from '../components/Section';
 import SectionHeader from '../components/SectionHeader';
 import { ADVISOR_SECTION, DEGREE_VALIDITY, SAMPLE_CERTIFICATE } from '../data/degree';
@@ -72,7 +73,7 @@ export default function DegreePage({ onNavigate, selectedProgramTitle = '' }) {
         <span className="ls-aurora-orb ls-aurora-orb--pink" />
       </div>
 
-      <Navbar currentRoute="/degree" onNavigate={onNavigate} />
+      <Header alwaysSolid />
 
       <main id="main-content" className="ls-main">
         {/* SECTION 1: DEGREE VALIDITY */}
@@ -106,6 +107,12 @@ export default function DegreePage({ onNavigate, selectedProgramTitle = '' }) {
                     </div>
                   </Card>
                 ))}
+              </div>
+
+              <div style={{ marginTop: 22 }}>
+                <Link to="/verify" className="ls-btn ls-btn--gradient">
+                  Verify a Certificate ID →
+                </Link>
               </div>
             </div>
 
@@ -141,15 +148,21 @@ export default function DegreePage({ onNavigate, selectedProgramTitle = '' }) {
               </ul>
 
               <div className="ls-advisor-actions">
-                <a
-                  href={ADVISOR_SECTION.whatsappHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="ls-btn ls-btn--whatsapp"
-                >
-                  <ChatIcon />
-                  <span>{ADVISOR_SECTION.whatsappLabel}</span>
-                </a>
+                {ADVISOR_SECTION.whatsappAvailable && ADVISOR_SECTION.whatsappHref ? (
+                  <a
+                    href={ADVISOR_SECTION.whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ls-btn ls-btn--whatsapp"
+                  >
+                    <ChatIcon />
+                    <span>{ADVISOR_SECTION.whatsappLabel}</span>
+                  </a>
+                ) : (
+                  <p className="ls-sec-sub" style={{ fontSize: '13.5px', fontStyle: 'italic' }}>
+                    {ADVISOR_SECTION.whatsappFallbackNote}
+                  </p>
+                )}
               </div>
             </div>
 

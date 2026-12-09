@@ -1,15 +1,18 @@
 // Centralized contact details and scheduling options for SkillsPath University.
-// Replace sample phone/email/WhatsApp values before production release.
+// Replace sample phone/email/WhatsApp values once verified contact info is supplied.
 
 export const CONTACT_INFO = {
   email: 'admissions@skillspath.edu',
-  emailLabel: 'admissions@skillspath.edu (sample)',
+  emailLabel: 'admissions@skillspath.edu (sample — not monitored)',
   emailHref: 'mailto:admissions@skillspath.edu',
   phone: '+91 80 0000 0000',
-  phoneLabel: '+91 80 0000 0000 (sample)',
-  phoneHref: 'tel:+918000000000',
-  whatsappHref: 'https://wa.me/910000000000',
-  whatsappLabel: 'Chat on WhatsApp',
+  phoneLabel: '+91 80 0000 0000 (sample placeholder)',
+  phoneHref: '',
+  whatsappAvailable: false,
+  whatsappHref: '',
+  whatsappLabel: 'WhatsApp advisor unavailable (pending real number)',
+  whatsappFallbackNote:
+    'No verified WhatsApp number is configured yet. Use the local enquiry preview form or ask the project owner to supply official contact details.',
   countries: [
     'India',
     'United Arab Emirates',

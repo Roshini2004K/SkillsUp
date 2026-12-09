@@ -1,0 +1,910 @@
+/* ==========================================================================
+   SkillsPath Inner Pages Design System (About, Programs, Detail, Contact)
+   Scoped strictly under .sp-ip-root — zero impact on HomePage / Header / Footer
+   ========================================================================== */
+
+.sp-ip-root {
+  --sp-ip-purple: #5b3df5;
+  --sp-ip-purple-dark: #2d1a8a;
+  --sp-ip-orange: #ff8a3d;
+  --sp-ip-orange-deep: #eb6a1d;
+  --sp-ip-green: #3ddc84;
+  --sp-ip-pink: #f0568a;
+  --sp-ip-ink: #1b1640;
+  --sp-ip-muted: #564f7a;
+  --sp-ip-lavender: #f4f1ff;
+  --sp-ip-white: #ffffff;
+  --sp-ip-border: #e2dbff;
+
+  --sp-ip-font: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --sp-ip-s1: 8px;
+  --sp-ip-s2: 16px;
+  --sp-ip-s3: 24px;
+  --sp-ip-s4: 36px;
+  --sp-ip-s5: 56px;
+  --sp-ip-s6: 76px;
+
+  --sp-ip-radius-sm: 14px;
+  --sp-ip-radius-md: 22px;
+  --sp-ip-radius-lg: 28px;
+  --sp-ip-radius-pill: 9999px;
+
+  --sp-ip-shadow: 0 12px 32px rgba(91, 61, 245, 0.1);
+  --sp-ip-shadow-hover: 0 22px 48px rgba(91, 61, 245, 0.18);
+  --sp-ip-shadow-cta: 0 16px 36px rgba(255, 138, 61, 0.28);
+
+  font-family: var(--sp-ip-font);
+  color: var(--sp-ip-ink);
+  background: var(--sp-ip-lavender);
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.sp-ip-root *,
+.sp-ip-root *::before,
+.sp-ip-root *::after {
+  box-sizing: border-box;
+}
+
+/* Keyboard focus visibility */
+.sp-ip-root :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--sp-ip-orange);
+  outline-offset: 3px;
+}
+
+.sp-ip-container {
+  width: min(1180px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+/* Single page-level entrance animation */
+@keyframes sp-ip-enter-anim {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sp-ip-enter {
+  animation: sp-ip-enter-anim 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* --------------------------------------------------------------------------
+   Gradient Page Banner with Floating Blurred Blobs
+   -------------------------------------------------------------------------- */
+@keyframes sp-ip-blob-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.07);
+  }
+}
+
+.sp-ip-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--sp-ip-purple-dark) 0%, #3d24b8 48%, var(--sp-ip-purple) 100%);
+  color: var(--sp-ip-white);
+  padding: clamp(114px, 12vw, 138px) 0 clamp(56px, 7vw, 84px);
+}
+
+.sp-ip-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  pointer-events: none;
+  opacity: 0.5;
+  animation: sp-ip-blob-float 14s ease-in-out infinite;
+}
+
+.sp-ip-blob--1 {
+  width: 360px;
+  height: 360px;
+  top: -110px;
+  right: -60px;
+  background: var(--sp-ip-pink);
+}
+
+.sp-ip-blob--2 {
+  width: 320px;
+  height: 320px;
+  bottom: -130px;
+  left: -80px;
+  background: var(--sp-ip-orange);
+  opacity: 0.38;
+  animation-delay: -5s;
+}
+
+.sp-ip-blob--3 {
+  width: 240px;
+  height: 240px;
+  top: 22%;
+  left: 52%;
+  background: var(--sp-ip-green);
+  opacity: 0.24;
+  animation-delay: -9s;
+}
+
+.sp-ip-banner-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+}
+
+.sp-ip-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-ip-s1);
+  padding: 6px 14px;
+  border-radius: var(--sp-ip-radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: var(--sp-ip-s3);
+}
+
+.sp-ip-breadcrumb a {
+  color: var(--sp-ip-white);
+  text-decoration: none;
+}
+
+.sp-ip-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.sp-ip-banner-title {
+  margin: 0 0 var(--sp-ip-s2);
+  font-size: clamp(2rem, 4.4vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--sp-ip-white);
+}
+
+.sp-ip-banner-lead {
+  margin: 0 0 var(--sp-ip-s4);
+  font-size: clamp(1rem, 1.4vw, 1.16rem);
+  line-height: 1.65;
+  color: rgba(244, 241, 255, 0.9);
+  max-width: 64ch;
+}
+
+.sp-ip-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Pill Buttons with Shine Sweep & Sliding Arrow
+   -------------------------------------------------------------------------- */
+.sp-ip-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: var(--sp-ip-radius-pill);
+  border: 2px solid transparent;
+  font-family: var(--sp-ip-font);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.sp-ip-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
+  transform: skewX(-22deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.sp-ip-btn:hover::after {
+  left: 150%;
+}
+
+.sp-ip-btn:hover {
+  transform: translateY(-2px);
+}
+
+.sp-ip-btn:active {
+  transform: scale(0.98);
+}
+
+.sp-ip-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.sp-ip-arrow {
+  display: inline-block;
+  transition: transform 0.24s ease;
+}
+
+.sp-ip-btn:hover .sp-ip-arrow {
+  transform: translateX(4px);
+}
+
+.sp-ip-btn--primary {
+  background: var(--sp-ip-purple);
+  color: var(--sp-ip-white);
+  box-shadow: 0 10px 24px rgba(91, 61, 245, 0.28);
+}
+
+.sp-ip-btn--primary:hover {
+  background: var(--sp-ip-purple-dark);
+  box-shadow: 0 14px 30px rgba(45, 26, 138, 0.34);
+}
+
+.sp-ip-btn--light {
+  background: var(--sp-ip-white);
+  color: var(--sp-ip-purple-dark);
+  box-shadow: 0 10px 24px rgba(27, 22, 64, 0.2);
+}
+
+.sp-ip-btn--light:hover {
+  background: var(--sp-ip-lavender);
+}
+
+.sp-ip-btn--outline-light {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.48);
+  color: var(--sp-ip-white);
+}
+
+.sp-ip-btn--outline-light:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: var(--sp-ip-white);
+}
+
+.sp-ip-btn--outline {
+  background: var(--sp-ip-white);
+  border-color: var(--sp-ip-border);
+  color: var(--sp-ip-ink);
+}
+
+.sp-ip-btn--outline:hover {
+  border-color: var(--sp-ip-purple);
+  color: var(--sp-ip-purple);
+}
+
+.sp-ip-btn--dark {
+  background: var(--sp-ip-ink);
+  color: var(--sp-ip-white);
+}
+
+.sp-ip-btn--dark:hover {
+  background: var(--sp-ip-purple-dark);
+}
+
+.sp-ip-btn--sm {
+  padding: 10px 18px;
+  font-size: 13.5px;
+}
+
+/* --------------------------------------------------------------------------
+   Alternating White & Lavender Sections
+   -------------------------------------------------------------------------- */
+.sp-ip-sec {
+  padding: var(--sp-ip-s6) 0;
+}
+
+.sp-ip-sec--white {
+  background: var(--sp-ip-white);
+}
+
+.sp-ip-sec--lavender {
+  background: var(--sp-ip-lavender);
+}
+
+.sp-ip-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-ip-s3);
+  margin-bottom: var(--sp-ip-s4);
+}
+
+.sp-ip-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: var(--sp-ip-radius-pill);
+  background: var(--sp-ip-lavender);
+  border: 1px solid var(--sp-ip-border);
+  color: var(--sp-ip-purple);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.sp-ip-sec--lavender .sp-ip-eyebrow {
+  background: var(--sp-ip-white);
+}
+
+.sp-ip-h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--sp-ip-ink);
+}
+
+.sp-ip-sub {
+  margin: 0;
+  color: var(--sp-ip-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 64ch;
+}
+
+/* --------------------------------------------------------------------------
+   Cards with Hover Lift & Stronger Shadow
+   -------------------------------------------------------------------------- */
+.sp-ip-card {
+  background: var(--sp-ip-white);
+  border: 1.5px solid var(--sp-ip-border);
+  border-radius: var(--sp-ip-radius-md);
+  padding: var(--sp-ip-s3);
+  box-shadow: var(--sp-ip-shadow);
+  transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
+}
+
+.sp-ip-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sp-ip-shadow-hover);
+  border-color: rgba(91, 61, 245, 0.38);
+}
+
+.sp-ip-card--tint {
+  background: var(--sp-ip-lavender);
+}
+
+.sp-ip-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-ip-s3);
+}
+
+.sp-ip-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-ip-s3);
+}
+
+.sp-ip-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-ip-s2);
+}
+
+/* Accents / Badges / Placeholder tag */
+.sp-ip-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--sp-ip-radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sp-ip-tag--purple {
+  background: #ede8ff;
+  color: var(--sp-ip-purple-dark);
+}
+
+.sp-ip-tag--green {
+  background: rgba(61, 220, 132, 0.18);
+  color: #0e6b3a;
+}
+
+.sp-ip-tag--pink {
+  background: rgba(240, 86, 138, 0.15);
+  color: #a91c4d;
+}
+
+.sp-ip-tag--orange {
+  background: rgba(255, 138, 61, 0.18);
+  color: #964104;
+}
+
+.sp-ip-placeholder-val {
+  display: inline-block;
+  font-weight: 800;
+  color: var(--sp-ip-purple);
+  background: #f0ecff;
+  border: 1px dashed var(--sp-ip-purple);
+  padding: 2px 10px;
+  border-radius: var(--sp-ip-radius-sm);
+}
+
+/* --------------------------------------------------------------------------
+   Programs Page: Filter Chips + Card Grid + Compare Bar
+   -------------------------------------------------------------------------- */
+.sp-ip-filter-panel {
+  background: var(--sp-ip-lavender);
+  border: 1.5px solid var(--sp-ip-border);
+  border-radius: var(--sp-ip-radius-lg);
+  padding: var(--sp-ip-s3);
+  margin-bottom: var(--sp-ip-s4);
+}
+
+.sp-ip-filter-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.sp-ip-search-wrap {
+  position: relative;
+}
+
+.sp-ip-input,
+.sp-ip-select,
+.sp-ip-textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: var(--sp-ip-radius-sm);
+  border: 1.5px solid var(--sp-ip-border);
+  background: var(--sp-ip-white);
+  color: var(--sp-ip-ink);
+  font-family: var(--sp-ip-font);
+  font-size: 14.5px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sp-ip-input:focus,
+.sp-ip-select:focus,
+.sp-ip-textarea:focus {
+  outline: none;
+  border-color: var(--sp-ip-purple);
+  box-shadow: 0 0 0 4px rgba(91, 61, 245, 0.22);
+}
+
+.sp-ip-input.is-invalid,
+.sp-ip-textarea.is-invalid {
+  border-color: var(--sp-ip-pink);
+  box-shadow: 0 0 0 3px rgba(240, 86, 138, 0.16);
+}
+
+.sp-ip-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.sp-ip-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: var(--sp-ip-radius-pill);
+  border: 1.5px solid var(--sp-ip-border);
+  background: var(--sp-ip-white);
+  color: var(--sp-ip-ink);
+  font-family: var(--sp-ip-font);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sp-ip-chip:hover {
+  border-color: var(--sp-ip-purple);
+  color: var(--sp-ip-purple);
+}
+
+.sp-ip-chip.is-active {
+  background: var(--sp-ip-purple);
+  border-color: var(--sp-ip-purple);
+  color: var(--sp-ip-white);
+  box-shadow: 0 6px 16px rgba(91, 61, 245, 0.26);
+}
+
+.sp-ip-course-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  height: 100%;
+}
+
+.sp-ip-course-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sp-ip-course-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: var(--sp-ip-white);
+  font-weight: 800;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.sp-ip-course-title {
+  margin: 10px 0 6px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--sp-ip-ink);
+}
+
+.sp-ip-course-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sp-ip-course-title a:hover {
+  color: var(--sp-ip-purple);
+}
+
+.sp-ip-course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--sp-ip-muted);
+}
+
+.sp-ip-course-footer {
+  padding-top: 14px;
+  border-top: 1px solid var(--sp-ip-border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sp-ip-fee-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sp-ip-fee-val {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--sp-ip-ink);
+}
+
+.sp-ip-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sp-ip-icon-btn {
+  padding: 9px 14px;
+  border-radius: var(--sp-ip-radius-pill);
+  border: 1.5px solid var(--sp-ip-border);
+  background: var(--sp-ip-white);
+  color: var(--sp-ip-ink);
+  font-family: var(--sp-ip-font);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sp-ip-icon-btn:hover {
+  border-color: var(--sp-ip-purple);
+  color: var(--sp-ip-purple);
+}
+
+.sp-ip-icon-btn.is-active {
+  background: #ede8ff;
+  border-color: var(--sp-ip-purple);
+  color: var(--sp-ip-purple-dark);
+}
+
+/* Compare Tray */
+.sp-ip-compare-tray {
+  position: sticky;
+  bottom: 16px;
+  z-index: 40;
+  margin: 24px auto 0;
+  width: min(1180px, calc(100% - 32px));
+  background: var(--sp-ip-ink);
+  color: var(--sp-ip-white);
+  border-radius: var(--sp-ip-radius-md);
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 20px 44px rgba(27, 22, 64, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   Program Detail Page: Split Content + Accordion + Sticky Enrol Card
+   -------------------------------------------------------------------------- */
+.sp-ip-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 370px;
+  gap: var(--sp-ip-s4);
+  align-items: start;
+}
+
+.sp-ip-sticky-enrol {
+  position: sticky;
+  top: 96px;
+  background: var(--sp-ip-white);
+  border: 2px solid var(--sp-ip-purple);
+  border-radius: var(--sp-ip-radius-lg);
+  padding: var(--sp-ip-s3);
+  box-shadow: var(--sp-ip-shadow-hover);
+}
+
+.sp-ip-spec-list {
+  list-style: none;
+  margin: 14px 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.sp-ip-spec-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--sp-ip-border);
+}
+
+.sp-ip-spec-list span {
+  color: var(--sp-ip-muted);
+}
+
+.sp-ip-spec-list strong {
+  color: var(--sp-ip-ink);
+  text-align: right;
+}
+
+/* Accordion (Curriculum & FAQ) */
+.sp-ip-accordion {
+  display: grid;
+  gap: 12px;
+}
+
+.sp-ip-acc-item {
+  border: 1.5px solid var(--sp-ip-border);
+  border-radius: var(--sp-ip-radius-md);
+  background: var(--sp-ip-white);
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(91, 61, 245, 0.06);
+}
+
+.sp-ip-acc-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-family: var(--sp-ip-font);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--sp-ip-ink);
+  cursor: pointer;
+}
+
+.sp-ip-acc-trigger:hover {
+  background: rgba(244, 241, 255, 0.6);
+}
+
+.sp-ip-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+
+.sp-ip-acc-item.is-open .sp-ip-acc-panel {
+  grid-template-rows: 1fr;
+}
+
+.sp-ip-acc-body {
+  overflow: hidden;
+}
+
+.sp-ip-acc-inner {
+  padding: 0 22px 20px;
+  border-top: 1px solid var(--sp-ip-border);
+  padding-top: 14px;
+  color: var(--sp-ip-muted);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+/* --------------------------------------------------------------------------
+   Contact Page Forms & Error / Success Feedback
+   -------------------------------------------------------------------------- */
+.sp-ip-contact-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: var(--sp-ip-s4);
+  align-items: start;
+}
+
+.sp-ip-form-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.sp-ip-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sp-ip-ink);
+  margin-bottom: 6px;
+}
+
+.sp-ip-err {
+  color: #b4184a;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 5px;
+}
+
+.sp-ip-alert {
+  padding: 14px 16px;
+  border-radius: var(--sp-ip-radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sp-ip-alert--err {
+  background: #fff0f5;
+  border: 1.5px solid var(--sp-ip-pink);
+  color: #9e1240;
+}
+
+.sp-ip-alert--ok {
+  background: rgba(61, 220, 132, 0.14);
+  border: 1.5px solid var(--sp-ip-green);
+  color: #0d5c32;
+}
+
+/* --------------------------------------------------------------------------
+   Orange Call-to-Action Strip Before Footer
+   -------------------------------------------------------------------------- */
+.sp-ip-orange-cta {
+  background: linear-gradient(125deg, var(--sp-ip-orange) 0%, #ff6f24 100%);
+  color: var(--sp-ip-ink);
+  padding: var(--sp-ip-s5) 0;
+}
+
+.sp-ip-orange-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-ip-s3);
+}
+
+.sp-ip-orange-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--sp-ip-ink);
+}
+
+.sp-ip-orange-sub {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(27, 22, 64, 0.86);
+  max-width: 56ch;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 980px) {
+  .sp-ip-detail-layout,
+  .sp-ip-contact-layout,
+  .sp-ip-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sp-ip-detail-layout,
+  .sp-ip-contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-ip-sticky-enrol {
+    position: static;
+  }
+
+  .sp-ip-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .sp-ip-container {
+    width: min(1180px, calc(100% - 28px));
+  }
+
+  .sp-ip-grid-2,
+  .sp-ip-grid-3,
+  .sp-ip-grid-4,
+  .sp-ip-filter-top {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-ip-sec {
+    padding: 48px 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced Motion Respect
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .sp-ip-enter,
+  .sp-ip-blob {
+    animation: none !important;
+  }
+
+  .sp-ip-card,
+  .sp-ip-btn,
+  .sp-ip-btn::after,
+  .sp-ip-arrow,
+  .sp-ip-acc-panel {
+    transition: none !important;
+  }
+
+  .sp-ip-card:hover,
+  .sp-ip-btn:hover,
+  .sp-ip-btn:hover .sp-ip-arrow {
+    transform: none !important;
+  }
+}

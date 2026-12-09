@@ -1,5 +1,10 @@
-import { useId } from 'react';
-import { CALCULATOR_CONFIG, computeMonthlyEmi, computeTotalPayable, formatINR } from '../data/fees';
+import { useId, useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { usePlatform } from '../context/PlatformContext';
+import { formatCurrencyAmount } from '../services/countryCurrencyService';
+import { coursesService } from '../services/domainServices';
+import { CALCULATOR_CONFIG, computeMonthlyEmi, computeTotalPayable } from '../data/fees';
+import { PROGRAMS } from '../data/programs';
 
 export default function FeeCalculator({
   fee,
@@ -9,11 +14,26 @@ export default function FeeCalculator({
   config = CALCULATOR_CONFIG,
   onCtaClick,
 }) {
+  const { countryCode } = usePlatform();
+  const fmt = (val) => formatCurrencyAmount(val, countryCode);
   const sliderId = useId();
   const tenureGroupId = useId();
+
+  const marketBounds = useMemo(() => {
+    const step = countryCode === 'IN' ? config.step || 5000 : countryCode === 'AE' ? 500 : 100;
+    const marketFees = PROGRAMS.map(
+      (p) => coursesService.getCoursePriceForCountry(p, countryCode).totalFee
+    );
+    const min = Math.floor(Math.min(...marketFees) / step) * step;
+    const max = Math.ceil(Math.max(...marketFees) / step) * step;
+    return { min, max, step };
+  }, [countryCode, config.step]);
+
+  const minVal = Math.min(marketBounds.min, fee);
+  const maxVal = Math.max(marketBounds.max, fee);
   const monthlyPayment = computeMonthlyEmi(fee, tenure);
   const totalPayable = computeTotalPayable(fee);
-  const pct = ((fee - config.minFee) / (config.maxFee - config.minFee)) * 100;
+  const pct = maxVal === minVal ? 100 : ((fee - minVal) / (maxVal - minVal)) * 100;
 
   return (
     <aside className="ls-calc-card" aria-label={config.heading}>
@@ -29,26 +49,26 @@ export default function FeeCalculator({
             Program fee
           </label>
           <output htmlFor={sliderId} className="ls-calc-fee-value">
-            {formatINR(fee)}
+            {fmt(fee)}
           </output>
         </div>
 
         <input
           id={sliderId}
           type="range"
-          min={config.minFee}
-          max={config.maxFee}
-          step={config.step}
+          min={minVal}
+          max={maxVal}
+          step={marketBounds.step}
           value={fee}
-          onChange={(e) => onFeeChange(Number(e.target.value))}
+          onChange={(e) => onFeeChange?.(Number(e.target.value))}
           className="ls-range"
           style={{ '--range-pct': `${Math.max(0, Math.min(100, pct))}%` }}
-          aria-valuetext={formatINR(fee)}
+          aria-valuetext={fmt(fee)}
         />
 
         <div className="ls-range-bounds" aria-hidden="true">
-          <span>{formatINR(config.minFee)}</span>
-          <span>{formatINR(config.maxFee)}</span>
+          <span>{fmt(minVal)}</span>
+          <span>{fmt(maxVal)}</span>
         </div>
       </div>
 
@@ -76,7 +96,7 @@ export default function FeeCalculator({
 
       <div className="ls-calc-result" aria-live="polite">
         <p className="ls-calc-result-label">Estimated monthly payment</p>
-        <p className="ls-calc-monthly">{formatINR(monthlyPayment)}</p>
+        <p className="ls-calc-monthly">{fmt(monthlyPayment)}</p>
 
         <dl className="ls-calc-breakdown">
           <div className="ls-calc-row">
@@ -89,23 +109,24 @@ export default function FeeCalculator({
           </div>
           <div className="ls-calc-row">
             <dt>Total payable</dt>
-            <dd>{formatINR(totalPayable)}</dd>
+            <dd>{fmt(totalPayable)}</dd>
           </div>
         </dl>
       </div>
 
-      <a
-        href={config.ctaHref}
-        className="ls-btn ls-btn--gradient ls-btn--full"
-        onClick={(e) => {
-          if (onCtaClick) {
-            e.preventDefault();
-            onCtaClick();
-          }
-        }}
-      >
-        {config.ctaLabel}
-      </a>
+      {onCtaClick ? (
+        <button
+          type="button"
+          className="ls-btn ls-btn--gradient ls-btn--full"
+          onClick={onCtaClick}
+        >
+          {config.ctaLabel}
+        </button>
+      ) : (
+        <Link to={config.ctaHref} className="ls-btn ls-btn--gradient ls-btn--full">
+          {config.ctaLabel}
+        </Link>
+      )}
     </aside>
   );
 }

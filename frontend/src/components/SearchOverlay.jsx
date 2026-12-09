@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { PROGRAMS, formatINR } from '../data/programs';
+import { PROGRAMS } from '../data/programs';
 import { QUICK_SEARCHES, SEARCH_SECTIONS } from '../data/navigation';
+import { usePlatform } from '../context/PlatformContext';
+import { formatCurrencyAmount } from '../services/countryCurrencyService';
+import { coursesService } from '../services/domainServices';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 const TYPEWRITER_PHRASES = [
@@ -19,6 +22,7 @@ export default function SearchOverlay({
   onSelectSection,
   containerRef,
 }) {
+  const { countryCode } = usePlatform();
   const inputRef = useRef(null);
   const resultsRef = useRef(null);
   const reducedMotion = useReducedMotion();
@@ -200,7 +204,11 @@ export default function SearchOverlay({
                   >
                     <b>{program.title}</b>
                     <small>
-                      {program.months} months · {formatINR(program.fee)}
+                      {program.months} months ·{' '}
+                      {formatCurrencyAmount(
+                        coursesService.getCoursePriceForCountry(program, countryCode).totalFee,
+                        countryCode
+                      )}
                     </small>
                   </button>
                 ))}

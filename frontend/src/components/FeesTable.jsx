@@ -1,10 +1,14 @@
-import { computeMonthlyEmi, formatINR } from '../data/fees';
+import { usePlatform } from '../context/PlatformContext';
+import { formatCurrencyAmount } from '../services/countryCurrencyService';
+import { computeMonthlyEmi } from '../data/fees';
 
 export default function FeesTable({
   programs = [],
   selectedProgramId = null,
   onSelectProgram,
 }) {
+  const { countryCode } = usePlatform();
+
   return (
     <div className="ls-table-card">
       <div className="ls-table-scroll" role="region" aria-label="Program tuition fees table" tabIndex={0}>
@@ -34,8 +38,12 @@ export default function FeesTable({
                     <span className="ls-table-program">{program.name}</span>
                   </td>
                   <td>{program.durationMonths} months</td>
-                  <td className="ls-table-num">{formatINR(program.totalFee)}</td>
-                  <td className="ls-table-num ls-table-monthly">{formatINR(monthly)}/mo</td>
+                  <td className="ls-table-num">
+                    {formatCurrencyAmount(program.totalFee, countryCode)}
+                  </td>
+                  <td className="ls-table-num ls-table-monthly">
+                    {formatCurrencyAmount(monthly, countryCode)}/mo
+                  </td>
                 </tr>
               );
             })}

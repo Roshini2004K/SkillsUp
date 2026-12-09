@@ -1,4 +1,4 @@
-/* nav */
+/* nav — Clean Transparent Header over Hero, Solid Crisp Header on Scroll/Pages */
 header {
   position: fixed;
   top: 0;
@@ -8,41 +8,62 @@ header {
   padding-top: env(safe-area-inset-top, 0px);
   background: transparent;
   border-bottom: 1px solid transparent;
-  transition: background 0.35s, border-color 0.35s, backdrop-filter 0.35s;
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
-header .logo,
-header .links a {
-  color: #fff;
-  transition: color 0.3s;
+header > .wrap {
+  max-width: 1440px;
+  padding: 0 clamp(14px, 2vw, 28px);
 }
 
-header .links a {
-  opacity: 0.88;
-}
-
-header.solid {
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(12px);
-  border-bottom-color: var(--line);
-}
-
-header.solid .logo {
-  color: var(--ink);
-}
-
-header.solid .links a {
-  color: var(--muted);
-  opacity: 1;
-}
-
-nav {
+header nav {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 66px;
-  gap: 16px;
+  height: 76px;
+  padding: 0 12px;
+  gap: 24px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+header .logo,
+header .links > a,
+header .links > .ni > .nl {
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+header .links > a {
+  position: relative;
+  opacity: 0.96;
+}
+
+header.solid {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom-color: var(--line);
+}
+
+header.solid nav {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+header.solid .logo,
+header.solid .links > a,
+header.solid .links > .ni > .nl {
+  color: var(--ink);
+  text-shadow: none;
+  opacity: 1;
 }
 
 .logo {
@@ -60,19 +81,37 @@ nav {
 
 .links {
   display: flex;
-  gap: 26px;
+  align-items: center;
+  gap: 30px;
   font-weight: 600;
-  font-size: 15px;
+  font-size: 15.5px;
 }
 
-.links a {
+.links > a {
   text-decoration: none;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
   transition: color 0.2s;
 }
 
-.links a:hover {
+.links > a:hover {
+  color: #ffffff;
+}
+
+header.solid .links > a:hover {
   color: var(--brand);
+}
+
+@media (max-width: 1200px) and (min-width: 1021px) {
+  .links {
+    gap: 16px;
+    font-size: 14.5px;
+  }
+
+  header nav {
+    padding: 0 20px;
+    gap: 16px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -87,12 +126,14 @@ header .btn {
 }
 
 header .btn.ghost {
-  color: #fff;
-  box-shadow: inset 0 0 0 1.5px #ffffff88;
+  color: #ffffff;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55);
 }
 
 header.solid .btn.ghost {
   color: var(--ink);
+  background: #ffffff;
   box-shadow: inset 0 0 0 1.5px var(--line);
 }
 
@@ -129,17 +170,21 @@ header.solid .burger {
   .links.open {
     display: flex !important;
     position: absolute;
-    top: 100%;
+    top: calc(100% + 8px);
     left: 0;
     right: 0;
     flex-direction: column;
+    align-items: stretch;
+    text-align: left;
     gap: 0;
     background: var(--bg);
-    padding: 10px 22px 18px;
-    border-bottom: 1px solid var(--line);
+    padding: 12px 22px 18px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
   }
 
-  .links.open a {
+  .links.open a,
+  header.solid .links.open a {
     color: var(--ink) !important;
     opacity: 1 !important;
     padding: 12px 0;
@@ -1340,7 +1385,7 @@ header.solid .sbtn {
 }
 
 header.solid .sbtn:hover {
-  background: color-mix(in srgb, var(--brand) 14%, transparent);
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
 }
 
 .sbtn svg {
@@ -1610,7 +1655,7 @@ header.solid .sbox input::placeholder {
 }
 
 header.solid .nl {
-  color: var(--muted);
+  color: var(--ink);
   opacity: 1;
 }
 
@@ -1619,49 +1664,47 @@ header.solid .ni.open .nl {
   color: var(--brand);
 }
 
-.nl.nl-sweep {
+header .links .nl.nl-sweep {
   position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  padding: 6px 12px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  padding: 0;
+  border-radius: 0;
+  border: 0;
   background: transparent;
-  color: #fff;
-  opacity: 1;
-  transition:
-    color 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    border-color 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  color: rgba(255, 255, 255, 0.95);
+  opacity: 0.96;
+  transition: color 0.2s ease;
 }
 
-header.solid .nl.nl-sweep {
-  border-color: var(--brand);
+header.solid .links .nl.nl-sweep {
+  border: 0;
   background: transparent;
-  color: var(--brand);
+  color: var(--ink);
+  opacity: 1;
+}
+
+header .links .nl.nl-sweep.is-current,
+header.solid .links .nl.nl-sweep.is-current {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 .nl.nl-sweep::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--brand);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  z-index: -1;
+  display: none;
 }
 
-.nl.nl-sweep:hover,
-.nl.nl-sweep:focus-visible,
-header.solid .nl.nl-sweep:hover,
-header.solid .nl.nl-sweep:focus-visible {
-  border-color: var(--brand);
-  color: #fff;
+header .links .nl.nl-sweep:hover,
+header .links .nl.nl-sweep:focus-visible {
+  border: 0;
+  background: transparent;
+  color: #ffffff;
 }
 
-.nl.nl-sweep:hover::before,
-.nl.nl-sweep:focus-visible::before {
-  transform: scaleX(1);
+header.solid .links .nl.nl-sweep:hover,
+header.solid .links .nl.nl-sweep:focus-visible {
+  border: 0;
+  background: transparent;
+  color: var(--brand);
 }
 
 .dd {
@@ -1695,23 +1738,62 @@ header.solid .nl.nl-sweep:focus-visible {
 
 .dd.more {
   left: auto;
-  right: -24px;
-  width: 340px;
+  right: -40px;
+  width: min(680px, calc(100vw - 40px));
+  padding: 26px 28px;
+  border-radius: 22px;
   display: grid;
-  gap: 2px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+}
+
+header .links .dd a.di.is-current {
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+}
+
+header .links .dd a.di.is-current b {
+  color: var(--brand);
 }
 
 .dd.mega {
-  width: min(860px, calc(100vw - 48px));
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 78px);
+  left: 16px;
+  right: 16px;
+  width: min(1400px, calc(100vw - 32px));
+  min-height: 490px;
+  margin: 0 auto;
+  padding: 32px 36px;
+  border-radius: 22px;
   display: grid;
-  grid-template-columns: 1fr 1fr 250px;
-  gap: 22px;
+  grid-template-columns: 1fr 1fr 340px;
+  gap: 32px;
+  align-content: stretch;
+}
+
+.dd.mega .mcol {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+
+.dd.mega a.di {
+  padding: 14px 14px;
+}
+
+@media (max-width: 1180px) and (min-width: 1021px) {
+  .dd.mega {
+    grid-template-columns: 1fr 1fr 290px;
+    gap: 22px;
+    padding: 26px;
+    min-height: 450px;
+  }
 }
 
 .mcol {
   display: grid;
   align-content: start;
-  gap: 2px;
+  gap: 6px;
 }
 
 .dh {
@@ -1794,6 +1876,19 @@ header .links .dd a.va:focus-visible {
   background: color-mix(in srgb, var(--brand) 10%, transparent);
 }
 
+header .links .dd .mf a.va {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.14);
+  text-align: center;
+  margin: 10px 0 0;
+  padding: 9px 10px;
+}
+
+header .links .dd .mf a.va:hover,
+header .links .dd .mf a.va:focus-visible {
+  background: rgba(255, 255, 255, 0.24);
+}
+
 header .links .dd .dd-item {
   opacity: 0;
   transform: translateY(-10px);
@@ -1807,8 +1902,8 @@ header .links .ni.open .dd .dd-item {
   opacity: 1;
   transform: translateY(0);
   transition:
-    opacity 250ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 70ms),
-    transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 70ms),
+    opacity 180ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 22ms),
+    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 22ms),
     background 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -2194,11 +2289,57 @@ header .links .ni.open .dd .dd-item {
   }
 }
 
-/* Active nav link indicator & mobile drawer controls (audit fixes) */
-.links > a.is-current {
-  color: var(--brand) !important;
+/* Active nav link indicator with subtle purple underline */
+header .links > a.is-current,
+header .links > .ni > .nl.is-current {
+  position: relative;
+  color: #ffffff !important;
   opacity: 1 !important;
   font-weight: 700;
+}
+
+header.solid .links > a.is-current,
+header.solid .links > .ni > .nl.is-current {
+  color: var(--brand) !important;
+}
+
+header .links > a.is-current::after,
+header .links > .ni > .nl.is-current::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b794ff, #6c47ff);
+  box-shadow: 0 0 10px rgba(167, 139, 250, 0.72);
+}
+
+@media (max-width: 1020px) {
+  header .links.open > a.is-current::after {
+    display: none;
+  }
+
+  header .links.open > a.is-current {
+    color: var(--brand) !important;
+  }
+}
+
+@media (max-width: 1020px) {
+  header .links.open a.nl.nl-sweep,
+  header.solid .links.open a.nl.nl-sweep,
+  header.solid.programs-header .links.open a.nl.nl-sweep {
+    border: 0;
+    border-radius: 0;
+    padding: 12px 0;
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .links.open a.nl.nl-sweep::before {
+    display: none;
+  }
 }
 
 .mob-head,
@@ -2207,9 +2348,11 @@ header .links .ni.open .dd .dd-item {
 }
 
 @media (max-width: 1020px) {
-  .links.open {
+  .mid-slot > .links.open {
     max-height: calc(100vh - 66px);
     overflow-y: auto;
+    align-items: stretch;
+    text-align: left;
     box-shadow: 0 24px 48px -20px rgba(20, 18, 46, 0.28);
   }
 
@@ -2341,12 +2484,14 @@ header .btn.btn-login-anim:hover::after {
 
 header .btn.btn-login-anim:hover {
   transform: translateY(-2px);
+  color: #ffffff;
   box-shadow: inset 0 0 0 1.5px #ffffffcc, 0 10px 24px -12px rgba(255, 255, 255, 0.45);
 }
 
 header.solid .btn.btn-login-anim:hover {
+  transform: translateY(-2px);
   color: var(--brand);
-  box-shadow: inset 0 0 0 1.5px var(--brand), 0 10px 22px -12px rgba(91, 43, 214, 0.32);
+  box-shadow: inset 0 0 0 1.5px var(--brand), 0 10px 22px -12px rgba(91, 43, 214, 0.28);
 }
 
 header .btn.btn-login-anim:active {
@@ -2394,7 +2539,7 @@ header .logo.logo--brand-img {
 }
 
 header:not(.solid) .logo-img {
-  filter: brightness(1.15) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+  filter: brightness(1.22) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
 }
 
 @media (max-width: 560px) {

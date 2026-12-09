@@ -1,0 +1,3385 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>MBA in Marketing and Brand Strategy · SkillsUp University (Sample)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --deep: #5425B8;
+        --royal: #7041D8;
+        --soft: #F0EBFF;
+        --wash: #FAF8FF;
+        --ink: #1B1535;
+        --muted: #5F5878;
+        --line: #E4DCF7;
+        --night: #241257;
+        --white: #FFFFFF;
+        --grad: linear-gradient(135deg, #5425B8 0%, #7041D8 100%);
+        --shadow-sm: 0 10px 26px -14px rgba(84, 37, 184, 0.22);
+        --shadow-md: 0 20px 44px -18px rgba(84, 37, 184, 0.24);
+        --shadow-lg: 0 28px 64px -22px rgba(36, 18, 87, 0.38);
+        --nav-h: 72px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(var(--nav-h) + 64px);
+      }
+
+      body {
+        margin: 0;
+        background: var(--white);
+        color: var(--ink);
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        padding-left: env(safe-area-inset-left, 0px);
+        padding-right: env(safe-area-inset-right, 0px);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+        color: var(--ink);
+      }
+
+      p {
+        margin: 0;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      a,
+      button,
+      input,
+      summary {
+        font-family: inherit;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--royal);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .section {
+        padding: 76px 0;
+      }
+
+      .section--wash {
+        background: var(--wash);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        margin-bottom: 10px;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--royal);
+      }
+
+      .sec-title {
+        font-size: clamp(28px, 3.4vw, 38px);
+        font-weight: 800;
+        margin-bottom: 14px;
+      }
+
+      .sec-lead {
+        color: var(--muted);
+        max-width: 66ch;
+        font-size: 16.5px;
+      }
+
+      .sec-head {
+        margin-bottom: 34px;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 11px 22px;
+        border-radius: 12px;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1.5px solid transparent;
+        transition:
+          transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 180ms ease,
+          background-color 180ms ease,
+          border-color 180ms ease,
+          color 180ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn:active {
+        transform: scale(0.97);
+      }
+
+      .btn svg {
+        width: 17px;
+        height: 17px;
+        flex: none;
+      }
+
+      .btn-primary {
+        background: var(--grad);
+        color: var(--white);
+        box-shadow: 0 12px 26px -10px rgba(84, 37, 184, 0.55);
+      }
+
+      .btn-primary:hover {
+        box-shadow: 0 16px 32px -10px rgba(84, 37, 184, 0.68);
+      }
+
+      .btn-secondary {
+        background: var(--white);
+        color: var(--ink);
+        border-color: var(--line);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--royal);
+        color: var(--deep);
+      }
+
+      .btn-hero-ghost {
+        background: rgba(255, 255, 255, 0.14);
+        color: var(--white);
+        border-color: rgba(255, 255, 255, 0.34);
+        backdrop-filter: blur(8px);
+      }
+
+      .btn-hero-ghost:hover {
+        background: rgba(255, 255, 255, 0.24);
+        border-color: rgba(255, 255, 255, 0.58);
+      }
+
+      .btn-hero-white {
+        background: var(--white);
+        color: var(--deep);
+        box-shadow: 0 14px 30px -12px rgba(27, 21, 53, 0.45);
+      }
+
+      .btn-sm {
+        min-height: 38px;
+        padding: 7px 16px;
+        font-size: 13.5px;
+        border-radius: 10px;
+      }
+
+      /* Sample / Unverified indicators */
+      .sample-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--soft);
+        border: 1px solid var(--line);
+        color: var(--deep);
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .sample-badge--warn {
+        background: #FFF6E0;
+        border-color: #F3D99B;
+        color: #6B4700;
+      }
+
+      .info-box {
+        margin-top: 26px;
+        padding: 16px 20px;
+        border-radius: 14px;
+        background: var(--soft);
+        border: 1px solid var(--line);
+        color: var(--ink);
+        font-size: 14.5px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .info-box svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        margin-top: 3px;
+        color: var(--royal);
+      }
+
+      /* 1. Sticky Top Nav */
+      .top-nav-wrap {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        height: var(--nav-h);
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+
+      .top-nav {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--ink);
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-weight: 800;
+        font-size: 21px;
+        letter-spacing: -0.03em;
+        flex: none;
+      }
+
+      .brand-mark {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 3px;
+        width: 28px;
+        height: 28px;
+        padding: 4px;
+        border-radius: 8px;
+        background: var(--soft);
+        border: 1px solid var(--line);
+      }
+
+      .brand-mark span {
+        display: block;
+        height: 4px;
+        border-radius: 999px;
+        background: var(--royal);
+      }
+
+      .brand-mark span:nth-child(1) {
+        width: 100%;
+        background: var(--deep);
+      }
+
+      .brand-mark span:nth-child(2) {
+        width: 78%;
+      }
+
+      .brand-mark span:nth-child(3) {
+        width: 58%;
+        background: #9B74EE;
+      }
+
+      .nav-center {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+
+      .nav-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: var(--soft);
+        border: 1px solid var(--line);
+        color: var(--deep);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+        white-space: nowrap;
+        transition: background-color 160ms ease, border-color 160ms ease;
+      }
+
+      .nav-pill:hover {
+        background: #E5DCFF;
+        border-color: var(--royal);
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 14.5px;
+        white-space: nowrap;
+        padding: 4px 0;
+        position: relative;
+        transition: color 160ms ease;
+      }
+
+      .nav-link:hover {
+        color: var(--deep);
+      }
+
+      .nav-link.is-active {
+        color: var(--deep);
+        font-weight: 700;
+      }
+
+      .nav-link.is-active::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        height: 2px;
+        border-radius: 999px;
+        background: var(--grad);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: none;
+      }
+
+      .nav-burger {
+        display: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--white);
+        color: var(--ink);
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-burger svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .mob-drawer {
+        display: none;
+        position: fixed;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        background: var(--white);
+        border-bottom: 1px solid var(--line);
+        box-shadow: var(--shadow-md);
+        padding: 16px 24px 22px;
+        z-index: 39;
+      }
+
+      .mob-drawer.is-open {
+        display: grid;
+        gap: 10px;
+      }
+
+      /* 2. Hero */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 52px 0 64px;
+        color: var(--white);
+        background: var(--grad);
+      }
+
+      .hero-bg-photo {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 300ms ease;
+        z-index: 0;
+      }
+
+      .hero-bg-photo.has-photo {
+        opacity: 1;
+      }
+
+      .hero-bg-photo::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(36, 18, 87, 0.86) 0%, rgba(84, 37, 184, 0.78) 100%);
+      }
+
+      .hero-grid-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        background-size: 42px 42px;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .hero-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(56px);
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .hero-orb--1 {
+        width: 340px;
+        height: 340px;
+        top: -90px;
+        right: -60px;
+        background: rgba(240, 235, 255, 0.28);
+        animation: orbFloatA 9s ease-in-out infinite alternate;
+      }
+
+      .hero-orb--2 {
+        width: 280px;
+        height: 280px;
+        bottom: -90px;
+        left: -40px;
+        background: rgba(36, 18, 87, 0.55);
+        animation: orbFloatB 11s ease-in-out infinite alternate;
+      }
+
+      @keyframes orbFloatA {
+        from { transform: translate3d(0, 0, 0) scale(1); }
+        to { transform: translate3d(-24px, 28px, 0) scale(1.08); }
+      }
+
+      @keyframes orbFloatB {
+        from { transform: translate3d(0, 0, 0) scale(1); }
+        to { transform: translate3d(26px, -22px, 0) scale(1.06); }
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+      }
+
+      .breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 13.5px;
+        color: rgba(240, 235, 255, 0.85);
+        margin-bottom: 24px;
+      }
+
+      .breadcrumb a {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .breadcrumb a:hover {
+        text-decoration: underline;
+      }
+
+      .hero-cols {
+        display: grid;
+        grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr);
+        gap: 38px;
+        align-items: center;
+      }
+
+      .hero-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 13px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: var(--white);
+      }
+
+      .hero-tag--sample {
+        background: rgba(255, 246, 224, 0.2);
+        border-color: rgba(255, 232, 168, 0.5);
+        color: #FFF4D4;
+      }
+
+      .hero h1 {
+        color: var(--white);
+        font-size: clamp(32px, 4.4vw, 48px);
+        font-weight: 800;
+        line-height: 1.08;
+        margin-bottom: 16px;
+      }
+
+      .hero-lead {
+        font-size: 17px;
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.92);
+        max-width: 56ch;
+        margin-bottom: 26px;
+      }
+
+      .hero-ctas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .hero-preview-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .hero-file-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 12px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px dashed rgba(255, 255, 255, 0.42);
+        color: var(--white);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 160ms ease;
+      }
+
+      .hero-file-label:hover {
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      .hero-file-input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        overflow: hidden;
+      }
+
+      .hero-reset-btn {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        color: var(--white);
+        padding: 5px 10px;
+        border-radius: 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        display: none;
+      }
+
+      .hero-reset-btn.is-shown {
+        display: inline-flex;
+      }
+
+      /* Glass Snapshot Card */
+      .snapshot-card {
+        background: rgba(255, 255, 255, 0.13);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 22px;
+        padding: 24px;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .snapshot-eyebrow {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--soft);
+        margin-bottom: 14px;
+      }
+
+      .snapshot-list {
+        display: grid;
+        gap: 10px;
+        margin: 0 0 18px;
+        padding: 0;
+      }
+
+      .snapshot-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        padding-bottom: 9px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        font-size: 14px;
+      }
+
+      .snapshot-row dt {
+        color: rgba(240, 235, 255, 0.85);
+        font-weight: 500;
+      }
+
+      .snapshot-row dd {
+        margin: 0;
+        font-weight: 700;
+        color: var(--white);
+        text-align: right;
+      }
+
+      .snapshot-fee-box {
+        background: var(--white);
+        color: var(--ink);
+        border-radius: 16px;
+        padding: 16px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .snapshot-fee-label {
+        font-size: 12.5px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .snapshot-fee-val {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--deep);
+        line-height: 1.15;
+      }
+
+      /* 3. Sticky Section Sub-nav */
+      .subnav-wrap {
+        position: sticky;
+        top: var(--nav-h);
+        z-index: 35;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .subnav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        min-height: 58px;
+        padding: 8px 0;
+      }
+
+      .subnav-links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .subnav-inner .btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      .subnav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .subnav-link {
+        padding: 7px 12px;
+        border-radius: 999px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--muted);
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background-color 160ms ease, color 160ms ease;
+      }
+
+      .subnav-link:hover {
+        color: var(--deep);
+        background: var(--wash);
+      }
+
+      .subnav-link.is-active {
+        background: var(--soft);
+        color: var(--deep);
+        font-weight: 700;
+      }
+
+      /* Image Slots (4:3 dashed placeholder + file preview) */
+      .img-slot {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        width: 100%;
+        border-radius: 20px;
+        border: 2px dashed #C7B6F5;
+        background:
+          linear-gradient(to right, rgba(112, 65, 216, 0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(112, 65, 216, 0.05) 1px, transparent 1px),
+          var(--wash);
+        background-size: 28px 28px;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 20px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: border-color 180ms ease, transform 200ms ease, box-shadow 200ms ease;
+      }
+
+      .img-slot:hover {
+        border-color: var(--royal);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .img-slot-inner {
+        display: grid;
+        justify-items: center;
+        gap: 8px;
+        max-width: 280px;
+      }
+
+      .img-slot-ic {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: var(--soft);
+        color: var(--deep);
+        display: grid;
+        place-items: center;
+      }
+
+      .img-slot-ic svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .img-slot-hint {
+        font-size: 13.5px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      .img-slot-cta {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--royal);
+      }
+
+      .img-slot img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: none;
+      }
+
+      .img-slot.has-img img {
+        display: block;
+      }
+
+      .img-slot.has-img .img-slot-inner {
+        display: none;
+      }
+
+      .img-slot input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+      }
+
+      /* Split Layout */
+      .two-col {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px;
+        align-items: center;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 13px;
+        border-radius: 999px;
+        background: var(--soft);
+        border: 1px solid var(--line);
+        color: var(--deep);
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+
+      .muted-note {
+        margin-top: 14px;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+
+      /* Cards */
+      .card {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: var(--shadow-sm);
+        transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 220ms ease, border-color 220ms ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+        border-color: #CBB9F8;
+      }
+
+      /* 5. Learning Advantage 3x2 */
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .adv-ic {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--soft);
+        color: var(--deep);
+        display: grid;
+        place-items: center;
+        margin-bottom: 14px;
+      }
+
+      .adv-ic svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .card h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .card p {
+        color: var(--muted);
+        font-size: 14.5px;
+      }
+
+      /* 6. Outcomes Numbered List */
+      .outcome-list {
+        list-style: none;
+        padding: 0;
+        margin: 22px 0 0;
+        display: grid;
+        gap: 14px;
+      }
+
+      .outcome-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: var(--wash);
+        border: 1px solid var(--line);
+      }
+
+      .outcome-num {
+        flex: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: var(--grad);
+        color: var(--white);
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+      }
+
+      .outcome-sem {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--soft);
+        color: var(--deep);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      /* 7. Academic Roadmap Timeline & Animated Accordions (0fr -> 1fr) */
+      .roadmap-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 30px;
+      }
+
+      .timeline {
+        position: relative;
+        display: grid;
+        gap: 18px;
+        padding-left: 28px;
+      }
+
+      .timeline::before {
+        content: '';
+        position: absolute;
+        left: 9px;
+        top: 18px;
+        bottom: 18px;
+        width: 2px;
+        background: linear-gradient(to bottom, var(--royal), var(--line));
+      }
+
+      .sem-block {
+        position: relative;
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .sem-dot {
+        position: absolute;
+        left: -28px;
+        top: 24px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--white);
+        border: 4px solid var(--royal);
+      }
+
+      .sem-trigger {
+        width: 100%;
+        padding: 20px 24px;
+        background: transparent;
+        border: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        text-align: left;
+        cursor: pointer;
+        border-radius: 20px;
+      }
+
+      .sem-trigger-title {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 19px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .sem-tag {
+        display: inline-block;
+        margin-right: 10px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--soft);
+        color: var(--deep);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .acc-chev {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: var(--wash);
+        border: 1px solid var(--line);
+        color: var(--deep);
+        display: grid;
+        place-items: center;
+        flex: none;
+        transition: transform 240ms ease;
+      }
+
+      .acc-chev svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      [aria-expanded='true'] .acc-chev {
+        transform: rotate(180deg);
+        background: var(--soft);
+      }
+
+      .acc-panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .acc-panel.is-open {
+        grid-template-rows: 1fr;
+      }
+
+      .acc-panel-inner {
+        overflow: hidden;
+      }
+
+      .sem-body {
+        padding: 0 24px 22px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .subj-card {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--wash);
+      }
+
+      .subj-trigger {
+        width: 100%;
+        padding: 14px 18px;
+        background: transparent;
+        border: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: left;
+        cursor: pointer;
+        border-radius: 14px;
+      }
+
+      .subj-title {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 15.5px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .subj-code {
+        display: inline-block;
+        margin-right: 8px;
+        color: var(--royal);
+        font-weight: 800;
+      }
+
+      .subj-details {
+        padding: 0 18px 16px;
+        display: grid;
+        gap: 10px;
+        font-size: 14.5px;
+      }
+
+      .subj-row strong {
+        display: block;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--deep);
+        margin-bottom: 2px;
+      }
+
+      .subj-row p {
+        color: var(--muted);
+      }
+
+      /* 8. Expertise */
+      .exp-list {
+        list-style: none;
+        padding: 0;
+        margin: 14px 0 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .exp-item {
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: var(--wash);
+        border: 1px solid var(--line);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* 9. Practice Status List */
+      .practice-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .practice-item {
+        padding: 16px 18px;
+        border-radius: 16px;
+        background: var(--white);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .practice-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+
+      .practice-head h3 {
+        font-size: 16.5px;
+      }
+
+      /* 10. Mentors Placeholders */
+      .mentor-card {
+        text-align: left;
+      }
+
+      .mentor-top {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+
+      .mentor-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 2px dashed #B9A4F4;
+        background: var(--wash);
+        color: var(--royal);
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+
+      .mentor-avatar svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      .mentor-meta {
+        margin: 0;
+        padding: 12px 0 0;
+        border-top: 1px solid var(--line);
+        display: grid;
+        gap: 8px;
+        font-size: 13.5px;
+      }
+
+      .mentor-meta div {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .mentor-meta dt {
+        color: var(--muted);
+      }
+
+      .mentor-meta dd {
+        margin: 0;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      /* 11. Careers 2x2 */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .skills-label {
+        margin-top: 14px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--royal);
+      }
+
+      /* 12. Enrolment Steps with Dashed Connector */
+      .doc-list {
+        margin: 12px 0 0;
+        padding-left: 18px;
+        color: var(--muted);
+        font-size: 14.5px;
+        display: grid;
+        gap: 6px;
+      }
+
+      .steps-row {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 32px;
+      }
+
+      .steps-row::before {
+        content: '';
+        position: absolute;
+        top: 22px;
+        left: 10%;
+        right: 10%;
+        border-top: 2px dashed #C7B6F5;
+        z-index: 0;
+      }
+
+      .step-card {
+        position: relative;
+        z-index: 1;
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .step-num {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--grad);
+        color: var(--white);
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-weight: 800;
+        font-size: 15px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 12px;
+        box-shadow: 0 0 0 6px var(--wash);
+      }
+
+      /* 13. Experience Icon Rows */
+      .exp-rows {
+        display: grid;
+        gap: 14px;
+      }
+
+      .exp-row-card {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 16px 18px;
+        border-radius: 16px;
+        background: var(--white);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .exp-row-ic {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: var(--soft);
+        color: var(--deep);
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+
+      .exp-row-ic svg {
+        width: 19px;
+        height: 19px;
+      }
+
+      /* 14. FAQ Accordions (<details>/<summary> animated via grid-template-rows) */
+      .faq-list {
+        display: grid;
+        gap: 12px;
+        max-width: 860px;
+      }
+
+      .faq-item {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .faq-item summary {
+        list-style: none;
+        padding: 18px 22px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        color: var(--ink);
+      }
+
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-plus {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: var(--soft);
+        color: var(--deep);
+        display: grid;
+        place-items: center;
+        flex: none;
+        font-size: 18px;
+        transition: transform 200ms ease;
+      }
+
+      .faq-item[open] .faq-plus {
+        transform: rotate(45deg);
+      }
+
+      .faq-body {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 260ms ease;
+      }
+
+      .faq-item[open] .faq-body {
+        grid-template-rows: 1fr;
+      }
+
+      @starting-style {
+        .faq-item[open] .faq-body {
+          grid-template-rows: 0fr;
+        }
+      }
+
+      .faq-body-inner {
+        overflow: hidden;
+      }
+
+      .faq-body-inner p {
+        padding: 0 22px 18px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      /* 15. Final Conversion Band */
+      .cta-band {
+        background: linear-gradient(135deg, var(--night) 0%, var(--deep) 55%, var(--royal) 100%);
+        color: var(--white);
+        padding: 82px 0;
+      }
+
+      .cta-band h2 {
+        color: var(--white);
+        font-size: clamp(30px, 3.8vw, 42px);
+        margin-bottom: 14px;
+      }
+
+      .cta-band .eyebrow {
+        color: var(--soft);
+      }
+
+      .cta-band-lead {
+        color: rgba(240, 235, 255, 0.9);
+        font-size: 16.5px;
+        max-width: 48ch;
+        margin-bottom: 26px;
+      }
+
+      .enq-card {
+        background: var(--white);
+        color: var(--ink);
+        border-radius: 24px;
+        padding: 30px;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .enq-form {
+        display: grid;
+        gap: 14px;
+        margin-top: 16px;
+      }
+
+      .field label {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 5px;
+      }
+
+      .field input[type='text'],
+      .field input[type='email'],
+      .field input[type='tel'] {
+        width: 100%;
+        height: 44px;
+        padding: 0 14px;
+        border-radius: 12px;
+        border: 1.5px solid var(--line);
+        background: var(--wash);
+        color: var(--ink);
+        font-size: 15px;
+      }
+
+      .field input.is-invalid {
+        border-color: #C93545;
+        background: #FFF6F7;
+      }
+
+      .field-err {
+        display: none;
+        margin-top: 4px;
+        font-size: 12.5px;
+        color: #B42333;
+        font-weight: 600;
+      }
+
+      .field-err.is-shown {
+        display: block;
+      }
+
+      .seg-radios {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .seg-opt {
+        position: relative;
+      }
+
+      .seg-opt input {
+        position: absolute;
+        opacity: 0;
+      }
+
+      .seg-opt span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 42px;
+        border-radius: 12px;
+        border: 1.5px solid var(--line);
+        background: var(--wash);
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .seg-opt input:checked + span {
+        border-color: var(--royal);
+        background: var(--soft);
+        color: var(--deep);
+        font-weight: 700;
+      }
+
+      .seg-opt input:focus-visible + span {
+        outline: 3px solid var(--royal);
+        outline-offset: 2px;
+      }
+
+      .consent-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--muted);
+        cursor: pointer;
+      }
+
+      .consent-row input {
+        width: 18px;
+        height: 18px;
+        margin-top: 2px;
+        accent-color: var(--royal);
+        flex: none;
+      }
+
+      .enq-success {
+        display: none;
+        text-align: center;
+        padding: 24px 12px;
+      }
+
+      .enq-success.is-shown {
+        display: grid;
+        justify-items: center;
+        gap: 10px;
+      }
+
+      .success-circle {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: #E4F8EF;
+        color: #147D52;
+        display: grid;
+        place-items: center;
+      }
+
+      .success-circle path {
+        stroke-dasharray: 48;
+        stroke-dashoffset: 48;
+        animation: drawCheck 500ms ease forwards;
+      }
+
+      @keyframes drawCheck {
+        to { stroke-dashoffset: 0; }
+      }
+
+      /* 16. Footer */
+      .site-footer {
+        background: var(--night);
+        color: rgba(240, 235, 255, 0.85);
+        padding: 64px 0 36px;
+        padding-bottom: max(36px, env(safe-area-inset-bottom, 0px));
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1.1fr 1fr 1.1fr;
+        gap: 32px;
+        padding-bottom: 38px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      }
+
+      .footer-title {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #C9B5FF;
+        margin-bottom: 14px;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 9px;
+        font-size: 14.5px;
+      }
+
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.82);
+        text-decoration: none;
+      }
+
+      .footer-links a:hover {
+        color: var(--white);
+        text-decoration: underline;
+      }
+
+      .footer-bottom {
+        padding-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13.5px;
+        color: rgba(240, 235, 255, 0.72);
+      }
+
+      /* Scroll Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 520ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        transition-delay: calc(var(--d, 0) * 60ms);
+      }
+
+      .reveal.is-in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translate(-50%, 16px);
+        z-index: 60;
+        background: var(--night);
+        color: var(--white);
+        border: 1px solid rgba(196, 181, 253, 0.35);
+        border-radius: 14px;
+        padding: 12px 18px;
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: var(--shadow-lg);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 220ms ease, transform 220ms ease;
+        max-width: min(92vw, 460px);
+        text-align: center;
+      }
+
+      .toast.is-shown {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      /* Responsive Breakpoints: 1000px & 640px */
+      @media (max-width: 1000px) {
+        .nav-center,
+        .nav-actions .btn-secondary {
+          display: none;
+        }
+
+        .nav-burger {
+          display: inline-flex;
+        }
+
+        .hero-cols,
+        .two-col,
+        .grid-3,
+        .grid-2,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .steps-row {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .steps-row::before {
+          display: none;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .section {
+          padding: 54px 0;
+        }
+
+        .container {
+          padding: 0 16px;
+        }
+
+        .hero {
+          padding: 36px 0 48px;
+        }
+
+        .steps-row,
+        .seg-radios {
+          grid-template-columns: 1fr;
+        }
+
+        .subnav-inner .btn {
+          display: none;
+        }
+
+        .nav-actions .btn-primary {
+          padding: 6px 12px;
+          min-height: 36px;
+          font-size: 13px;
+        }
+
+        .snapshot-card,
+        .enq-card,
+        .card {
+          padding: 20px;
+        }
+
+        .snapshot-fee-box {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. Sticky Top Navbar -->
+    <header class="top-nav-wrap">
+      <div class="container top-nav">
+        <a href="#top" class="brand" aria-label="SkillsUp home">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span>SkillsUp</span>
+        </a>
+
+        <nav class="nav-center" aria-label="Primary navigation">
+          <a href="#roadmap" class="nav-pill">Explore Programs</a>
+          <a href="#discover" class="nav-link is-active" aria-current="page">Courses</a>
+          <a href="#experience" class="nav-link">About</a>
+          <a href="#final-cta" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#final-cta" class="btn btn-secondary btn-sm">Login</a>
+          <a href="#final-cta" class="btn btn-primary btn-sm">Apply Now</a>
+          <button
+            type="button"
+            class="nav-burger"
+            id="nav-burger"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mob-drawer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mob-drawer" id="mob-drawer" aria-label="Mobile navigation">
+        <a href="#roadmap" class="nav-pill">Explore Programs</a>
+        <a href="#discover" class="nav-link is-active">Courses</a>
+        <a href="#experience" class="nav-link">About</a>
+        <a href="#final-cta" class="nav-link">Contact</a>
+        <a href="#final-cta" class="btn btn-secondary btn-sm">Login</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 2. Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-bg-photo" id="hero-bg-photo" aria-hidden="true"></div>
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb--1" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb--2" aria-hidden="true"></div>
+
+        <div class="container hero-inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="#top">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="#discover">Courses</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">MBA in Marketing and Brand Strategy</span>
+          </nav>
+
+          <div class="hero-cols">
+            <div>
+              <div class="hero-tags">
+                <span class="hero-tag">Master's degree</span>
+                <span class="hero-tag">Marketing</span>
+                <span class="hero-tag hero-tag--sample">Sample content</span>
+              </div>
+
+              <h1 id="hero-title">MBA in Marketing and Brand Strategy</h1>
+              <p class="hero-lead">
+                A 24-month programme from Meridian Institute of Management that joins management
+                fundamentals with specialist practice in brand positioning, performance marketing
+                and analytics.
+              </p>
+
+              <div class="hero-ctas">
+                <a href="#final-cta" class="btn btn-hero-white">Apply Now</a>
+                <button type="button" class="btn btn-hero-ghost" id="btn-brochure">
+                  Download brochure
+                </button>
+                <a href="#final-cta" class="btn btn-hero-ghost">Enquire</a>
+              </div>
+
+              <div class="hero-preview-row">
+                <label class="hero-file-label" for="hero-img-input">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                    <circle cx="12" cy="13" r="4" />
+                  </svg>
+                  <span>Preview with your hero image</span>
+                  <input
+                    id="hero-img-input"
+                    class="hero-file-input"
+                    type="file"
+                    accept="image/*"
+                  />
+                </label>
+                <button type="button" class="hero-reset-btn" id="hero-reset-btn">
+                  Reset gradient
+                </button>
+              </div>
+            </div>
+
+            <aside class="snapshot-card" aria-label="Programme Snapshot">
+              <div class="snapshot-eyebrow">Programme Snapshot</div>
+              <dl class="snapshot-list">
+                <div class="snapshot-row">
+                  <dt>University</dt>
+                  <dd>Meridian Institute of Management</dd>
+                </div>
+                <div class="snapshot-row">
+                  <dt>Qualification</dt>
+                  <dd>Master's degree (MBA)</dd>
+                </div>
+                <div class="snapshot-row">
+                  <dt>Duration</dt>
+                  <dd>24 months, 4 semesters</dd>
+                </div>
+                <div class="snapshot-row">
+                  <dt>Format</dt>
+                  <dd>Online, with hybrid option</dd>
+                </div>
+                <div class="snapshot-row" style="border-bottom: 0; padding-bottom: 0">
+                  <dt>Next intake</dt>
+                  <dd>January 2027 (Sample, to be confirmed)</dd>
+                </div>
+              </dl>
+
+              <div class="snapshot-fee-box">
+                <div>
+                  <div class="snapshot-fee-label">Total programme fee</div>
+                  <div class="snapshot-fee-val">₹1,65,000</div>
+                </div>
+                <span class="sample-badge sample-badge--warn">Sample · unverified</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Sticky Section Sub-nav with Scrollspy -->
+      <nav class="subnav-wrap" aria-label="Course sections">
+        <div class="container subnav-inner">
+          <div class="subnav-links" id="subnav-links">
+            <a href="#discover" class="subnav-link is-active">Discover</a>
+            <a href="#roadmap" class="subnav-link">Roadmap</a>
+            <a href="#expertise" class="subnav-link">Expertise</a>
+            <a href="#practice" class="subnav-link">Practice</a>
+            <a href="#mentors" class="subnav-link">Mentors</a>
+            <a href="#careers" class="subnav-link">Careers</a>
+            <a href="#enrolment" class="subnav-link">Enrolment</a>
+            <a href="#experience" class="subnav-link">Experience</a>
+            <a href="#faqs" class="subnav-link">FAQs</a>
+          </div>
+          <a href="#final-cta" class="btn btn-primary btn-sm">Apply Now</a>
+        </div>
+      </nav>
+
+      <!-- 4. Discover -->
+      <section id="discover" class="section" aria-labelledby="discover-h">
+        <div class="container two-col">
+          <div class="reveal" style="--d: 0">
+            <label class="img-slot" data-slot="discover" aria-label="Discover section photo placeholder">
+              <img src="" alt="Marketing leadership strategy cohort preview" />
+              <div class="img-slot-inner">
+                <span class="img-slot-ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                    <circle cx="12" cy="13" r="4" />
+                  </svg>
+                </span>
+                <span class="img-slot-hint">Suggested: Brand &amp; marketing strategy workshop photo (4:3)</span>
+                <span class="img-slot-cta">Click to preview your image</span>
+              </div>
+              <input type="file" accept="image/*" aria-label="Upload Discover preview image" />
+            </label>
+          </div>
+
+          <div class="reveal" style="--d: 1">
+            <span class="eyebrow">Discover the Program</span>
+            <h2 id="discover-h" class="sec-title">Where brand thinking meets business discipline</h2>
+            <p class="sec-lead" style="margin-bottom: 14px">
+              The MBA in Marketing and Brand Strategy treats marketing as a management discipline,
+              not only a creative one. Over four semesters it begins with economics, customer insight
+              and acquisition systems, moves into analytics and leadership, and closes with electives,
+              mentor review and a capstone launch project.
+            </p>
+            <p style="color: var(--muted)">
+              <strong style="color: var(--ink)">Academic purpose.</strong> The programme is built to
+              help learners position a brand with clarity, plan growth with measurable goals, and
+              justify marketing decisions with evidence that senior leaders will trust.
+            </p>
+
+            <div style="margin-top: 20px">
+              <strong style="font-size: 13.5px; color: var(--ink)">Who it suits:</strong>
+              <div class="chips">
+                <span class="chip">Brand builders</span>
+                <span class="chip">Growth marketers</span>
+                <span class="chip">Agency professionals</span>
+                <span class="chip">Early- to mid-career marketers</span>
+                <span class="chip">Sales professionals</span>
+                <span class="chip">Entrepreneurs</span>
+              </div>
+            </div>
+            <p class="muted-note">
+              <span class="sample-badge">Sample content</span> Programme text is illustrative until
+              confirmed by the institute.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Learning Advantage -->
+      <section id="advantage" class="section section--wash" aria-labelledby="advantage-h">
+        <div class="container">
+          <div class="sec-head reveal">
+            <span class="eyebrow">Learning Advantage</span>
+            <h2 id="advantage-h" class="sec-title">How the programme is set up to support you</h2>
+          </div>
+
+          <div class="grid-3">
+            <article class="card reveal" style="--d: 0">
+              <div class="adv-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="14" rx="2" /><path d="M8 21h8M12 18v3" />
+                </svg>
+              </div>
+              <h3>Live and recorded learning</h3>
+              <p>
+                Attend scheduled live online classes, then return to recorded lectures on LearnSpace
+                whenever your work calendar allows.
+              </p>
+            </article>
+
+            <article class="card reveal" style="--d: 1">
+              <div class="adv-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 21h18M5 21V7l7-4 7 4v14" /><path d="M9 21v-6h6v6" />
+                </svg>
+              </div>
+              <h3>Optional campus touchpoints</h3>
+              <p>
+                An in-person campus orientation and weekend workshops are available, giving
+                face-to-face time without making campus attendance the only route.
+              </p>
+            </article>
+
+            <article class="card reveal" style="--d: 2">
+              <div class="adv-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+                </svg>
+              </div>
+              <h3>Campaign teardown workshops</h3>
+              <p>
+                Work through campaigns from D2C, B2B and global brands to see how strategy decisions
+                show up in results.
+              </p>
+            </article>
+
+            <article class="card reveal" style="--d: 0">
+              <div class="adv-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z" /><path d="M4 17a3 3 0 0 1 3-3h12" />
+                </svg>
+              </div>
+              <h3>Practitioner playbooks</h3>
+              <p>
+                Study performance marketing, attribution and CRM automation playbooks you can adapt
+                to your own workplace.
+              </p>
+            </article>
+
+            <article class="card reveal" style="--d: 1">
+              <div class="adv-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="4" /><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" />
+                </svg>
+              </div>
+              <h3>A pitch reviewed by CMO mentors</h3>
+              <p>
+                Prepare a hands-on brand strategy pitch and receive review from CMO mentors before
+                you present it.
+              </p>
+            </article>
+
+            <article class="card reveal" style="--d: 2">
+              <div class="adv-ic" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </div>
+              <h3>A project that closes the loop</h3>
+              <p>
+                Move from proposal, to capstone, to a faculty and practitioner panel, then to
+                portfolio and interview clinics.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Outcomes -->
+      <section id="outcomes" class="section" aria-labelledby="outcomes-h">
+        <div class="container two-col">
+          <div class="reveal" style="--d: 0">
+            <span class="eyebrow">Capabilities</span>
+            <h2 id="outcomes-h" class="sec-title">Six capabilities you can demonstrate</h2>
+            <ol class="outcome-list">
+              <li class="outcome-item">
+                <span class="outcome-num">01</span>
+                <span>
+                  Evaluate marketing and pricing decisions using economic and quantitative reasoning.
+                  <span class="outcome-sem">Semesters 1–2</span>
+                </span>
+              </li>
+              <li class="outcome-item">
+                <span class="outcome-num">02</span>
+                <span>
+                  Plan and optimise a multi-channel acquisition mix against measurable goals.
+                  <span class="outcome-sem">Semester 1</span>
+                </span>
+              </li>
+              <li class="outcome-item">
+                <span class="outcome-num">03</span>
+                <span>
+                  Turn customer research into a clear positioning statement and brand architecture.
+                  <span class="outcome-sem">Semester 1</span>
+                </span>
+              </li>
+              <li class="outcome-item">
+                <span class="outcome-num">04</span>
+                <span>
+                  Interpret attribution data and design retention lifecycles that go beyond the
+                  first purchase.
+                  <span class="outcome-sem">Semester 2</span>
+                </span>
+              </li>
+              <li class="outcome-item">
+                <span class="outcome-num">05</span>
+                <span>
+                  Lead cross-functional communication and present recommendations to executives.
+                  <span class="outcome-sem">Semesters 2–3</span>
+                </span>
+              </li>
+              <li class="outcome-item">
+                <span class="outcome-num">06</span>
+                <span>
+                  Deliver an integrated brand and growth launch plan and defend it before a panel.
+                  <span class="outcome-sem">Semesters 3–4</span>
+                </span>
+              </li>
+            </ol>
+            <p class="muted-note">
+              Indicative outcomes mapped to the sample curriculum. The institute should confirm
+              final learning outcomes.
+            </p>
+          </div>
+
+          <div class="reveal" style="--d: 1">
+            <label class="img-slot" data-slot="outcomes" aria-label="Outcomes section photo placeholder">
+              <img src="" alt="Learners presenting marketing launch plan" />
+              <div class="img-slot-inner">
+                <span class="img-slot-ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                    <circle cx="12" cy="13" r="4" />
+                  </svg>
+                </span>
+                <span class="img-slot-hint">Suggested: Analytics &amp; strategy presentation preview (4:3)</span>
+                <span class="img-slot-cta">Click to preview your image</span>
+              </div>
+              <input type="file" accept="image/*" aria-label="Upload Outcomes preview image" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Academic Roadmap -->
+      <section id="roadmap" class="section section--wash" aria-labelledby="roadmap-h">
+        <div class="container">
+          <div class="roadmap-bar reveal">
+            <div>
+              <span class="eyebrow">Academic Roadmap (Sample)</span>
+              <h2 id="roadmap-h" class="sec-title" style="margin-bottom: 6px">
+                Four semesters, twelve subjects
+              </h2>
+              <p class="sec-lead">
+                Expand each semester and subject to inspect what it explores, skills covered, and
+                why it matters.
+              </p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="roadmap-toggle-all">
+              Expand all
+            </button>
+          </div>
+
+          <div class="timeline" id="roadmap-timeline"></div>
+
+          <div class="info-box reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" />
+            </svg>
+            <span>
+              Subject descriptions are written to explain the topic area in plain language. Credits,
+              contact hours, assessment weightage and the final syllabus are not in the supplied
+              information and must come from the institute.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Expertise -->
+      <section id="expertise" class="section" aria-labelledby="expertise-h">
+        <div class="container">
+          <div class="sec-head reveal">
+            <span class="eyebrow">Focus Areas</span>
+            <h2 id="expertise-h" class="sec-title">Three focus areas inside one degree</h2>
+          </div>
+
+          <div class="grid-3">
+            <article class="card reveal" style="--d: 0">
+              <h3>Brand and Positioning</h3>
+              <p>For learners drawn to how brands are defined, structured and pitched.</p>
+              <ul class="exp-list">
+                <li class="exp-item">
+                  <span>Consumer Insights, Brand Architecture &amp; Positioning</span>
+                  <span class="chip">Sem 1</span>
+                </li>
+                <li class="exp-item">
+                  <span>Marketing Studio &amp; Executive Case Seminars</span>
+                  <span class="chip">Sem 3</span>
+                </li>
+                <li class="exp-item">
+                  <span>Integrated Omnichannel Brand &amp; Growth Launch Capstone</span>
+                  <span class="chip">Sem 4</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="card reveal" style="--d: 1">
+              <h3>Growth and Performance</h3>
+              <p>For learners who want to plan, measure and improve acquisition and retention.</p>
+              <ul class="exp-list">
+                <li class="exp-item">
+                  <span>Performance Marketing, SEO/SEM &amp; Paid Acquisition</span>
+                  <span class="chip">Sem 1</span>
+                </li>
+                <li class="exp-item">
+                  <span>Marketing Analytics, Attribution &amp; Retention</span>
+                  <span class="chip">Sem 2</span>
+                </li>
+                <li class="exp-item">
+                  <span>Data-Driven Decision Making &amp; Quantitative Lab</span>
+                  <span class="chip">Sem 2</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="card reveal" style="--d: 2">
+              <h3>Leadership and Global Practice</h3>
+              <p>
+                For learners preparing to lead teams and work across functions and markets.
+              </p>
+              <ul class="exp-list">
+                <li class="exp-item">
+                  <span>Organisational Leadership &amp; Team Communication</span>
+                  <span class="chip">Sem 2</span>
+                </li>
+                <li class="exp-item">
+                  <span>Global Markets, Operations &amp; Risk Governance</span>
+                  <span class="chip">Sem 3</span>
+                </li>
+                <li class="exp-item">
+                  <span>Industry Mentor Review &amp; Pre-Capstone Proposal</span>
+                  <span class="chip">Sem 3</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="info-box reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" />
+            </svg>
+            <span>
+              Formal specialization tracks, elective choices and selection rules are not specified
+              in the supplied information. Please confirm with Meridian Institute of Management
+              whether learners choose a track.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Practice -->
+      <section id="practice" class="section section--wash" aria-labelledby="practice-h">
+        <div class="container">
+          <div class="sec-head reveal">
+            <span class="eyebrow">Applied Practice</span>
+            <h2 id="practice-h" class="sec-title">Learning by doing</h2>
+          </div>
+
+          <div class="two-col" style="align-items: start">
+            <div class="practice-list reveal" style="--d: 0">
+              <article class="practice-item">
+                <div class="practice-head">
+                  <h3>Assignments</h3>
+                  <span class="sample-badge sample-badge--warn">To be confirmed</span>
+                </div>
+                <p style="color: var(--muted); font-size: 14.5px">
+                  Assignment formats, weightage and deadlines are not specified in the supplied
+                  information.
+                </p>
+              </article>
+
+              <article class="practice-item">
+                <div class="practice-head">
+                  <h3>Case studies</h3>
+                  <span class="sample-badge">In programme outline</span>
+                </div>
+                <p style="color: var(--muted); font-size: 14.5px">
+                  Executive case seminars in Semester 3 and campaign teardown workshops across D2C,
+                  B2B and global brands.
+                </p>
+              </article>
+
+              <article class="practice-item">
+                <div class="practice-head">
+                  <h3>Projects</h3>
+                  <span class="sample-badge">In programme outline</span>
+                </div>
+                <p style="color: var(--muted); font-size: 14.5px">
+                  An applied quantitative lab, a hands-on brand strategy pitch reviewed by CMO
+                  mentors, and a pre-capstone proposal.
+                </p>
+              </article>
+
+              <article class="practice-item">
+                <div class="practice-head">
+                  <h3>Simulations</h3>
+                  <span class="sample-badge sample-badge--warn">To be confirmed</span>
+                </div>
+                <p style="color: var(--muted); font-size: 14.5px">
+                  Not specified in the supplied information. Confirm whether simulation-based
+                  learning is included.
+                </p>
+              </article>
+
+              <article class="practice-item">
+                <div class="practice-head">
+                  <h3>Capstone</h3>
+                  <span class="sample-badge">In programme outline</span>
+                </div>
+                <p style="color: var(--muted); font-size: 14.5px">
+                  An integrated omnichannel brand and growth launch capstone, presented to a faculty
+                  and practitioner panel in Semester 4.
+                </p>
+              </article>
+            </div>
+
+            <div class="reveal" style="--d: 1">
+              <label class="img-slot" data-slot="practice" aria-label="Practice section photo placeholder">
+                <img src="" alt="Students working on marketing case teardown" />
+                <div class="img-slot-inner">
+                  <span class="img-slot-ic" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                      <circle cx="12" cy="13" r="4" />
+                    </svg>
+                  </span>
+                  <span class="img-slot-hint">Suggested: Campaign teardown &amp; capstone team photo (4:3)</span>
+                  <span class="img-slot-cta">Click to preview your image</span>
+                </div>
+                <input type="file" accept="image/*" aria-label="Upload Practice preview image" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Mentors -->
+      <section id="mentors" class="section" aria-labelledby="mentors-h">
+        <div class="container">
+          <div class="sec-head reveal">
+            <span class="eyebrow">Faculty &amp; Mentors</span>
+            <h2 id="mentors-h" class="sec-title">The people who will teach and review your work</h2>
+            <p class="sec-lead">
+              The outline refers to faculty, practitioners and CMO mentors. Their names and
+              credentials were not supplied, so profiles are left open rather than invented.
+            </p>
+          </div>
+
+          <div class="grid-3">
+            <article class="card mentor-card reveal" style="--d: 0">
+              <div class="mentor-top">
+                <div class="mentor-avatar" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="8" r="4" /><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="sample-badge sample-badge--warn">Profile pending</span>
+                  <h3 style="margin-top: 6px">Name to be provided</h3>
+                  <p style="font-size: 13px">Programme academic lead</p>
+                </div>
+              </div>
+              <dl class="mentor-meta">
+                <div><dt>Qualifications</dt><dd>Not supplied</dd></div>
+                <div><dt>Experience</dt><dd>Not supplied</dd></div>
+                <div><dt>Expertise</dt><dd>Not supplied</dd></div>
+              </dl>
+            </article>
+
+            <article class="card mentor-card reveal" style="--d: 1">
+              <div class="mentor-top">
+                <div class="mentor-avatar" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="8" r="4" /><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="sample-badge sample-badge--warn">Profile pending</span>
+                  <h3 style="margin-top: 6px">Name to be provided</h3>
+                  <p style="font-size: 13px">Marketing and brand faculty</p>
+                </div>
+              </div>
+              <dl class="mentor-meta">
+                <div><dt>Qualifications</dt><dd>Not supplied</dd></div>
+                <div><dt>Experience</dt><dd>Not supplied</dd></div>
+                <div><dt>Expertise</dt><dd>Not supplied</dd></div>
+              </dl>
+            </article>
+
+            <article class="card mentor-card reveal" style="--d: 2">
+              <div class="mentor-top">
+                <div class="mentor-avatar" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="8" r="4" /><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="sample-badge sample-badge--warn">Profile pending</span>
+                  <h3 style="margin-top: 6px">Name to be provided</h3>
+                  <p style="font-size: 13px">CMO mentor and industry practitioner</p>
+                </div>
+              </div>
+              <dl class="mentor-meta">
+                <div><dt>Qualifications</dt><dd>Not supplied</dd></div>
+                <div><dt>Experience</dt><dd>Not supplied</dd></div>
+                <div><dt>Expertise</dt><dd>Not supplied</dd></div>
+              </dl>
+            </article>
+          </div>
+
+          <div class="info-box reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" />
+            </svg>
+            <span>
+              Add each profile with a photograph, designation, academic qualifications, years of
+              relevant experience and areas of expertise, verified by the institute.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. Careers -->
+      <section id="careers" class="section section--wash" aria-labelledby="careers-h">
+        <div class="container">
+          <div class="sec-head reveal">
+            <span class="eyebrow">Career Alignment (Indicative)</span>
+            <h2 id="careers-h" class="sec-title">Roles this programme is aligned with</h2>
+          </div>
+
+          <div class="grid-2">
+            <article class="card reveal" style="--d: 0">
+              <h3>Brand Strategy Manager</h3>
+              <p>
+                Defines and protects how a brand is positioned and presented across products and
+                channels.
+              </p>
+              <div class="skills-label">Skills built in</div>
+              <div class="chips">
+                <span class="chip">Consumer Insights &amp; Positioning</span>
+                <span class="chip">Marketing Studio &amp; Case Seminars</span>
+              </div>
+            </article>
+
+            <article class="card reveal" style="--d: 1">
+              <h3>Growth Marketing Lead</h3>
+              <p>
+                Plans acquisition and retention programmes and links them to measurable business
+                goals.
+              </p>
+              <div class="skills-label">Skills built in</div>
+              <div class="chips">
+                <span class="chip">Performance Marketing &amp; Paid Acquisition</span>
+                <span class="chip">Marketing Analytics &amp; Retention</span>
+              </div>
+            </article>
+
+            <article class="card reveal" style="--d: 0">
+              <h3>Digital Acquisition Specialist</h3>
+              <p>
+                Runs and optimises paid and search channels and reports on what each channel
+                delivers.
+              </p>
+              <div class="skills-label">Skills built in</div>
+              <div class="chips">
+                <span class="chip">Performance Marketing, SEO/SEM</span>
+                <span class="chip">Data-Driven Decision Making</span>
+              </div>
+            </article>
+
+            <article class="card reveal" style="--d: 1">
+              <h3>Product Marketing Manager</h3>
+              <p>
+                Connects customer understanding with product messaging and works across teams.
+              </p>
+              <div class="skills-label">Skills built in</div>
+              <div class="chips">
+                <span class="chip">Consumer Insights &amp; Positioning</span>
+                <span class="chip">Leadership &amp; Team Communication</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="info-box reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" />
+            </svg>
+            <span>
+              Roles and skill mapping are indicative. No placement rates, salaries or hiring partners
+              are stated or implied.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. Enrolment -->
+      <section id="enrolment" class="section" aria-labelledby="enrolment-h">
+        <div class="container">
+          <div class="sec-head reveal">
+            <span class="eyebrow">Admissions &amp; Enrolment</span>
+            <h2 id="enrolment-h" class="sec-title">What you need and how to apply</h2>
+          </div>
+
+          <div class="grid-3">
+            <article class="card reveal" style="--d: 0">
+              <h3>Eligibility</h3>
+              <p style="margin-top: 8px">
+                Bachelor's degree in any discipline; suited to early- to mid-career marketers, sales
+                professionals and entrepreneurs.
+              </p>
+              <p class="muted-note">Selection criteria are not specified.</p>
+            </article>
+
+            <article class="card reveal" style="--d: 1">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+                <h3>Documents</h3>
+                <span class="sample-badge">Sample list</span>
+              </div>
+              <ul class="doc-list">
+                <li>Degree certificate and transcripts</li>
+                <li>Government photo ID</li>
+                <li>Updated CV</li>
+                <li>English test if your degree was not in English</li>
+                <li>Attested copies of documents for international applicants</li>
+              </ul>
+            </article>
+
+            <article class="card reveal" style="--d: 2">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+                <h3>Intake</h3>
+                <span class="sample-badge sample-badge--warn">Sample</span>
+              </div>
+              <p style="margin-top: 8px">
+                Next intake January 2027; Applications close two weeks before the intake starts.
+              </p>
+              <p class="muted-note">Confirm dates for this programme with admissions.</p>
+            </article>
+          </div>
+
+          <div class="steps-row reveal">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <h3 style="font-size: 16.5px; margin-bottom: 4px">Register</h3>
+              <p style="font-size: 14px; color: var(--muted)">
+                Create your account and choose a programme
+              </p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <h3 style="font-size: 16.5px; margin-bottom: 4px">Upload documents</h3>
+              <p style="font-size: 14px; color: var(--muted)">
+                Send your certificates and ID
+              </p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <h3 style="font-size: 16.5px; margin-bottom: 4px">Pay the fee</h3>
+              <p style="font-size: 14px; color: var(--muted)">
+                Confirm fee and payment options first
+              </p>
+            </div>
+            <div class="step-card">
+              <div class="step-num">4</div>
+              <h3 style="font-size: 16.5px; margin-bottom: 4px">Start learning</h3>
+              <p style="font-size: 14px; color: var(--muted)">
+                Receive your login and join your first class
+              </p>
+            </div>
+          </div>
+
+          <p class="muted-note">
+            Admission steps are a sample of the platform process. Fee and payment details are
+            unverified and must be confirmed with admissions.
+          </p>
+        </div>
+      </section>
+
+      <!-- 13. Experience -->
+      <section id="experience" class="section section--wash" aria-labelledby="experience-h">
+        <div class="container">
+          <div class="sec-head reveal">
+            <span class="eyebrow">Student Experience</span>
+            <h2 id="experience-h" class="sec-title">How studying here works day to day</h2>
+          </div>
+
+          <div class="two-col">
+            <div class="reveal" style="--d: 0">
+              <label class="img-slot" data-slot="experience" aria-label="Experience section photo placeholder">
+                <img src="" alt="LearnSpace classroom interface preview" />
+                <div class="img-slot-inner">
+                  <span class="img-slot-ic" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                      <circle cx="12" cy="13" r="4" />
+                    </svg>
+                  </span>
+                  <span class="img-slot-hint">Suggested: LearnSpace online classroom &amp; study workspace (4:3)</span>
+                  <span class="img-slot-cta">Click to preview your image</span>
+                </div>
+                <input type="file" accept="image/*" aria-label="Upload Experience preview image" />
+              </label>
+            </div>
+
+            <div class="exp-rows reveal" style="--d: 1">
+              <article class="exp-row-card">
+                <div class="exp-row-ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 style="font-size: 16.5px; margin-bottom: 4px">Learning format</h3>
+                  <p style="font-size: 14.5px; color: var(--muted)">
+                    Live online classes and recorded lectures, with optional in-person campus
+                    orientation and weekend workshops.
+                  </p>
+                </div>
+              </article>
+
+              <article class="exp-row-card">
+                <div class="exp-row-ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="12" rx="2" /><path d="M2 20h20" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 style="font-size: 16.5px; margin-bottom: 4px">Platform</h3>
+                  <p style="font-size: 14.5px; color: var(--muted)">
+                    LearnSpace is the platform for classes, recordings and assessments.
+                  </p>
+                </div>
+              </article>
+
+              <article class="exp-row-card">
+                <div class="exp-row-ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 style="font-size: 16.5px; margin-bottom: 4px">Academic resources</h3>
+                  <p style="font-size: 14.5px; color: var(--muted)">
+                    Recorded lectures, learning resources and assessments are provided through
+                    LearnSpace.
+                  </p>
+                </div>
+              </article>
+
+              <article class="exp-row-card">
+                <div class="exp-row-ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 style="font-size: 16.5px; margin-bottom: 4px">Student support</h3>
+                  <p style="font-size: 14.5px; color: var(--muted)">
+                    Dedicated academic advisors and mentor office hours are described as part of the
+                    platform. Programme-specific support is to be confirmed.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. FAQ -->
+      <section id="faqs" class="section" aria-labelledby="faq-h">
+        <div class="container">
+          <div class="sec-head reveal">
+            <span class="eyebrow">Frequently Asked Questions</span>
+            <h2 id="faq-h" class="sec-title">Before you decide</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>
+                <span>What is hybrid learning in this programme?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-body"><div class="faq-body-inner"><p>Most learning is online, through live classes and recorded lectures. Optional in-person sessions such as a campus orientation and weekend workshops add face-to-face time.</p></div></div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>How often would I need to visit campus?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-body"><div class="faq-body-inner"><p>Campus sessions are optional and scheduled in advance. The number and dates of sessions for this programme were not supplied, so ask admissions for the current schedule.</p></div></div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Who is eligible to apply?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-body"><div class="faq-body-inner"><p>A bachelor's degree in any discipline. The programme is aimed at early- to mid-career marketers, sales professionals and entrepreneurs. Selection criteria beyond this are not specified.</p></div></div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Which documents will I need?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-body"><div class="faq-body-inner"><p>The sample list is a degree certificate and transcripts, a government photo ID and an updated CV, plus an English test and attested copies where relevant. Confirm the final list with admissions.</p></div></div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>What does the programme cost, and how can I pay?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-body"><div class="faq-body-inner"><p>The fee shown is ₹1,65,000 and is sample data that has not been verified. Payment methods and any instalment options have not been confirmed, so please check with admissions before paying.</p></div></div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>How is my work assessed?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-body"><div class="faq-body-inner"><p>Assessment formats and weightage are not in the supplied information. The programme does include a pitch reviewed by CMO mentors and a capstone presented to a panel.</p></div></div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Can the curriculum change?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-body"><div class="faq-body-inner"><p>The curriculum on this page is a sample. The institute confirms the syllabus that applies to your intake.</p></div></div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Is there a placement guarantee?</span>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-body"><div class="faq-body-inner"><p>No placement outcomes are stated. The final semester includes career portfolio and interview readiness clinics, which support your preparation but do not promise a result.</p></div></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. Final Conversion Band -->
+      <section id="final-cta" class="cta-band" aria-labelledby="final-cta-h">
+        <div class="container two-col">
+          <div class="reveal" style="--d: 0">
+            <span class="eyebrow">Final step</span>
+            <h2 id="final-cta-h">Ready to take the next step?</h2>
+            <p class="cta-band-lead">
+              Apply now, ask a question, or request the brochure. An admissions advisor can confirm
+              the fee, intake dates and documents for this programme.
+            </p>
+            <div class="hero-ctas" style="margin-bottom: 0">
+              <a href="#enq-name" class="btn btn-hero-white">Apply Now</a>
+              <button type="button" class="btn btn-hero-ghost" id="btn-brochure-2">
+                Download brochure
+              </button>
+            </div>
+          </div>
+
+          <div class="enq-card reveal" style="--d: 1">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+              <h3 style="font-size: 22px">Enquiry form</h3>
+              <span class="sample-badge">Sample</span>
+            </div>
+            <p style="font-size: 14px; color: var(--muted); margin-top: 4px">
+              We will contact you about the MBA in Marketing and Brand Strategy.
+            </p>
+
+            <form class="enq-form" id="enq-form" novalidate>
+              <div class="field">
+                <label for="enq-name">Full name</label>
+                <input id="enq-name" type="text" placeholder="Enter your full name" required />
+                <div class="field-err" id="err-name">Please enter your full name (at least 2 characters).</div>
+              </div>
+
+              <div class="field">
+                <label for="enq-email">Email address</label>
+                <input id="enq-email" type="email" placeholder="you@example.com" required />
+                <div class="field-err" id="err-email">Please enter a valid email address.</div>
+              </div>
+
+              <div class="field">
+                <label for="enq-phone">Phone number</label>
+                <input id="enq-phone" type="tel" placeholder="+91 98765 00000" required />
+                <div class="field-err" id="err-phone">Please enter a valid phone number (min 7 digits).</div>
+              </div>
+
+              <div class="field">
+                <label>Preferred learning format</label>
+                <div class="seg-radios" role="radiogroup" aria-label="Preferred learning format">
+                  <label class="seg-opt">
+                    <input type="radio" name="study-mode" value="Online" checked />
+                    <span>Online</span>
+                  </label>
+                  <label class="seg-opt">
+                    <input type="radio" name="study-mode" value="Hybrid" />
+                    <span>Hybrid</span>
+                  </label>
+                </div>
+              </div>
+
+              <label class="consent-row" for="enq-consent">
+                <input id="enq-consent" type="checkbox" required />
+                <span>
+                  I agree to be contacted regarding this programme.
+                </span>
+              </label>
+              <div class="field-err" id="err-consent">Please tick the consent box to continue.</div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%">
+                Request admissions call
+              </button>
+              <p class="muted-note" style="margin-top: 0; text-align: center">
+                Design preview, nothing is sent
+              </p>
+            </form>
+
+            <div class="enq-success" id="enq-success" role="status" aria-live="polite">
+              <div class="success-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h4 style="font-size: 20px">Enquiry preview recorded</h4>
+              <p style="font-size: 14px; color: var(--muted)">
+                Design preview, nothing is sent. In production, an admissions advisor confirms your
+                fee, intake dates, and documents.
+              </p>
+              <button type="button" class="btn btn-secondary btn-sm" id="enq-reset">
+                Send another preview enquiry
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 16. Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="#top" class="brand" style="color: var(--white)">
+              <span class="brand-mark" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </span>
+              <span>SkillsUp</span>
+            </a>
+            <p style="margin-top: 12px; font-size: 14.5px; color: rgba(240, 235, 255, 0.78); max-width: 30ch">
+              Online degrees and postgraduate diplomas built for working professionals.
+            </p>
+          </div>
+
+          <div>
+            <div class="footer-title">Courses</div>
+            <ul class="footer-links">
+              <li><a href="#discover">Executive MBA in Business Administration</a></li>
+              <li><a href="#discover">MBA in Business Analytics and AI</a></li>
+              <li><a href="#discover">PG Diploma in Data Analytics</a></li>
+              <li><a href="#roadmap">All Courses &amp; Filters</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-title">Explore</div>
+            <ul class="footer-links">
+              <li><a href="#experience">About SkillsUp</a></li>
+              <li><a href="#enrolment">How to Apply</a></li>
+              <li><a href="#faqs">Common Questions (FAQ)</a></li>
+              <li><a href="#enrolment">Degree Validity</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="footer-title">Contact</div>
+            <ul class="footer-links">
+              <li><a href="#final-cta">Contact &amp; Advisors</a></li>
+              <li><a href="mailto:admissions@skillsup.edu">admissions@skillsup.edu (sample)</a></li>
+              <li><a href="tel:+918000000000">+91 80 0000 0000 (sample)</a></li>
+              <li><a href="#final-cta">Apply Now</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 SkillsUp University (Sample demonstration site). All rights reserved.</span>
+          <span>Sample academic landing page</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        // Optional image overrides — drop real image URLs here later
+        const HERO_IMG = '';
+        const IMG = {
+          discover: '',
+          outcomes: '',
+          practice: '',
+          experience: '',
+        };
+
+        // Initialize any configured real image URLs
+        const heroBg = document.getElementById('hero-bg-photo');
+        const heroResetBtn = document.getElementById('hero-reset-btn');
+        if (HERO_IMG) {
+          heroBg.style.backgroundImage = 'url("' + HERO_IMG + '")';
+          heroBg.classList.add('has-photo');
+        }
+
+        document.querySelectorAll('.img-slot').forEach(function (slot) {
+          var key = slot.getAttribute('data-slot');
+          var imgEl = slot.querySelector('img');
+          if (IMG[key] && imgEl) {
+            imgEl.src = IMG[key];
+            slot.classList.add('has-img');
+          }
+          var input = slot.querySelector('input[type="file"]');
+          if (input && imgEl) {
+            input.addEventListener('change', function (e) {
+              var file = e.target.files && e.target.files[0];
+              if (!file) return;
+              var objUrl = URL.createObjectURL(file);
+              imgEl.src = objUrl;
+              slot.classList.add('has-img');
+            });
+          }
+        });
+
+        // Hero photo local file preview
+        var heroFileInput = document.getElementById('hero-img-input');
+        if (heroFileInput) {
+          heroFileInput.addEventListener('change', function (e) {
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            var url = URL.createObjectURL(file);
+            heroBg.style.backgroundImage = 'url("' + url + '")';
+            heroBg.classList.add('has-photo');
+            heroResetBtn.classList.add('is-shown');
+          });
+        }
+        if (heroResetBtn) {
+          heroResetBtn.addEventListener('click', function () {
+            heroBg.style.backgroundImage = '';
+            heroBg.classList.remove('has-photo');
+            heroResetBtn.classList.remove('is-shown');
+            if (heroFileInput) heroFileInput.value = '';
+          });
+        }
+
+        // Mobile drawer toggle
+        var burger = document.getElementById('nav-burger');
+        var drawer = document.getElementById('mob-drawer');
+        if (burger && drawer) {
+          burger.addEventListener('click', function () {
+            var next = !drawer.classList.contains('is-open');
+            drawer.classList.toggle('is-open', next);
+            burger.setAttribute('aria-expanded', String(next));
+          });
+          drawer.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+              drawer.classList.remove('is-open');
+              burger.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        // Toast helper + Brochure buttons
+        var toastEl = document.getElementById('toast');
+        var toastTimer = null;
+        function showToast(msg) {
+          if (!toastEl) return;
+          toastEl.textContent = msg;
+          toastEl.classList.add('is-shown');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toastEl.classList.remove('is-shown');
+          }, 3600);
+        }
+
+        ['btn-brochure', 'btn-brochure-2'].forEach(function (id) {
+          var b = document.getElementById(id);
+          if (b) {
+            b.addEventListener('click', function () {
+              showToast('Demo only: no brochure file was supplied for this programme.');
+            });
+          }
+        });
+
+        // Roadmap data & nested accordion rendering
+        var ROADMAP = [
+          {
+            sem: 'Semester 1',
+            title: 'Core Foundations',
+            subjects: [
+              {
+                code: '1.1',
+                title: 'Managerial Economics & Business Decision Analysis',
+                explores:
+                  'Applies economic reasoning such as demand, pricing, costs and market structure to everyday management choices, and introduces structured ways of weighing options under uncertainty.',
+                learn:
+                  'Frame a business decision, identify the economic forces behind it, and compare alternatives against clear criteria.',
+                matters:
+                  'Gives marketers a financial footing for pricing, budget and investment conversations with leadership.',
+              },
+              {
+                code: '1.2',
+                title: 'Performance Marketing, SEO/SEM & Paid Acquisition Systems',
+                explores:
+                  'Examines how search, paid media and owned channels work together as one acquisition system, from audience targeting and bidding logic to landing pages and funnel measurement.',
+                learn:
+                  'Plan a channel mix, set measurable acquisition goals and read campaign results to decide where to invest next.',
+                matters:
+                  'Builds the hands-on judgement needed to manage digital budgets and to explain results to stakeholders.',
+              },
+              {
+                code: '1.3',
+                title: 'Consumer Insights, Brand Architecture & Positioning Strategy',
+                explores:
+                  'Connects research on customer needs and behaviour with how a brand is structured, named and positioned against alternatives.',
+                learn:
+                  'Turn customer evidence into a positioning statement and a coherent brand architecture.',
+                matters:
+                  'Provides the strategic base for later campaigns, so messaging stays consistent across products and channels.',
+              },
+            ],
+          },
+          {
+            sem: 'Semester 2',
+            title: 'Functional Specialization',
+            subjects: [
+              {
+                code: '2.1',
+                title: 'Marketing Analytics, Attribution & Retention Lifecycle Design',
+                explores:
+                  'Looks at how marketing impact is measured across touchpoints and how retention journeys are designed after the first purchase.',
+                learn:
+                  'Interpret attribution views, recognise their limits and design lifecycle programmes that keep customers engaged.',
+                matters:
+                  'Helps teams move from counting clicks to understanding which activities create value over time.',
+              },
+              {
+                code: '2.2',
+                title: 'Data-Driven Decision Making & Applied Quantitative Lab',
+                explores:
+                  'A practice-oriented lab that applies quantitative methods to business questions, testing assumptions with data instead of instinct.',
+                learn:
+                  'Select a suitable method, analyse a dataset and communicate the finding and its uncertainty clearly.',
+                matters:
+                  'Strengthens evidence-based habits used in reporting, forecasting and experimentation.',
+              },
+              {
+                code: '2.3',
+                title: 'Organisational Leadership & Team Communication',
+                explores:
+                  'Explores how managers lead teams, align stakeholders and communicate decisions in cross-functional settings.',
+                learn:
+                  'Plan and deliver clear communication, give constructive feedback and align people around a shared goal.',
+                matters:
+                  'Prepares learners for the step from individual contributor to team or function lead.',
+              },
+            ],
+          },
+          {
+            sem: 'Semester 3',
+            title: 'Advanced Electives & Practice',
+            subjects: [
+              {
+                code: '3.1',
+                title: 'Marketing Studio & Executive Case Seminars',
+                explores:
+                  'Seminar-style sessions in which learners analyse business cases and present recommendations in the manner of an executive briefing.',
+                learn:
+                  'Diagnose a case, build a recommendation and defend it under questioning.',
+                matters:
+                  'Develops the structured thinking and presentation skills expected in senior discussions.',
+              },
+              {
+                code: '3.2',
+                title: 'Global Markets, Operations & Risk Governance',
+                explores:
+                  'Introduces how organisations operate across markets, manage delivery and cost, and govern risk.',
+                learn:
+                  'Assess the operational and risk implications of entering or scaling in a new market.',
+                matters:
+                  'Adds the cross-functional awareness that keeps marketing plans realistic and compliant.',
+              },
+              {
+                code: '3.3',
+                title: 'Industry Mentor Review & Pre-Capstone Proposal',
+                explores:
+                  'Learners shape a capstone proposal and receive review from industry mentors before the final project begins.',
+                learn:
+                  'Define a focused problem, set success measures and refine a plan using expert feedback.',
+                matters:
+                  'Turns early ideas into a project plan that is ready to execute.',
+              },
+            ],
+          },
+          {
+            sem: 'Semester 4',
+            title: 'Applied Capstone Project',
+            subjects: [
+              {
+                code: '4.1',
+                title: 'Integrated Omnichannel Brand & Growth Launch Capstone',
+                explores:
+                  'The culminating project in which learners plan a brand and growth launch that coordinates channels, messaging and measurement.',
+                learn:
+                  'Integrate strategy, channels and analytics into one launch plan and justify each choice.',
+                matters:
+                  'Produces a substantial piece of work that demonstrates applied capability.',
+              },
+              {
+                code: '4.2',
+                title: 'Live Faculty & Practitioner Panel Presentation',
+                explores:
+                  'Learners present their capstone work to a panel of faculty and practitioners and respond to questions.',
+                learn:
+                  'Present a strategy concisely and handle critical questions with evidence.',
+                matters:
+                  'Practises the high-stakes presentation setting common in leadership and client work.',
+              },
+              {
+                code: '4.3',
+                title: 'Career Portfolio & Interview Readiness Clinics',
+                explores:
+                  'Guided clinics that help learners organise programme work into a portfolio and prepare for interviews.',
+                learn:
+                  'Present your projects clearly and rehearse concise answers about your experience.',
+                matters:
+                  'Helps learners communicate what they can do to employers or internal decision-makers.',
+              },
+            ],
+          },
+        ];
+
+        var chevSvg =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+
+        var timelineEl = document.getElementById('roadmap-timeline');
+        var toggleAllBtn = document.getElementById('roadmap-toggle-all');
+        var allAccordions = [];
+
+        function setExpanded(trigger, panel, open) {
+          trigger.setAttribute('aria-expanded', String(open));
+          panel.classList.toggle('is-open', open);
+        }
+
+        function syncToggleAllLabel() {
+          if (!toggleAllBtn) return;
+          var anyClosed = allAccordions.some(function (item) {
+            return !item.panel.classList.contains('is-open');
+          });
+          toggleAllBtn.textContent = anyClosed ? 'Expand all' : 'Collapse all';
+        }
+
+        if (timelineEl) {
+          ROADMAP.forEach(function (semObj, sIdx) {
+            var semOpen = sIdx === 0;
+            var block = document.createElement('article');
+            block.className = 'sem-block';
+
+            var semPanelId = 'sem-panel-' + sIdx;
+            block.innerHTML =
+              '<span class="sem-dot" aria-hidden="true"></span>' +
+              '<button type="button" class="sem-trigger" aria-expanded="' + semOpen + '" aria-controls="' + semPanelId + '">' +
+                '<span class="sem-trigger-title"><span class="sem-tag">' + semObj.sem + '</span>' + semObj.title + '</span>' +
+                '<span class="acc-chev" aria-hidden="true">' + chevSvg + '</span>' +
+              '</button>' +
+              '<div class="acc-panel' + (semOpen ? ' is-open' : '') + '" id="' + semPanelId + '">' +
+                '<div class="acc-panel-inner"><div class="sem-body"></div></div>' +
+              '</div>';
+
+            var semTrigger = block.querySelector('.sem-trigger');
+            var semPanel = block.querySelector('.acc-panel');
+            var semBody = block.querySelector('.sem-body');
+
+            allAccordions.push({ trigger: semTrigger, panel: semPanel });
+            semTrigger.addEventListener('click', function () {
+              var next = !semPanel.classList.contains('is-open');
+              setExpanded(semTrigger, semPanel, next);
+              syncToggleAllLabel();
+            });
+
+            semObj.subjects.forEach(function (sub, jIdx) {
+              var subOpen = sIdx === 0 && jIdx === 0;
+              var subCard = document.createElement('div');
+              subCard.className = 'subj-card';
+              var subPanelId = 'sub-panel-' + sIdx + '-' + jIdx;
+
+              subCard.innerHTML =
+                '<button type="button" class="subj-trigger" aria-expanded="' + subOpen + '" aria-controls="' + subPanelId + '">' +
+                  '<span class="subj-title"><span class="subj-code">' + sub.code + '</span>' + sub.title + '</span>' +
+                  '<span class="acc-chev" aria-hidden="true">' + chevSvg + '</span>' +
+                '</button>' +
+                '<div class="acc-panel' + (subOpen ? ' is-open' : '') + '" id="' + subPanelId + '">' +
+                  '<div class="acc-panel-inner">' +
+                    '<div class="subj-details">' +
+                      '<div class="subj-row"><strong>What it explores</strong><p>' + sub.explores + '</p></div>' +
+                      '<div class="subj-row"><strong>You will learn to</strong><p>' + sub.learn + '</p></div>' +
+                      '<div class="subj-row"><strong>Why it matters</strong><p>' + sub.matters + '</p></div>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>';
+
+              var subTrig = subCard.querySelector('.subj-trigger');
+              var subPanel = subCard.querySelector('.acc-panel');
+              allAccordions.push({ trigger: subTrig, panel: subPanel });
+              subTrig.addEventListener('click', function () {
+                var next = !subPanel.classList.contains('is-open');
+                setExpanded(subTrig, subPanel, next);
+                syncToggleAllLabel();
+              });
+
+              semBody.appendChild(subCard);
+            });
+
+            timelineEl.appendChild(block);
+          });
+        }
+
+        if (toggleAllBtn) {
+          toggleAllBtn.addEventListener('click', function () {
+            var anyClosed = allAccordions.some(function (item) {
+              return !item.panel.classList.contains('is-open');
+            });
+            allAccordions.forEach(function (item) {
+              setExpanded(item.trigger, item.panel, anyClosed);
+            });
+            syncToggleAllLabel();
+          });
+        }
+
+        // Scrollspy for sticky sub-nav
+        var spyLinks = Array.from(document.querySelectorAll('#subnav-links .subnav-link'));
+        var spyTargets = spyLinks
+          .map(function (a) {
+            return document.querySelector(a.getAttribute('href'));
+          })
+          .filter(Boolean);
+
+        function updateScrollspy() {
+          var offset = 156;
+          var currentId = spyTargets[0] ? spyTargets[0].id : 'discover';
+          for (var i = 0; i < spyTargets.length; i++) {
+            var rect = spyTargets[i].getBoundingClientRect();
+            if (rect.top <= offset) {
+              currentId = spyTargets[i].id;
+            }
+          }
+          spyLinks.forEach(function (a) {
+            var active = a.getAttribute('href') === '#' + currentId;
+            a.classList.toggle('is-active', active);
+          });
+        }
+        window.addEventListener('scroll', updateScrollspy, { passive: true });
+        updateScrollspy();
+
+        // Scroll-reveal observer + fallback for fast jumps / deep links
+        var reveals = Array.from(document.querySelectorAll('.reveal'));
+        var io = null;
+        function revealVisible() {
+          var vh = window.innerHeight || document.documentElement.clientHeight;
+          reveals.forEach(function (el) {
+            if (el.classList.contains('is-in')) return;
+            var rect = el.getBoundingClientRect();
+            if (rect.top <= vh * 0.98) {
+              el.classList.add('is-in');
+              if (io) io.unobserve(el);
+            }
+          });
+        }
+        if ('IntersectionObserver' in window) {
+          io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-in');
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.02 }
+          );
+          reveals.forEach(function (el) {
+            io.observe(el);
+          });
+          var revealRaf = 0;
+          window.addEventListener(
+            'scroll',
+            function () {
+              if (revealRaf) return;
+              revealRaf = requestAnimationFrame(function () {
+                revealRaf = 0;
+                revealVisible();
+              });
+            },
+            { passive: true }
+          );
+          revealVisible();
+        } else {
+          reveals.forEach(function (el) {
+            el.classList.add('is-in');
+          });
+        }
+
+        // Enquiry form inline validation & preview state
+        var form = document.getElementById('enq-form');
+        var successBox = document.getElementById('enq-success');
+        var resetFormBtn = document.getElementById('enq-reset');
+
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var nameEl = document.getElementById('enq-name');
+            var emailEl = document.getElementById('enq-email');
+            var phoneEl = document.getElementById('enq-phone');
+            var consentEl = document.getElementById('enq-consent');
+
+            var validName = nameEl.value.trim().length >= 2;
+            var validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailEl.value.trim());
+            var digits = phoneEl.value.replace(/\D/g, '');
+            var validPhone = digits.length >= 7;
+            var validConsent = consentEl.checked;
+
+            nameEl.classList.toggle('is-invalid', !validName);
+            document.getElementById('err-name').classList.toggle('is-shown', !validName);
+            emailEl.classList.toggle('is-invalid', !validEmail);
+            document.getElementById('err-email').classList.toggle('is-shown', !validEmail);
+            phoneEl.classList.toggle('is-invalid', !validPhone);
+            document.getElementById('err-phone').classList.toggle('is-shown', !validPhone);
+            document.getElementById('err-consent').classList.toggle('is-shown', !validConsent);
+
+            if (validName && validEmail && validPhone && validConsent) {
+              form.style.display = 'none';
+              successBox.classList.add('is-shown');
+            }
+          });
+        }
+
+        if (resetFormBtn) {
+          resetFormBtn.addEventListener('click', function () {
+            form.reset();
+            form.style.display = 'grid';
+            successBox.classList.remove('is-shown');
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

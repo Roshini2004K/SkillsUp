@@ -5,8 +5,9 @@ export const FACULTY_HEADER = {
   eyebrow: 'Faculty',
   title: 'Learn from scholars and senior practitioners',
   subtitle:
-    'Every module pairs academic rigour with real boardroom perspective from faculty and visiting industry leaders.',
-  sampleNote: 'Sample faculty profiles for demonstration purposes.',
+    'Programmes pair academic rigour with practitioner feedback. Profiles below are sample placeholders while partner faculty credentials await confirmation.',
+  sampleNote:
+    'Sample Faculty Preview — Names, titles and photos shown are illustrative placeholders; official faculty profiles await institutional verification.',
 };
 
 export const FACULTY_PROFILES = [

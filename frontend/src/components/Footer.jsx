@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { BRAND, FOOTER_COLUMNS } from '../data/degree';
 import skillsPathLogo from '../assets/brand/skillspath-logo.png';
 
@@ -7,20 +8,18 @@ export default function Footer({
   columns = FOOTER_COLUMNS,
   onNavigate,
 }) {
+  const navigate = useNavigate();
+
   const handleLinkClick = (event, href) => {
-    if (!onNavigate || !href || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')) {
-      return;
-    }
-    if (href.startsWith('#')) {
-      const target = document.getElementById(href.slice(1));
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+    if (!href || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')) {
       return;
     }
     event.preventDefault();
-    onNavigate(href);
+    if (onNavigate) {
+      onNavigate(href);
+    } else {
+      navigate(href);
+    }
   };
 
   return (
@@ -63,19 +62,35 @@ export default function Footer({
             <p className="ls-footer-copy">{brand.copyright}</p>
             <div className="ls-footer-page-links">
               <a
-                href="/degree"
+                href="/courses"
                 className="ls-footer-link"
-                onClick={(e) => handleLinkClick(e, '/degree')}
+                onClick={(e) => handleLinkClick(e, '/courses')}
               >
-                Aurora Light · Degree Validity
+                Courses
               </a>
               <span aria-hidden="true">·</span>
               <a
-                href="/program"
+                href="/faq"
                 className="ls-footer-link"
-                onClick={(e) => handleLinkClick(e, '/program')}
+                onClick={(e) => handleLinkClick(e, '/faq')}
               >
-                Pro Light · Program Overview
+                FAQ
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href="/terms"
+                className="ls-footer-link"
+                onClick={(e) => handleLinkClick(e, '/terms')}
+              >
+                Terms
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href="/privacy"
+                className="ls-footer-link"
+                onClick={(e) => handleLinkClick(e, '/privacy')}
+              >
+                Privacy
               </a>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { HERO_SLIDES } from '../data/heroSlides';
 
 const SLIDE_DURATION_MS = 5000;
@@ -197,9 +198,15 @@ export default function HeroCarousel() {
                 aria-hidden={!isCurrent}
                 aria-label={`Slide ${n + 1} of ${preparedSlides.length}`}
               >
-                <h1 className="t" aria-label={slide.title}>
-                  {renderSplitText(slide.titleWords, `t-${n}`)}
-                </h1>
+                {n === 0 ? (
+                  <h1 className="t" aria-label={slide.title}>
+                    {renderSplitText(slide.titleWords, `t-${n}`)}
+                  </h1>
+                ) : (
+                  <h2 className="t" aria-label={slide.title}>
+                    {renderSplitText(slide.titleWords, `t-${n}`)}
+                  </h2>
+                )}
                 <p className="hi">
                   {slide.animation === 'type'
                     ? slide.highlight
@@ -207,17 +214,34 @@ export default function HeroCarousel() {
                 </p>
                 <p className="dsc">{slide.description}</p>
                 <div className="acts">
-                  <a
-                    className={`btn ${
-                      slide.primaryCta.label === 'Explore Programmes' ? 'sweep' : 'pri'
-                    }`}
-                    href={slide.primaryCta.href}
-                  >
-                    {slide.primaryCta.label}
-                  </a>
-                  <a className="btn ghost" href={slide.secondaryCta.href}>
-                    {slide.secondaryCta.label}
-                  </a>
+                  {slide.primaryCta.href.startsWith('/') ? (
+                    <Link
+                      className={`btn ${
+                        slide.primaryCta.label === 'Explore Programmes' ? 'sweep' : 'pri'
+                      }`}
+                      to={slide.primaryCta.href}
+                    >
+                      {slide.primaryCta.label}
+                    </Link>
+                  ) : (
+                    <a
+                      className={`btn ${
+                        slide.primaryCta.label === 'Explore Programmes' ? 'sweep' : 'pri'
+                      }`}
+                      href={slide.primaryCta.href}
+                    >
+                      {slide.primaryCta.label}
+                    </a>
+                  )}
+                  {slide.secondaryCta.href.startsWith('/') ? (
+                    <Link className="btn ghost" to={slide.secondaryCta.href}>
+                      {slide.secondaryCta.label}
+                    </Link>
+                  ) : (
+                    <a className="btn ghost" href={slide.secondaryCta.href}>
+                      {slide.secondaryCta.label}
+                    </a>
+                  )}
                 </div>
                 <ul className="pts">
                   {slide.points.map((point, q) => (

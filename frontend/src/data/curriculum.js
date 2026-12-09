@@ -6,8 +6,8 @@ export const CURRICULUM_HEADER = {
   title: 'Built for modern decision-makers',
   subtitle:
     'A structured two-year pathway combining core business foundations, focused electives, and an industry-mentored capstone.',
-  ctaLabel: 'Download full syllabus',
-  ctaHref: '#contact',
+  ctaLabel: 'Browse syllabus resources',
+  ctaHref: '/resources?category=curriculum',
   sampleNote: 'Sample curriculum outline — subject to academic board review.',
 };
 

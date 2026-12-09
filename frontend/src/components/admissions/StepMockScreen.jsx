@@ -94,7 +94,7 @@ function RegisterScreen({ revealed }) {
         <span className="adm-hybrid-note">Online + campus sessions</span>
       </div>
 
-      <AnimatedButton variant="orange" className="adm-mock-cta" showArrow={false} href="#apply">
+      <AnimatedButton variant="orange" className="adm-mock-cta" showArrow={false} href="/register">
         Create account
       </AnimatedButton>
     </div>

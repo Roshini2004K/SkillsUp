@@ -133,6 +133,7 @@ export const FIELD_META = {
 export const PROGRAMS = [
   {
     id: 0,
+    slug: 'executive-mba-business-administration',
     title: 'Executive MBA in Business Administration',
     level: 'MBA',
     field: 'Management',
@@ -147,6 +148,7 @@ export const PROGRAMS = [
   },
   {
     id: 1,
+    slug: 'mba-digital-finance-fintech',
     title: 'MBA in Digital Finance and Fintech',
     level: 'MBA',
     field: 'Finance',
@@ -161,6 +163,7 @@ export const PROGRAMS = [
   },
   {
     id: 2,
+    slug: 'pg-diploma-data-analytics',
     title: 'PG Diploma in Data Analytics',
     level: 'Diploma',
     field: 'Analytics & AI',
@@ -175,6 +178,7 @@ export const PROGRAMS = [
   },
   {
     id: 3,
+    slug: 'mba-business-analytics-ai',
     title: 'MBA in Business Analytics and AI',
     level: 'MBA',
     field: 'Analytics & AI',
@@ -189,6 +193,7 @@ export const PROGRAMS = [
   },
   {
     id: 4,
+    slug: 'mba-marketing-brand-strategy',
     title: 'MBA in Marketing and Brand Strategy',
     level: 'MBA',
     field: 'Marketing',
@@ -203,6 +208,7 @@ export const PROGRAMS = [
   },
   {
     id: 5,
+    slug: 'mba-human-resource-management',
     title: 'MBA in Human Resource Management',
     level: 'MBA',
     field: 'Management',
@@ -217,6 +223,7 @@ export const PROGRAMS = [
   },
   {
     id: 6,
+    slug: 'pg-diploma-financial-management',
     title: 'PG Diploma in Financial Management',
     level: 'Diploma',
     field: 'Finance',
@@ -231,6 +238,7 @@ export const PROGRAMS = [
   },
   {
     id: 7,
+    slug: 'pg-diploma-digital-marketing',
     title: 'PG Diploma in Digital Marketing',
     level: 'Diploma',
     field: 'Marketing',
@@ -245,6 +253,7 @@ export const PROGRAMS = [
   },
   {
     id: 8,
+    slug: 'mba-information-technology-management',
     title: 'MBA in Information Technology Management',
     level: 'MBA',
     field: 'Technology',
@@ -259,6 +268,7 @@ export const PROGRAMS = [
   },
   {
     id: 9,
+    slug: 'pg-diploma-cloud-devops',
     title: 'PG Diploma in Cloud and DevOps',
     level: 'Diploma',
     field: 'Technology',
@@ -314,4 +324,82 @@ export function formatINR(amount) {
   return `₹${INR_FORMATTER.format(Math.round(Number(amount || 0)))}`;
 }
 
+export const PROGRAM_DURATIONS = [...new Set(PROGRAMS.map((p) => p.months))].sort((a, b) => a - b);
+
 export const FEATURED_PROGRAM = PROGRAMS[0];
+
+export function getCourseByParam(param) {
+  if (!param) return null;
+  const normalized = String(param).trim().toLowerCase();
+  return (
+    PROGRAMS.find(
+      (p) => p.slug === normalized || String(p.id) === normalized
+    ) || null
+  );
+}
+
+export function getSemesterCurriculum(program) {
+  if (!program) return [];
+  const meta = FIELD_META[program.field] || FIELD_META.Management;
+  const learn = meta.learn || [];
+
+  if (program.months >= 24) {
+    return [
+      {
+        semester: 'Semester 1',
+        title: 'Core Foundations',
+        modules: [
+          'Managerial Economics & Business Decision Analysis',
+          learn[1] || 'Financial Accounting & Corporate Reporting',
+          learn[0] || 'Core Domain Strategy & Foundations',
+        ],
+      },
+      {
+        semester: 'Semester 2',
+        title: 'Functional Specialization',
+        modules: [
+          learn[2] || 'Applied Specialization Workshops',
+          'Data-Driven Decision Making & Applied Quantitative Lab',
+          'Organisational Leadership & Team Communication',
+        ],
+      },
+      {
+        semester: 'Semester 3',
+        title: 'Advanced Electives & Practice',
+        modules: [
+          `${program.field} Studio & Executive Case Seminars`,
+          'Global Markets, Operations & Risk Governance',
+          'Industry Mentor Review & Pre-Capstone Proposal',
+        ],
+      },
+      {
+        semester: 'Semester 4',
+        title: 'Applied Capstone Project',
+        modules: [
+          learn[3] || 'Real-World Industry Capstone Project',
+          'Live Faculty & Practitioner Panel Presentation',
+          'Career Portfolio & Interview Readiness Clinics',
+        ],
+      },
+    ];
+  }
+
+  return [
+    {
+      semester: 'Semester 1',
+      title: 'Core Frameworks & Tools',
+      modules: [
+        learn[0] || `Foundations of ${program.field}`,
+        learn[1] || 'Applied Methods & Problem Solving',
+      ],
+    },
+    {
+      semester: 'Semester 2',
+      title: 'Applied Practice & Capstone',
+      modules: [
+        learn[2] || 'Domain Implementation & Case Labs',
+        learn[3] || `Applied ${program.field} Capstone Project`,
+      ],
+    },
+  ];
+}

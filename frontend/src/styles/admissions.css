@@ -202,7 +202,7 @@
   padding: 0 19px;
   border-radius: 20px 20px 0 0;
   border-bottom: 0;
-  background: var(--b-bg);
+  background: var(--b-tab-bg, var(--b-bg));
   color: var(--b-ink);
   display: inline-flex;
   align-items: center;

@@ -2832,3 +2832,21 @@ footer.ls-footer--navy {
   display: block;
   object-fit: contain;
 }
+
+/* Contact Page Textarea & Links */
+.ls-form-card textarea.ls-textarea {
+  height: auto;
+  min-height: 112px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.sp-inline-link {
+  color: var(--violet);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sp-inline-link:hover {
+  text-decoration: underline;
+}

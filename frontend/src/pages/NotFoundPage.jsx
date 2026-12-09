@@ -1,18 +1,13 @@
+import { Link } from 'react-router-dom';
+import Header from '../components/Header';
 import Footer from '../components/Footer';
-import Navbar from '../components/Navbar';
 
-export default function NotFoundPage({ onNavigate, missingPath = '' }) {
-  const go = (href) => (event) => {
-    if (!onNavigate) return;
-    event.preventDefault();
-    onNavigate(href);
-  };
-
+export default function NotFoundPage({ missingPath = '' }) {
   return (
     <div className="ls-page ls-page--pro">
-      <Navbar currentRoute="/404" onNavigate={onNavigate} />
+      <Header alwaysSolid />
 
-      <main id="main-content" className="ls-main ls-notfound-main">
+      <main id="main-content" className="ls-main ls-notfound-main sp-page-main">
         <section className="ls-section ls-notfound-sec" aria-labelledby="notfound-heading">
           <div className="ls-container">
             <div className="ls-card ls-card--pro ls-notfound-card">
@@ -27,22 +22,22 @@ export default function NotFoundPage({ onNavigate, missingPath = '' }) {
               </p>
 
               <div className="ls-notfound-actions">
-                <a href="/" className="ls-btn ls-btn--gradient" onClick={go('/')}>
+                <Link to="/" className="ls-btn ls-btn--gradient">
                   Back to Home
-                </a>
-                <a href="/program" className="ls-btn ls-btn--ghost" onClick={go('/program')}>
-                  Explore Programs
-                </a>
-                <a href="/degree" className="ls-btn ls-btn--ghost" onClick={go('/degree')}>
-                  Degree Validity
-                </a>
+                </Link>
+                <Link to="/courses" className="ls-btn ls-btn--ghost">
+                  Explore Courses
+                </Link>
+                <Link to="/contact" className="ls-btn ls-btn--ghost">
+                  Contact Us
+                </Link>
               </div>
             </div>
           </div>
         </section>
       </main>
 
-      <Footer variant="navy" onNavigate={onNavigate} />
+      <Footer variant="navy" />
     </div>
   );
 }

@@ -19,7 +19,6 @@ const TRENDING_OVERRIDES = [
     banner: '/images/trending/exec-mba.webp',
     bannerAlt: 'Executives collaborating on business strategy for the Executive MBA programme',
     icon: 'briefcase',
-    href: '#apply',
   },
   {
     programId: 1,
@@ -36,7 +35,6 @@ const TRENDING_OVERRIDES = [
     banner: '/images/trending/fintech.webp',
     bannerAlt: 'Digital banking and fintech analytics charts for the Digital Finance MBA',
     icon: 'coins',
-    href: '#apply',
   },
   {
     programId: 2,
@@ -53,7 +51,6 @@ const TRENDING_OVERRIDES = [
     banner: '/images/trending/data-analytics.webp',
     bannerAlt: 'Data visualisations and SQL dashboards for the PG Diploma in Data Analytics',
     icon: 'chart',
-    href: '#apply',
   },
   {
     programId: 3,
@@ -70,7 +67,6 @@ const TRENDING_OVERRIDES = [
     banner: '/images/trending/ai-analytics.webp',
     bannerAlt: 'Artificial intelligence and machine learning models for the Business Analytics and AI MBA',
     icon: 'cpu',
-    href: '#apply',
   },
   {
     programId: 4,
@@ -87,7 +83,6 @@ const TRENDING_OVERRIDES = [
     banner: '/images/trending/marketing.webp',
     bannerAlt: 'Creative brand strategy and digital campaign planning for the Marketing MBA',
     icon: 'megaphone',
-    href: '#apply',
   },
 ];
 
@@ -96,11 +91,16 @@ export const TRENDING_COURSES = TRENDING_OVERRIDES.map((item) => {
   const monthly = computeMonthlyEmi(program.fee, program.months);
   return {
     ...item,
+    slug: program.slug,
+    university: program.university,
+    degree: program.degree,
+    hybrid: program.hybrid,
     title: program.title,
     meta: `${program.degree} · ${program.months} months`,
     fee: program.fee,
     months: program.months,
     price: formatINR(program.fee),
     emi: `${formatINR(monthly)}/mo`,
+    href: `/courses/${program.slug}`,
   };
 });

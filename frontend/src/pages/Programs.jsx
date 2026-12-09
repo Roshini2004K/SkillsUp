@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { PROGRAMS, TAG_RANK } from '../data/programs';
 import FilterBar from '../components/programs/FilterBar';
 import ProgramRow from '../components/programs/ProgramRow';
@@ -60,7 +61,10 @@ export default function Programs({
   initialSelectedId = null,
   selectionNonce = 0,
   onApplyProgram,
+  mode = 'popular',
+  headingTag,
 }) {
+  const HeadingTag = headingTag || (mode === 'popular' ? 'h2' : 'h1');
   const [category, setCategory] = useState(() => mapLevelToCategory(initialLevel));
   const [search, setSearch] = useState('');
   const [budget, setBudget] = useState(0);
@@ -135,9 +139,12 @@ export default function Programs({
     [filtered, selectedId]
   );
 
+  const isPopularHome = mode === 'popular';
+  const effectivePageSize = isPopularHome ? 4 : PAGE_SIZE;
+
   const visiblePrograms = useMemo(
-    () => filtered.slice(0, visibleCount),
-    [filtered, visibleCount]
+    () => filtered.slice(0, isPopularHome ? 4 : visibleCount),
+    [filtered, isPopularHome, visibleCount]
   );
 
   const hasActiveFilters =
@@ -210,9 +217,9 @@ export default function Programs({
                 <span className="pg-eyebrow-dot" aria-hidden="true" />
                 Admissions open
               </span>
-              <h1 className="pg-hero-title">
+              <HeadingTag className="pg-hero-title">
                 Programs built around your career, not your calendar
-              </h1>
+              </HeadingTag>
               <p className="pg-hero-sub">
                 Programs from leading partner universities. Study online or in a hybrid format, with
                 0% EMI on every program.
@@ -283,28 +290,42 @@ export default function Programs({
               </div>
             </div>
 
-            {filtered.length > PAGE_SIZE && (
+            {isPopularHome ? (
               <div className="pg-show-more">
                 <div className="pg-show-more-info">
                   <p className="pg-progress-text">
-                    Showing {visiblePrograms.length} of {filtered.length} programs
+                    Showing {visiblePrograms.length} popular of {filtered.length} total courses
                   </p>
-                  <div className="pg-progress-track" aria-hidden="true">
-                    <span
-                      className="pg-progress-fill"
-                      style={{ width: `${progressPercent}%` }}
-                    />
-                  </div>
                 </div>
-                <button
-                  type="button"
-                  className={`pg-show-more-btn${allVisible ? ' is-expanded' : ''}`}
-                  onClick={handleToggleShowMore}
-                >
-                  <span>{allVisible ? 'Show less' : 'Show more programs'}</span>
-                  <ChevronDownIcon className="pg-show-more-chev" />
-                </button>
+                <Link to="/courses" className="pg-show-more-btn">
+                  <span>View all {PROGRAMS.length} courses</span>
+                  <ChevronDownIcon className="pg-show-more-chev pg-chev-right" />
+                </Link>
               </div>
+            ) : (
+              filtered.length > PAGE_SIZE && (
+                <div className="pg-show-more">
+                  <div className="pg-show-more-info">
+                    <p className="pg-progress-text">
+                      Showing {visiblePrograms.length} of {filtered.length} programs
+                    </p>
+                    <div className="pg-progress-track" aria-hidden="true">
+                      <span
+                        className="pg-progress-fill"
+                        style={{ width: `${progressPercent}%` }}
+                      />
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className={`pg-show-more-btn${allVisible ? ' is-expanded' : ''}`}
+                    onClick={handleToggleShowMore}
+                  >
+                    <span>{allVisible ? 'Show less' : 'Show more programs'}</span>
+                    <ChevronDownIcon className="pg-show-more-chev" />
+                  </button>
+                </div>
+              )
             )}
           </>
         )}

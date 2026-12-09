@@ -1,17 +1,31 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  FEATURED_PROGRAM,
-  PROGRAMS,
-  TAG_RANK,
-  computeMonthlyEmi,
-  formatINR,
-} from '../data/programs';
-import { MORE_NAV_ITEMS, PRIMARY_NAV_LINKS } from '../data/navigation';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { FEATURED_PROGRAM, PROGRAMS, TAG_RANK } from '../data/programs';
+import { EXPLORE_NAV_ITEMS } from '../data/navigation';
+import { usePlatform } from '../context/PlatformContext';
+import { formatCurrencyAmount } from '../services/countryCurrencyService';
+import { coursesService } from '../services/domainServices';
 import skillsPathLogo from '../assets/brand/skillspath-logo.png';
 import SearchOverlay from './SearchOverlay';
 import RippleLink from './RippleLink';
 
-function MoreIcon({ name }) {
+function LevelIcon({ level }) {
+  if (level === 'MBA') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2 9l10-5 10 5-10 5z" />
+        <path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+    </svg>
+  );
+}
+
+function ExploreIcon({ name }) {
   switch (name) {
     case 'book':
       return (
@@ -34,6 +48,12 @@ function MoreIcon({ name }) {
           <path d="M9 12l2 2 4-4" />
         </svg>
       );
+    case 'chart':
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+        </svg>
+      );
     case 'help':
     default:
       return (
@@ -45,39 +65,25 @@ function MoreIcon({ name }) {
   }
 }
 
-function LevelIcon({ level }) {
-  if (level === 'MBA') {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M2 9l10-5 10 5-10 5z" />
-        <path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
-    </svg>
-  );
-}
-
 function getFocusableMenuItems(container) {
   if (!container) return [];
   return Array.from(container.querySelectorAll('a[href], button:not([disabled])'));
 }
 
-export default function Header({
-  isProgramsPage = false,
-  activeSection = '',
-  openDropdown,
-  onOpenDropdownChange,
-  programsButtonLabel,
-  onSelectProgram,
-  onSelectLevel,
-}) {
-  const [solid, setSolid] = useState(false);
+export default function Header({ alwaysSolid = false }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { user, countryCode } = usePlatform();
+
+  const portalTarget = user ? '/student' : '/login';
+  const portalLabel = user ? 'Learner Portal' : 'Login';
+  const applyTarget = user ? '/student/apply' : '/apply';
+
+  const [solid, setSolid] = useState(alwaysSolid);
+  const [openDropdown, setOpenDropdown] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileProgramsOpen, setMobileProgramsOpen] = useState(false);
+  const [mobileExploreOpen, setMobileExploreOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -89,9 +95,12 @@ export default function Header({
   const programsWrapRef = useRef(null);
   const programsBtnRef = useRef(null);
   const programsMenuRef = useRef(null);
-  const moreWrapRef = useRef(null);
-  const moreBtnRef = useRef(null);
-  const moreMenuRef = useRef(null);
+  const exploreWrapRef = useRef(null);
+  const exploreBtnRef = useRef(null);
+  const exploreMenuRef = useRef(null);
+
+  const isCoursesRoute = location.pathname.startsWith('/courses');
+  const isExploreRoute = EXPLORE_NAV_ITEMS.some((item) => location.pathname === item.href);
 
   const mbaColumn = useMemo(
     () =>
@@ -109,14 +118,26 @@ export default function Header({
     []
   );
 
-  const featuredEmi = computeMonthlyEmi(FEATURED_PROGRAM.fee, FEATURED_PROGRAM.months);
+  const featuredPricing = coursesService.getCoursePriceForCountry(FEATURED_PROGRAM, countryCode);
 
   useEffect(() => {
+    setOpenDropdown(null);
+    setMenuOpen(false);
+    setMobileProgramsOpen(false);
+    setMobileExploreOpen(false);
+    setSearchOpen(false);
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    if (alwaysSolid || location.pathname !== '/') {
+      setSolid(true);
+      return undefined;
+    }
     const onScroll = () => setSolid(window.scrollY > 40);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [alwaysSolid, location.pathname]);
 
   // Lock body scroll while mobile menu is open
   useEffect(() => {
@@ -135,6 +156,7 @@ export default function Header({
   const closeMobileMenu = useCallback((returnFocus = false) => {
     setMenuOpen(false);
     setMobileProgramsOpen(false);
+    setMobileExploreOpen(false);
     if (returnFocus) {
       window.requestAnimationFrame(() => burgerBtnRef.current?.focus());
     }
@@ -143,8 +165,8 @@ export default function Header({
   const openSearch = useCallback(() => {
     setSearchOpen(true);
     setMenuOpen(false);
-    onOpenDropdownChange(null);
-  }, [onOpenDropdownChange]);
+    setOpenDropdown(null);
+  }, []);
 
   const closeSearch = useCallback((skipFocus) => {
     setSearchOpen(false);
@@ -162,16 +184,11 @@ export default function Header({
     }
   };
 
-  const handleToggleDropdown = useCallback(
-    (key) => {
-      if (searchOpen) {
-        setSearchOpen(false);
-        setSearchQuery('');
-      }
-      onOpenDropdownChange(openDropdown === key ? null : key);
-    },
-    [searchOpen, openDropdown, onOpenDropdownChange]
-  );
+  const handleToggleDropdown = useCallback((key) => {
+    setSearchOpen(false);
+    setSearchQuery('');
+    setOpenDropdown((prev) => (prev === key ? null : key));
+  }, []);
 
   // Global keyboard shortcuts for search, Esc for dropdowns & mobile menu
   useEffect(() => {
@@ -186,13 +203,13 @@ export default function Header({
           return;
         }
         if (openDropdown === 'programs') {
-          onOpenDropdownChange(null);
+          setOpenDropdown(null);
           programsBtnRef.current?.focus();
           return;
         }
-        if (openDropdown === 'more') {
-          onOpenDropdownChange(null);
-          moreBtnRef.current?.focus();
+        if (openDropdown === 'explore') {
+          setOpenDropdown(null);
+          exploreBtnRef.current?.focus();
           return;
         }
       }
@@ -205,17 +222,17 @@ export default function Header({
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [searchOpen, menuOpen, openDropdown, openSearch, closeSearch, closeMobileMenu, onOpenDropdownChange]);
+  }, [searchOpen, menuOpen, openDropdown, openSearch, closeSearch, closeMobileMenu]);
 
-  // Click outside closes Programs / More dropdowns and mobile menu
+  // Click outside closes Our Programs / Explore popups and mobile menu
   useEffect(() => {
     if (!openDropdown && !menuOpen) return undefined;
     const onMouseDown = (e) => {
       if (openDropdown === 'programs' && programsWrapRef.current && !programsWrapRef.current.contains(e.target)) {
-        onOpenDropdownChange(null);
+        setOpenDropdown(null);
       }
-      if (openDropdown === 'more' && moreWrapRef.current && !moreWrapRef.current.contains(e.target)) {
-        onOpenDropdownChange(null);
+      if (openDropdown === 'explore' && exploreWrapRef.current && !exploreWrapRef.current.contains(e.target)) {
+        setOpenDropdown(null);
       }
       if (menuOpen && headerRef.current && !headerRef.current.contains(e.target)) {
         closeMobileMenu(false);
@@ -223,21 +240,19 @@ export default function Header({
     };
     document.addEventListener('mousedown', onMouseDown);
     return () => document.removeEventListener('mousedown', onMouseDown);
-  }, [openDropdown, menuOpen, onOpenDropdownChange, closeMobileMenu]);
+  }, [openDropdown, menuOpen, closeMobileMenu]);
 
-  // Keyboard navigation inside Explore Programs and More dropdowns
+  // Keyboard navigation inside Explore dropdown
   const handleTriggerKeyDown = (key, menuRef) => (e) => {
-    if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        if (openDropdown !== key) {
-          handleToggleDropdown(key);
-        }
-        window.requestAnimationFrame(() => {
-          const items = getFocusableMenuItems(menuRef.current);
-          items[0]?.focus();
-        });
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (openDropdown !== key) {
+        setOpenDropdown(key);
       }
+      window.requestAnimationFrame(() => {
+        const items = getFocusableMenuItems(menuRef.current);
+        items[0]?.focus();
+      });
     } else if (e.key === 'ArrowUp' && openDropdown === key) {
       e.preventDefault();
       const items = getFocusableMenuItems(menuRef.current);
@@ -264,51 +279,32 @@ export default function Header({
       items[items.length - 1]?.focus();
     } else if (e.key === 'Escape') {
       e.preventDefault();
-      onOpenDropdownChange(null);
+      setOpenDropdown(null);
       triggerRef.current?.focus();
     }
   };
 
   const handleDropdownBlur = (wrapRef, key) => (e) => {
     if (openDropdown === key && wrapRef.current && !wrapRef.current.contains(e.relatedTarget)) {
-      onOpenDropdownChange(null);
+      setOpenDropdown(null);
     }
   };
 
-  const scrollToHash = useCallback((href) => {
-    if (!href || !href.startsWith('#')) return;
-    const target = document.querySelector(href);
-    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, []);
-
-  const handleProgramPick = (program, e) => {
-    if (e) e.preventDefault();
-    onSelectProgram(program);
-    onOpenDropdownChange(null);
-    closeMobileMenu(false);
-    scrollToHash('#programs');
-  };
-
-  const handleLevelPick = (level, e) => {
-    if (e) e.preventDefault();
-    onSelectLevel(level);
-    onOpenDropdownChange(null);
-    closeMobileMenu(false);
-    scrollToHash('#programs');
-  };
-
-  const handleAnchorLinkClick = (href) => (e) => {
-    e.preventDefault();
-    onOpenDropdownChange(null);
-    closeMobileMenu(false);
-    scrollToHash(href);
-  };
+  const handleRouteNavigate = useCallback(
+    (href) => (e) => {
+      if (e) e.preventDefault();
+      setOpenDropdown(null);
+      closeMobileMenu(false);
+      navigate(href);
+    },
+    [closeMobileMenu, navigate]
+  );
 
   const isProgramsOpen = openDropdown === 'programs';
-  const isMoreOpen = openDropdown === 'more';
+  const isExploreOpen = openDropdown === 'explore';
   const headerClasses = [
     solid ? 'solid' : '',
-    solid && isProgramsPage ? 'programs-header' : '',
+    solid ? 'programs-header' : '',
     searchOpen ? 'searching' : '',
   ]
     .filter(Boolean)
@@ -318,19 +314,20 @@ export default function Header({
     <header ref={headerRef} className={headerClasses}>
       <div className="wrap">
         <nav aria-label="Primary navigation">
-          <a
+          <Link
             className="logo logo--brand-img"
-            href="#top"
+            to="/"
             aria-label="SkillsPath home"
-            onClick={(e) => {
-              e.preventDefault();
+            onClick={() => {
               closeMobileMenu(false);
-              onOpenDropdownChange(null);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              setOpenDropdown(null);
+              if (location.pathname === '/') {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
             }}
           >
             <img src={skillsPathLogo} alt="SkillsPath" className="logo-img" />
-          </a>
+          </Link>
 
           <div ref={midRef} className="mid">
             <button
@@ -370,7 +367,20 @@ export default function Header({
                   </button>
                 </div>
 
-                {/* Desktop Explore Programs Dropdown (opens on click + keyboard) */}
+                {/* 1. Home */}
+                <NavLink
+                  to="/"
+                  end
+                  className={({ isActive }) => (isActive ? 'is-current' : undefined)}
+                  onClick={() => {
+                    setOpenDropdown(null);
+                    closeMobileMenu(false);
+                  }}
+                >
+                  Home
+                </NavLink>
+
+                {/* 2. Our Programs (Click Suggestion Popup, no border) */}
                 <div
                   ref={programsWrapRef}
                   className={`ni${isProgramsOpen ? ' open' : ''}`}
@@ -379,17 +389,14 @@ export default function Header({
                   <button
                     ref={programsBtnRef}
                     type="button"
-                    className={`nl nl-sweep${isProgramsPage || activeSection === 'programs' ? ' is-current' : ''}`}
-                    aria-current={isProgramsPage || activeSection === 'programs' ? 'page' : undefined}
+                    className={`nl${isCoursesRoute ? ' is-current' : ''}`}
                     aria-haspopup="menu"
                     aria-expanded={isProgramsOpen}
                     aria-controls="programs-menu"
                     onClick={() => handleToggleDropdown('programs')}
                     onKeyDown={handleTriggerKeyDown('programs', programsMenuRef)}
                   >
-                    <span className="nl-lbl">
-                      {isProgramsPage ? 'Explore Programs' : programsButtonLabel}
-                    </span>{' '}
+                    <span>Our Programs</span>
                     <span className="nl-chev" aria-hidden="true">
                       <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M6 9l6 6 6-6" />
@@ -402,77 +409,97 @@ export default function Header({
                     id="programs-menu"
                     className="dd mega"
                     role="menu"
-                    aria-label="Explore Programs"
+                    aria-label="Our Programs suggestions"
                     onKeyDown={handleMenuKeyDown(programsMenuRef, programsBtnRef)}
                   >
                     <div className="mcol" id="mc1">
                       <div className="dh">MBA programs</div>
-                      {mbaColumn.map((program, idx) => (
-                        <a
-                          key={program.id}
-                          role="menuitem"
-                          className="di dd-item"
-                          style={{ '--i': idx }}
-                          href="#programs"
-                          tabIndex={isProgramsOpen ? 0 : -1}
-                          onClick={(e) => handleProgramPick(program, e)}
-                        >
-                          <span className="ic">
-                            <LevelIcon level="MBA" />
-                          </span>
-                          <span>
-                            <b>{program.title}</b>
-                            <small>
-                              {program.months} months · {formatINR(program.fee)}
-                            </small>
-                          </span>
-                        </a>
-                      ))}
-                      <a
+                      {mbaColumn.map((program, idx) => {
+                        const pricing = coursesService.getCoursePriceForCountry(program, countryCode);
+                        return (
+                          <Link
+                            key={program.id}
+                            role="menuitem"
+                            className="di dd-item"
+                            style={{ '--i': idx }}
+                            to={`/courses/${program.slug}`}
+                            tabIndex={isProgramsOpen ? 0 : -1}
+                            onClick={() => {
+                              setOpenDropdown(null);
+                              closeMobileMenu(false);
+                            }}
+                          >
+                            <span className="ic">
+                              <LevelIcon level="MBA" />
+                            </span>
+                            <span>
+                              <b>{program.title}</b>
+                              <small>
+                                {program.months} months ·{' '}
+                                {formatCurrencyAmount(pricing.totalFee, countryCode)}
+                              </small>
+                            </span>
+                          </Link>
+                        );
+                      })}
+                      <Link
                         role="menuitem"
                         className="va dd-item"
                         style={{ '--i': mbaColumn.length }}
-                        href="#programs"
+                        to="/courses?degree=MBA"
                         tabIndex={isProgramsOpen ? 0 : -1}
-                        onClick={(e) => handleLevelPick('MBA', e)}
+                        onClick={() => {
+                          setOpenDropdown(null);
+                          closeMobileMenu(false);
+                        }}
                       >
                         View all MBA programs →
-                      </a>
+                      </Link>
                     </div>
 
                     <div className="mcol" id="mc2">
                       <div className="dh">Postgraduate diplomas</div>
-                      {diplomaColumn.map((program, idx) => (
-                        <a
-                          key={program.id}
-                          role="menuitem"
-                          className="di dd-item"
-                          style={{ '--i': mbaColumn.length + 1 + idx }}
-                          href="#programs"
-                          tabIndex={isProgramsOpen ? 0 : -1}
-                          onClick={(e) => handleProgramPick(program, e)}
-                        >
-                          <span className="ic">
-                            <LevelIcon level="Diploma" />
-                          </span>
-                          <span>
-                            <b>{program.title}</b>
-                            <small>
-                              {program.months} months · {formatINR(program.fee)}
-                            </small>
-                          </span>
-                        </a>
-                      ))}
-                      <a
+                      {diplomaColumn.map((program, idx) => {
+                        const pricing = coursesService.getCoursePriceForCountry(program, countryCode);
+                        return (
+                          <Link
+                            key={program.id}
+                            role="menuitem"
+                            className="di dd-item"
+                            style={{ '--i': mbaColumn.length + 1 + idx }}
+                            to={`/courses/${program.slug}`}
+                            tabIndex={isProgramsOpen ? 0 : -1}
+                            onClick={() => {
+                              setOpenDropdown(null);
+                              closeMobileMenu(false);
+                            }}
+                          >
+                            <span className="ic">
+                              <LevelIcon level="Diploma" />
+                            </span>
+                            <span>
+                              <b>{program.title}</b>
+                              <small>
+                                {program.months} months ·{' '}
+                                {formatCurrencyAmount(pricing.totalFee, countryCode)}
+                              </small>
+                            </span>
+                          </Link>
+                        );
+                      })}
+                      <Link
                         role="menuitem"
                         className="va dd-item"
                         style={{ '--i': mbaColumn.length + 1 + diplomaColumn.length }}
-                        href="#programs"
+                        to="/courses?degree=Diploma"
                         tabIndex={isProgramsOpen ? 0 : -1}
-                        onClick={(e) => handleLevelPick('Diploma', e)}
+                        onClick={() => {
+                          setOpenDropdown(null);
+                          closeMobileMenu(false);
+                        }}
                       >
                         View all diplomas →
-                      </a>
+                      </Link>
                     </div>
 
                     <div
@@ -487,24 +514,44 @@ export default function Header({
                         professionals.
                       </p>
                       <div className="pr">
-                        {formatINR(featuredEmi)}/month
-                        <small>0% EMI · total {formatINR(FEATURED_PROGRAM.fee)}</small>
+                        {formatCurrencyAmount(featuredPricing.monthlyEmi, countryCode)}/month
+                        <small>
+                          0% EMI · total {formatCurrencyAmount(featuredPricing.totalFee, countryCode)}
+                        </small>
                       </div>
                       <RippleLink
                         role="menuitem"
                         className="go"
                         rippleTone="brand"
-                        href="#apply"
+                        href={`/courses/${FEATURED_PROGRAM.slug}`}
                         tabIndex={isProgramsOpen ? 0 : -1}
-                        onClick={handleAnchorLinkClick('#apply')}
+                        onClick={handleRouteNavigate(`/courses/${FEATURED_PROGRAM.slug}`)}
                       >
-                        Apply now
+                        View course
                       </RippleLink>
+                      <Link
+                        role="menuitem"
+                        className="va"
+                        style={{
+                          margin: '10px 0 0',
+                          padding: '6px 4px',
+                          color: '#ffffff',
+                          fontSize: '13.5px',
+                        }}
+                        to="/courses"
+                        tabIndex={isProgramsOpen ? 0 : -1}
+                        onClick={() => {
+                          setOpenDropdown(null);
+                          closeMobileMenu(false);
+                        }}
+                      >
+                        Browse all {PROGRAMS.length} programmes →
+                      </Link>
                     </div>
                   </div>
                 </div>
 
-                {/* Mobile Expandable Explore Programs Dropdown */}
+                {/* Mobile Collapsible Our Programs Suggestions */}
                 <div className="mob-prog-wrap">
                   <button
                     type="button"
@@ -513,7 +560,7 @@ export default function Header({
                     aria-controls="mob-programs-list"
                     onClick={() => setMobileProgramsOpen((prev) => !prev)}
                   >
-                    <span>Explore Programs</span>
+                    <span>Our Programs</span>
                     <span className="mob-prog-chev" aria-hidden="true">
                       {mobileProgramsOpen ? '−' : '+'}
                     </span>
@@ -523,111 +570,165 @@ export default function Header({
                     className="mob-prog-list"
                     hidden={!mobileProgramsOpen}
                   >
-                    {PROGRAMS.slice(0, 6).map((program) => (
-                      <a
-                        key={program.id}
-                        href="#programs"
-                        className="mob-prog-item"
-                        onClick={(e) => handleProgramPick(program, e)}
-                      >
-                        <span>{program.title}</span>
-                        <small>
-                          {program.months} mo · {formatINR(program.fee)}
-                        </small>
-                      </a>
-                    ))}
-                    <a
-                      href="#programs"
+                    {PROGRAMS.slice(0, 6).map((program) => {
+                      const pricing = coursesService.getCoursePriceForCountry(program, countryCode);
+                      return (
+                        <Link
+                          key={program.id}
+                          to={`/courses/${program.slug}`}
+                          className="mob-prog-item"
+                          onClick={() => closeMobileMenu(false)}
+                        >
+                          <span>{program.title}</span>
+                          <small>
+                            {program.months} mo ·{' '}
+                            {formatCurrencyAmount(pricing.totalFee, countryCode)}
+                          </small>
+                        </Link>
+                      );
+                    })}
+                    <Link
+                      to="/courses"
                       className="mob-prog-all"
-                      onClick={(e) => handleLevelPick('All', e)}
+                      onClick={() => closeMobileMenu(false)}
                     >
-                      View all {PROGRAMS.length} programs →
-                    </a>
+                      View all {PROGRAMS.length} programmes →
+                    </Link>
                   </div>
                 </div>
 
-                {PRIMARY_NAV_LINKS.map((link) => {
-                  const isActive = activeSection === link.sectionId;
-                  return (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      className={isActive ? 'is-current' : undefined}
-                      aria-current={isActive ? 'location' : undefined}
-                      onClick={handleAnchorLinkClick(link.href)}
-                    >
-                      {link.label}
-                    </a>
-                  );
-                })}
+                {/* 3. Admissions */}
+                <NavLink
+                  to="/admissions"
+                  className={({ isActive }) => (isActive ? 'is-current' : undefined)}
+                  onClick={() => {
+                    setOpenDropdown(null);
+                    closeMobileMenu(false);
+                  }}
+                >
+                  Admissions
+                </NavLink>
 
+                {/* 4. About Us */}
+                <NavLink
+                  to="/about"
+                  className={({ isActive }) => (isActive ? 'is-current' : undefined)}
+                  onClick={() => {
+                    setOpenDropdown(null);
+                    closeMobileMenu(false);
+                  }}
+                >
+                  About Us
+                </NavLink>
+
+                {/* 5. Explore (Desktop Click & Keyboard Dropdown) */}
                 <div
-                  ref={moreWrapRef}
-                  className={`ni${isMoreOpen ? ' open' : ''}`}
-                  onBlur={handleDropdownBlur(moreWrapRef, 'more')}
+                  ref={exploreWrapRef}
+                  className={`ni${isExploreOpen ? ' open' : ''}`}
+                  onBlur={handleDropdownBlur(exploreWrapRef, 'explore')}
                 >
                   <button
-                    ref={moreBtnRef}
+                    ref={exploreBtnRef}
                     type="button"
-                    className="nl"
+                    className={`nl${isExploreRoute ? ' is-current' : ''}`}
                     aria-haspopup="menu"
-                    aria-expanded={isMoreOpen}
-                    aria-controls="more-menu"
-                    onClick={() => handleToggleDropdown('more')}
-                    onKeyDown={handleTriggerKeyDown('more', moreMenuRef)}
+                    aria-expanded={isExploreOpen}
+                    aria-controls="explore-menu"
+                    onClick={() => handleToggleDropdown('explore')}
+                    onKeyDown={handleTriggerKeyDown('explore', exploreMenuRef)}
                   >
-                    More{' '}
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M6 9l6 6 6-6" />
-                    </svg>
+                    <span>Explore</span>
+                    <span className="nl-chev" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 9l6 6 6-6" />
+                      </svg>
+                    </span>
                   </button>
                   <div
-                    ref={moreMenuRef}
-                    id="more-menu"
+                    ref={exploreMenuRef}
+                    id="explore-menu"
                     className="dd more"
                     role="menu"
-                    aria-label="More sections"
-                    onKeyDown={handleMenuKeyDown(moreMenuRef, moreBtnRef)}
+                    aria-label="Explore secondary information"
+                    onKeyDown={handleMenuKeyDown(exploreMenuRef, exploreBtnRef)}
                   >
-                    {MORE_NAV_ITEMS.map((item, idx) => (
-                      <a
+                    {EXPLORE_NAV_ITEMS.map((item, idx) => (
+                      <Link
                         key={item.href}
                         role="menuitem"
-                        className="di dd-item"
+                        className={`di dd-item${location.pathname === item.href ? ' is-current' : ''}`}
                         style={{ '--i': idx }}
-                        href={item.href}
-                        tabIndex={isMoreOpen ? 0 : -1}
-                        onClick={handleAnchorLinkClick(item.href)}
+                        to={item.href}
+                        tabIndex={isExploreOpen ? 0 : -1}
+                        onClick={() => {
+                          setOpenDropdown(null);
+                          closeMobileMenu(false);
+                        }}
                       >
                         <span className="ic">
-                          <MoreIcon name={item.icon} />
+                          <ExploreIcon name={item.icon} />
                         </span>
                         <span>
                           <b>{item.title}</b>
                           <small>{item.subtitle}</small>
                         </span>
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 </div>
 
-                {MORE_NAV_ITEMS.map((item) => (
-                  <a
-                    key={`mob-${item.href}`}
-                    className="mob"
-                    href={item.href}
-                    onClick={handleAnchorLinkClick(item.href)}
+                {/* Mobile Collapsible Explore Menu */}
+                <div className="mob-prog-wrap">
+                  <button
+                    type="button"
+                    className={`mob-prog-toggle${mobileExploreOpen ? ' is-open' : ''}`}
+                    aria-expanded={mobileExploreOpen}
+                    aria-controls="mob-explore-list"
+                    onClick={() => setMobileExploreOpen((prev) => !prev)}
                   >
-                    {item.title}
-                  </a>
-                ))}
-                <a
-                  className="mob mob-login-link"
-                  href="#apply"
-                  onClick={handleAnchorLinkClick('#apply')}
+                    <span>Explore</span>
+                    <span className="mob-prog-chev" aria-hidden="true">
+                      {mobileExploreOpen ? '−' : '+'}
+                    </span>
+                  </button>
+                  <div
+                    id="mob-explore-list"
+                    className="mob-prog-list"
+                    hidden={!mobileExploreOpen}
+                  >
+                    {EXPLORE_NAV_ITEMS.map((item) => (
+                      <Link
+                        key={`mob-${item.href}`}
+                        to={item.href}
+                        className="mob-prog-item"
+                        onClick={() => closeMobileMenu(false)}
+                      >
+                        <span>{item.title}</span>
+                        <small>{item.subtitle}</small>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                {/* 6. Contact */}
+                <NavLink
+                  to="/contact"
+                  className={({ isActive }) => (isActive ? 'is-current' : undefined)}
+                  onClick={() => {
+                    setOpenDropdown(null);
+                    closeMobileMenu(false);
+                  }}
                 >
-                  Login
-                </a>
+                  Contact
+                </NavLink>
+
+                <Link
+                  className="mob mob-login-link"
+                  to={portalTarget}
+                  onClick={() => closeMobileMenu(false)}
+                >
+                  {portalLabel}
+                </Link>
               </div>
 
               <SearchOverlay
@@ -635,8 +736,8 @@ export default function Header({
                 query={searchQuery}
                 onQueryChange={setSearchQuery}
                 onClose={closeSearch}
-                onSelectProgram={(program) => handleProgramPick(program)}
-                onSelectSection={scrollToHash}
+                onSelectProgram={(program) => navigate(`/courses/${program.slug}`)}
+                onSelectSection={(href) => navigate(href)}
                 containerRef={midRef}
               />
             </div>
@@ -647,8 +748,8 @@ export default function Header({
               className="btn ghost btn-login-anim"
               id="login"
               rippleTone="brand"
-              href="#apply"
-              onClick={handleAnchorLinkClick('#apply')}
+              href={portalTarget}
+              onClick={handleRouteNavigate(portalTarget)}
             >
               <span className="btn-login-ic" aria-hidden="true">
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
@@ -657,12 +758,12 @@ export default function Header({
                   <path d="M3 10h9" />
                 </svg>
               </span>
-              <span>Login</span>
+              <span>{portalLabel}</span>
             </RippleLink>
             <RippleLink
               className="btn pri"
-              href="#apply"
-              onClick={handleAnchorLinkClick('#apply')}
+              href={applyTarget}
+              onClick={handleRouteNavigate(applyTarget)}
             >
               Apply Now
             </RippleLink>
@@ -676,7 +777,7 @@ export default function Header({
               aria-controls="lk"
               onClick={() => {
                 setSearchOpen(false);
-                onOpenDropdownChange(null);
+                setOpenDropdown(null);
                 setMenuOpen((prev) => !prev);
               }}
             >

@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import AchievementTile from '../components/AchievementTile';
 import AlumniCard from '../components/AlumniCard';
 import AwardCard from '../components/AwardCard';
@@ -8,7 +9,7 @@ import FeeCalculator from '../components/FeeCalculator';
 import FeesTable from '../components/FeesTable';
 import Footer from '../components/Footer';
 import LogoMarquee from '../components/LogoMarquee';
-import Navbar from '../components/Navbar';
+import Header from '../components/Header';
 import Section from '../components/Section';
 import SectionHeader from '../components/SectionHeader';
 import StatsPanel from '../components/StatsPanel';
@@ -17,9 +18,12 @@ import { ALUMNI_HEADER, ALUMNI_STORIES } from '../data/alumni';
 import { FEATURED_AWARD, SECONDARY_AWARDS } from '../data/awards';
 import { CURRICULUM_COLUMNS, CURRICULUM_HEADER } from '../data/curriculum';
 import { FACULTY_HEADER, FACULTY_PROFILES } from '../data/faculty';
-import { CALCULATOR_CONFIG, FEE_PROGRAMS, FEES_FOOTNOTE, FEES_HEADER } from '../data/fees';
+import { CALCULATOR_CONFIG, FEES_FOOTNOTE, FEES_HEADER } from '../data/fees';
 import { PARTNER_COMPANIES, PARTNER_ROW_TWO, PARTNERS_HEADER } from '../data/partners';
+import { PROGRAMS } from '../data/programs';
 import { PROGRAM_STATS, STATS_HEADER } from '../data/stats';
+import { usePlatform } from '../context/PlatformContext';
+import { coursesService } from '../services/domainServices';
 
 function DownloadIcon() {
   return (
@@ -47,32 +51,75 @@ export function ProLightSections({
   onNavigate,
   onRequestSyllabus,
 }) {
-  const [selectedProgramId, setSelectedProgramId] = useState(FEE_PROGRAMS[0].id);
-  const [calcFee, setCalcFee] = useState(CALCULATOR_CONFIG.defaultFee);
-  const [calcTenure, setCalcTenure] = useState(CALCULATOR_CONFIG.defaultTenure);
+  const navigate = useNavigate();
+  const { countryCode } = usePlatform();
+
+  const feePrograms = useMemo(
+    () =>
+      PROGRAMS.slice(0, 8).map((p) => {
+        const pricing = coursesService.getCoursePriceForCountry(p, countryCode);
+        return {
+          id: p.id,
+          slug: p.slug,
+          name: p.title,
+          durationMonths: p.months,
+          totalFee: pricing.totalFee,
+          monthlyEmi: pricing.monthlyEmi,
+        };
+      }),
+    [countryCode]
+  );
+
+  const [selectedProgramId, setSelectedProgramId] = useState(PROGRAMS[0].id);
+  const selectedFeeProgram =
+    feePrograms.find((item) => item.id === selectedProgramId) || feePrograms[0];
+  const [calcFee, setCalcFee] = useState(selectedFeeProgram.totalFee);
+  const [calcTenure, setCalcTenure] = useState(
+    CALCULATOR_CONFIG.tenures.includes(selectedFeeProgram.durationMonths)
+      ? selectedFeeProgram.durationMonths
+      : CALCULATOR_CONFIG.defaultTenure
+  );
+  const [syllabusNotice, setSyllabusNotice] = useState('');
+
+  useEffect(() => {
+    setCalcFee(selectedFeeProgram.totalFee);
+  }, [countryCode, selectedFeeProgram.totalFee]);
 
   const handleSelectProgram = (program) => {
     setSelectedProgramId(program.id);
-    const clampedFee = Math.max(
-      CALCULATOR_CONFIG.minFee,
-      Math.min(CALCULATOR_CONFIG.maxFee, program.totalFee)
-    );
-    setCalcFee(clampedFee);
+    setCalcFee(program.totalFee);
     if (CALCULATOR_CONFIG.tenures.includes(program.durationMonths)) {
       setCalcTenure(program.durationMonths);
     }
   };
 
-  const handleAdvisorCta = () => {
+  const handleRequestSyllabusClick = () => {
     if (onRequestSyllabus) {
       onRequestSyllabus();
       return;
     }
+    setSyllabusNotice(
+      'Opening the Resources & Syllabus Library…'
+    );
+    const target = '/resources?category=curriculum';
+    if (onNavigate) {
+      onNavigate(target);
+    } else {
+      navigate(target);
+    }
+  };
+
+  const handleAdvisorCta = () => {
     const contactEl = document.getElementById('contact') || document.getElementById('apply');
     if (contactEl) {
       contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else if (onNavigate) {
-      onNavigate('/degree#contact');
+      return;
+    }
+    const target = `/contact?course=${encodeURIComponent(selectedFeeProgram.slug)}#apply`;
+    if (onNavigate) {
+      onNavigate(target);
+    } else {
+      navigate(target);
     }
   };
 
@@ -87,17 +134,14 @@ export function ProLightSections({
           title={CURRICULUM_HEADER.title}
           subtitle={CURRICULUM_HEADER.subtitle}
           action={
-            <a
-              href={CURRICULUM_HEADER.ctaHref}
+            <button
+              type="button"
               className="ls-btn ls-btn--gradient"
-              onClick={(e) => {
-                e.preventDefault();
-                handleAdvisorCta();
-              }}
+              onClick={handleRequestSyllabusClick}
             >
               <DownloadIcon />
               <span>{CURRICULUM_HEADER.ctaLabel}</span>
-            </a>
+            </button>
           }
         />
 
@@ -106,7 +150,9 @@ export function ProLightSections({
             <CurriculumColumn key={column.id} column={column} index={idx} />
           ))}
         </div>
-        <p className="ls-section-note">{CURRICULUM_HEADER.sampleNote}</p>
+        <p className="ls-section-note">
+          {syllabusNotice || CURRICULUM_HEADER.sampleNote}
+        </p>
       </Section>
 
       {/* 2. FACULTY */}
@@ -198,7 +244,7 @@ export function ProLightSections({
         <div className="ls-fees-layout">
           <div className="ls-fees-left">
             <FeesTable
-              programs={FEE_PROGRAMS}
+              programs={feePrograms}
               selectedProgramId={selectedProgramId}
               onSelectProgram={handleSelectProgram}
             />
@@ -224,9 +270,9 @@ export function ProLightSections({
 export default function ProgramPage({ onNavigate }) {
   return (
     <div className="ls-page ls-page--pro">
-      <Navbar currentRoute="/program" onNavigate={onNavigate} />
+      <Header alwaysSolid />
 
-      <main id="main-content" className="ls-main">
+      <main id="main-content" className="ls-main sp-page-main">
         <ProLightSections firstHeadingAs="h1" onNavigate={onNavigate} />
       </main>
 

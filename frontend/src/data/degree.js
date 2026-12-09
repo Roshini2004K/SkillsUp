@@ -1,6 +1,5 @@
-// Copy and configuration for Page 1 ("Aurora light" – DegreePage),
-// AuroraClosingSections, shared Navbar, and Footer.
-// Program options and contact info are derived from single sources of truth.
+// Copy and configuration for Degree Validity, Contact / Advisor section,
+// shared Navbar, and dark blue Footer.
 
 import { CONTACT_INFO } from './contact';
 import { PROGRAMS } from './programs';
@@ -8,22 +7,21 @@ import { PROGRAMS } from './programs';
 export const BRAND = {
   name: 'SkillsPath University',
   shortName: 'SkillsPath',
-  tagline: 'UGC-entitled online degrees and postgraduate diplomas built for working professionals.',
+  tagline: 'Online degrees and postgraduate diplomas built for working professionals.',
   copyright: '© 2026 SkillsPath University (Sample demonstration site). All rights reserved.',
 };
 
 export const NAVBAR_CONFIG = {
   links: [
-    { label: 'Explore Programs', href: '/program', hash: '#curriculum', route: '/program', hasDropdown: true },
-    { label: 'Degree Validity', href: '/degree', hash: '#validity', route: '/degree' },
-    { label: 'Admissions', href: '/#admissions', hash: '#admissions', route: '/' },
-    { label: 'Fees', href: '/program#fees', hash: '#fees', route: '/program' },
-    { label: 'Contact', href: '/degree#contact', hash: '#contact', route: '/degree' },
+    { label: 'Home', href: '/', route: '/' },
+    { label: 'Courses', href: '/courses', route: '/courses', hasDropdown: true },
+    { label: 'About', href: '/about', route: '/about' },
+    { label: 'Contact', href: '/contact', route: '/contact' },
   ],
   loginLabel: 'Login',
-  loginHref: '/degree#contact',
+  loginHref: '/login',
   ctaLabel: 'Apply Now',
-  ctaHref: '/degree#contact',
+  ctaHref: '/apply',
 };
 
 export const DEGREE_VALIDITY = {
@@ -36,7 +34,7 @@ export const DEGREE_VALIDITY = {
       icon: 'globe',
       tone: 'violet-blue',
       title: 'Recognised abroad',
-      description: 'Evaluated by WES for use in Canada and the USA (sample).',
+      description: 'Evaluated by credential agencies for international academic and career recognition (sample).',
     },
     {
       id: 'verify',
@@ -50,7 +48,7 @@ export const DEGREE_VALIDITY = {
       icon: 'building',
       tone: 'violet-pink',
       title: 'Same standing as campus degrees',
-      description: "Awarded under the university's UGC entitlement (sample).",
+      description: 'Awarded by the partner university with full online verification (sample).',
     },
   ],
 };
@@ -69,23 +67,26 @@ export const ADVISOR_SECTION = {
   titleStart: "Ready to start? Let's plan your ",
   titleAccent: 'next step.',
   subtitle:
-    'Speak with an admissions advisor about program fit, credit transfer, 0% financing, or international degree verification.',
+    'Speak with an admissions advisor about course fit, credit options, 0% financing, or enrollment steps.',
   highlights: [
     '15-minute personal guidance call',
-    'Eligibility & scholarship check',
+    'Eligibility & financing overview',
     'No obligation · replies within 1 business day',
   ],
+  whatsappAvailable: CONTACT_INFO.whatsappAvailable,
   whatsappLabel: CONTACT_INFO.whatsappLabel,
   whatsappHref: CONTACT_INFO.whatsappHref,
-  formTitle: 'Request a call back',
-  formSubtitle: 'Complete 3 quick steps to schedule your sample consultation.',
-  submitLabel: 'Submit request',
-  submittingLabel: 'Sending request…',
+  whatsappFallbackNote: CONTACT_INFO.whatsappFallbackNote,
+  formTitle: 'Enrollment & Callback Enquiry (Local Preview)',
+  formSubtitle:
+    'Complete 3 quick steps to validate and save an enquiry preview in your browser. Backend submission is not yet connected.',
+  submitLabel: 'Save preview enquiry',
+  submittingLabel: 'Saving locally…',
   retryLabel: 'Try again',
-  successTitle: 'Callback request received',
+  successTitle: 'Enquiry saved locally (preview only)',
   successMessage:
-    'Thank you! An academic advisor will reach out during your preferred call window.',
-  resetLabel: 'Submit another enquiry',
+    'No message was sent to a server yet. Your enquiry details were validated and saved in this browser only until the PHP backend API is connected.',
+  resetLabel: 'Prepare another enquiry',
   countries: CONTACT_INFO.countries,
   callTimes: CONTACT_INFO.callTimes,
   programOptions: PROGRAMS.map((p) => p.title),
@@ -93,30 +94,32 @@ export const ADVISOR_SECTION = {
 
 export const FOOTER_COLUMNS = [
   {
-    heading: 'Programs',
+    heading: 'Courses & Partners',
     links: [
-      { label: PROGRAMS[0].title, href: '/program#curriculum' },
-      { label: PROGRAMS[3].title, href: '/program#fees' },
-      { label: 'PG Diplomas', href: '/program#fees' },
-      { label: 'Faculty & Mentors', href: '/program#faculty' },
+      { label: PROGRAMS[0].title, href: `/courses/${PROGRAMS[0].slug}` },
+      { label: PROGRAMS[3].title, href: `/courses/${PROGRAMS[3].slug}` },
+      { label: 'All Courses & Filters', href: '/courses' },
+      { label: 'Universities & Partners', href: '/universities' },
     ],
   },
   {
-    heading: 'Admissions',
+    heading: 'Explore',
     links: [
-      { label: 'Degree Validity', href: '/degree#validity' },
-      { label: 'How to Apply', href: '/#admissions' },
-      { label: 'Fees & 0% EMI', href: '/program#fees' },
-      { label: 'Alumni Stories', href: '/program#alumni' },
+      { label: 'Admissions & Eligibility', href: '/admissions' },
+      { label: 'Fees & Scholarships', href: '/scholarships' },
+      { label: 'Careers & Support', href: '/careers' },
+      { label: 'Resources & Guides', href: '/resources' },
+      { label: 'Verify Certificate', href: '/verify' },
     ],
   },
   {
-    heading: 'Contact',
+    heading: 'Support & Legal',
     links: [
-      { label: 'Talk to an Advisor', href: '/degree#contact' },
-      { label: CONTACT_INFO.emailLabel, href: CONTACT_INFO.emailHref },
-      { label: CONTACT_INFO.phoneLabel, href: CONTACT_INFO.phoneHref },
-      { label: 'Verify a Degree (SP-0000)', href: '/degree#validity' },
+      { label: 'About SkillsPath', href: '/about' },
+      { label: 'Contact & Advisors', href: '/contact' },
+      { label: 'Student Stories & FAQ', href: '/stories' },
+      { label: 'Terms & Conditions', href: '/terms' },
+      { label: 'Privacy Policy', href: '/privacy' },
     ],
   },
 ];

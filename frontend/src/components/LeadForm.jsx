@@ -1,7 +1,10 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { submitLead } from '../api/leads';
+import { usePlatform } from '../context/PlatformContext';
 import { ADVISOR_SECTION } from '../data/degree';
-import { PROGRAMS, computeMonthlyEmi, formatINR } from '../data/programs';
+import { PROGRAMS } from '../data/programs';
+import { formatCurrencyAmount } from '../services/countryCurrencyService';
+import { coursesService } from '../services/domainServices';
 import Stepper from './Stepper';
 
 const STORAGE_KEY = 'learnsphere_lead_form_v1';
@@ -74,6 +77,7 @@ export default function LeadForm({
   defaultProgram = '',
   storageKey = STORAGE_KEY,
 }) {
+  const { countryCode } = usePlatform();
   const baseId = useId();
   const inFlightRef = useRef(false);
 
@@ -133,6 +137,10 @@ export default function LeadForm({
   const selectedProgramRecord = useMemo(
     () => PROGRAMS.find((p) => p.title === values.program) || PROGRAMS[0],
     [values.program]
+  );
+  const selectedPricing = useMemo(
+    () => coursesService.getCoursePriceForCountry(selectedProgramRecord, countryCode),
+    [selectedProgramRecord, countryCode]
   );
 
   const handleChange = (field) => (event) => {
@@ -194,8 +202,10 @@ export default function LeadForm({
         email: values.email.trim(),
         phone: values.phone.trim(),
         country: values.country,
+        countryCode,
         program: values.program,
         bestTime: values.bestTime,
+        source: 'advisor_wizard',
       });
       setReceipt(response);
       setStatus('success');
@@ -263,20 +273,20 @@ export default function LeadForm({
             <p className="ls-form-sub">{content.successMessage}</p>
             <dl className="ls-success-meta">
               <div>
-                <dt>Reference</dt>
-                <dd>{receipt.referenceId}</dd>
+                <dt>Reference ID</dt>
+                <dd>{receipt.referenceId || receipt.localReferenceId}</dd>
               </div>
               <div>
                 <dt>Applicant</dt>
-                <dd>{receipt.data.fullName}</dd>
+                <dd>{receipt.data?.fullName || values.fullName}</dd>
               </div>
               <div>
                 <dt>Program</dt>
-                <dd>{receipt.data.program}</dd>
+                <dd>{receipt.data?.programme || receipt.data?.program || values.program}</dd>
               </div>
               <div>
                 <dt>Preferred window</dt>
-                <dd>{receipt.data.bestTime}</dd>
+                <dd>{receipt.data?.bestTime || values.bestTime}</dd>
               </div>
             </dl>
             <button type="button" className="ls-btn ls-btn--ghost" onClick={handleReset}>
@@ -414,13 +424,14 @@ export default function LeadForm({
                       <div className="ls-program-summary-chip">
                         <span>{selectedProgramRecord.months} months</span>
                         <span aria-hidden="true">·</span>
-                        <span>Total {formatINR(selectedProgramRecord.fee)}</span>
+                        <span>
+                          Total {formatCurrencyAmount(selectedPricing.totalFee, countryCode)} (
+                          {selectedPricing.currency})
+                        </span>
                         <span aria-hidden="true">·</span>
                         <strong>
-                          {formatINR(
-                            computeMonthlyEmi(selectedProgramRecord.fee, selectedProgramRecord.months)
-                          )}
-                          /mo (0% EMI)
+                          {formatCurrencyAmount(selectedPricing.monthlyEmi, countryCode)}/mo (0%
+                          EMI)
                         </strong>
                       </div>
                     </div>
@@ -512,12 +523,10 @@ export default function LeadForm({
                     </div>
                     {selectedProgramRecord && (
                       <div>
-                        <dt>Tuition &amp; 0% EMI</dt>
+                        <dt>Tuition &amp; 0% EMI ({selectedPricing.currency})</dt>
                         <dd>
-                          {formatINR(selectedProgramRecord.fee)} (
-                          {formatINR(
-                            computeMonthlyEmi(selectedProgramRecord.fee, selectedProgramRecord.months)
-                          )}
+                          {formatCurrencyAmount(selectedPricing.totalFee, countryCode)} (
+                          {formatCurrencyAmount(selectedPricing.monthlyEmi, countryCode)}
                           /mo × {selectedProgramRecord.months} mo)
                         </dd>
                       </div>

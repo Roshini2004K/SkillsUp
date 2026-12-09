@@ -1,5 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { PROGRAMS } from '../data/programs';
 import { TRENDING_COURSES } from '../data/trendingCourses';
+import { usePlatform } from '../context/PlatformContext';
+import { formatCurrencyAmount } from '../services/countryCurrencyService';
+import { coursesService } from '../services/domainServices';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import '../styles/trending.css';
 
@@ -61,7 +66,22 @@ function CourseFallbackIcon({ name }) {
   }
 }
 
-export default function TrendingCoursesSection() {
+export default function TrendingCoursesSection({ maxItems = 5, courses = TRENDING_COURSES }) {
+  const { countryCode } = usePlatform();
+  const displayCourses = useMemo(() => {
+    const sliced = maxItems ? courses.slice(0, maxItems) : courses;
+    return sliced.map((course) => {
+      const program =
+        PROGRAMS.find((p) => p.id === course.programId || p.slug === course.slug) || null;
+      if (!program) return course;
+      const pricing = coursesService.getCoursePriceForCountry(program, countryCode);
+      return {
+        ...course,
+        price: formatCurrencyAmount(pricing.totalFee, countryCode),
+        emi: `${formatCurrencyAmount(pricing.monthlyEmi, countryCode)}/mo`,
+      };
+    });
+  }, [courses, maxItems, countryCode]);
   const reducedMotion = useReducedMotion();
   const [active, setActive] = useState(0);
   const [stageWidth, setStageWidth] = useState(1052);
@@ -74,11 +94,11 @@ export default function TrendingCoursesSection() {
   const timerRef = useRef(null);
   const swipeStartRef = useRef(null);
 
-  const count = TRENDING_COURSES.length;
+  const count = displayCourses.length;
 
   useEffect(() => {
     const loaded = {};
-    TRENDING_COURSES.forEach((course) => {
+    displayCourses.forEach((course) => {
       const img = imgRefs.current[course.rank];
       if (img && img.complete && img.naturalWidth > 0) {
         loaded[course.rank] = 'loaded';
@@ -87,7 +107,7 @@ export default function TrendingCoursesSection() {
     if (Object.keys(loaded).length > 0) {
       setImgStatus((prev) => ({ ...prev, ...loaded }));
     }
-  }, []);
+  }, [displayCourses]);
 
   useEffect(() => {
     const el = stageRef.current;
@@ -203,7 +223,8 @@ export default function TrendingCoursesSection() {
           In-Demand <span>Courses</span>
         </h2>
         <p className="tr-sub">
-          The programmes learners are enrolling in right now. Study online, at your own pace.
+          Explore our featured MBA and Postgraduate Diploma tracks. Seat availability, ratings and
+          learner counts shown below are sample preview indicators.
         </p>
 
         <div
@@ -232,14 +253,14 @@ export default function TrendingCoursesSection() {
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerCancel}
           >
-          {TRENDING_COURSES.map((course, idx) => {
+          {displayCourses.map((course, idx) => {
             let k = idx - active;
-            if (k > 2) k -= count;
-            if (k < -2) k += count;
+            if (k > count / 2) k -= count;
+            if (k < -count / 2) k += count;
 
             const isActive = k === 0;
             const isNear = Math.abs(k) === 1;
-            const isFar = Math.abs(k) === 2;
+            const isFar = Math.abs(k) > 1;
 
             const tx = isActive ? 0 : isNear ? k * dx : Math.sign(k) * dx * 1.55;
             const scale = isActive ? 1 : isNear ? 0.82 : 0.66;
@@ -349,19 +370,19 @@ export default function TrendingCoursesSection() {
                     <div className="tr-price">{course.price}</div>
                     <div className="tr-emi">or {course.emi} at 0% EMI</div>
                   </div>
-                  <a
+                  <Link
                     className="tr-enrol"
-                    href={course.href}
+                    to={course.href}
                     tabIndex={isActive ? 0 : -1}
                     onClick={(e) => {
                       if (!isActive) e.preventDefault();
                     }}
                   >
-                    Enrol now{' '}
+                    View details{' '}
                     <span className="tr-arrow" aria-hidden="true">
                       →
                     </span>
-                  </a>
+                  </Link>
                 </div>
               </article>
             );
@@ -380,7 +401,7 @@ export default function TrendingCoursesSection() {
 
         <div className="tr-controls">
           <div className="tr-dots" role="group" aria-label="Choose in-demand course">
-            {TRENDING_COURSES.map((course, idx) => (
+            {displayCourses.map((course, idx) => (
               <button
                 key={course.rank}
                 type="button"
@@ -394,9 +415,9 @@ export default function TrendingCoursesSection() {
         </div>
 
         <div className="tr-footer">
-          <a className="btn tr-all-btn" href="#programs">
-            View all programmes
-          </a>
+          <Link className="btn tr-all-btn" to="/courses">
+            View all courses
+          </Link>
         </div>
       </div>
     </section>

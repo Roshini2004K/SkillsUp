@@ -1,29 +1,27 @@
-// Sample achievement & ranking tiles for Learnsphere University.
-// Every ranking and benchmark is explicitly labelled as Sample content.
-
+// Sample achievement tiles — explicitly marked as unverified preview placeholders.
 export const ACHIEVEMENTS = [
   {
-    id: 'top-10-mba',
-    title: 'Top 10 online MBA',
-    subtitle: 'Ranked for career flexibility and faculty engagement',
+    id: 'flexible-cohort',
+    title: 'Flexible working-life pacing',
+    subtitle: 'Evening & weekend live sessions paired with LearnSpace recordings (Sample)',
     tag: 'Sample',
   },
   {
     id: 'industry-curriculum',
-    title: 'Industry-reviewed curriculum',
-    subtitle: 'Updated annually with an advisory council of executives',
-    tag: 'Sample',
+    title: 'Applied curriculum structure',
+    subtitle: 'Outlines built around case studies and capstone deliverables (Awaiting review)',
+    tag: 'Pending',
   },
   {
-    id: 'global-alumni',
-    title: 'Global alumni network',
-    subtitle: 'Graduates collaborating across 38 countries worldwide',
-    tag: 'Sample',
+    id: 'global-reach',
+    title: 'Multi-country market support',
+    subtitle: 'Static tuition schedules displayed across 9 supported regions',
+    tag: 'Preview',
   },
   {
-    id: 'accredited-program',
-    title: 'Accredited program',
-    subtitle: 'Awarded under statutory university entitlement',
-    tag: 'Sample',
+    id: 'credential-lookup',
+    title: 'University award recognition',
+    subtitle: 'Statutory recognition & credential registry integration awaiting confirmation',
+    tag: 'Pending',
   },
 ];

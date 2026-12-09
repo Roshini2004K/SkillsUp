@@ -15,7 +15,7 @@ export const HERO_SLIDES = [
     description:
       'Study at your own pace, balance education with your career, and gain the knowledge to achieve your professional goals.',
     primaryCta: { label: 'Explore Programmes', href: '#programs' },
-    secondaryCta: { label: 'Talk to an Advisor', href: '#apply' },
+    secondaryCta: { label: 'Talk to an Advisor', href: '/contact#apply' },
     points: ['Flexible Learning', 'Online Education', 'Career Growth'],
   },
   {
@@ -27,7 +27,7 @@ export const HERO_SLIDES = [
     highlight: 'Learn From the Best.',
     description:
       'Discover university programmes designed to strengthen your expertise, expand your knowledge, and prepare you for tomorrow’s opportunities.',
-    primaryCta: { label: 'Discover Universities', href: '#about' },
+    primaryCta: { label: 'Discover Universities', href: '/universities' },
     secondaryCta: { label: 'Explore Courses', href: '#programs' },
     points: ['University Programmes', 'Academic Excellence', 'Expert Learning'],
   },
@@ -67,7 +67,7 @@ export const HERO_SLIDES = [
     description:
       'Whether you’re starting out or advancing your career, find a learning path that matches your ambitions and helps you move forward.',
     primaryCta: { label: 'Begin Your Journey', href: '#admissions' },
-    secondaryCta: { label: 'Talk to an Advisor', href: '#apply' },
+    secondaryCta: { label: 'Talk to an Advisor', href: '/contact#apply' },
     points: ['Your Goals', 'Your Journey', 'Your Success'],
   },
 ];

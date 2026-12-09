@@ -8,10 +8,13 @@ import './styles/journeySteps.css';
 import './styles/admissions.css';
 import './styles/auroraClosing.css';
 import './styles/redesign.css';
+import { PlatformProvider } from './context/PlatformContext';
 import App from './App';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <PlatformProvider>
+      <App />
+    </PlatformProvider>
   </StrictMode>
 );

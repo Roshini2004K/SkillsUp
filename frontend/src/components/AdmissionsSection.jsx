@@ -65,6 +65,7 @@ export default function AdmissionsSection({
   id = 'admissions',
   navHeight,
   headingTag = 'h2',
+  visibleSections = ['header', 'steps', 'hybrid', 'timeline', 'before', 'faq', 'cta'],
   header = ADMISSIONS_HEADER,
   steps = ADMISSIONS_STEPS,
   hybrid = HYBRID_SECTION,
@@ -73,6 +74,7 @@ export default function AdmissionsSection({
   faq = ADMISSIONS_FAQ,
   cta = ADMISSIONS_CTA,
 }) {
+  const show = (key) => visibleSections.includes(key);
   const reducedMotion = useReducedMotion();
   const [revealedSteps, setRevealedSteps] = useState(() =>
     reducedMotion ? steps.map(() => true) : steps.map(() => false)
@@ -167,7 +169,7 @@ export default function AdmissionsSection({
     return () => cleanups.forEach((fn) => fn());
   }, [reducedMotion]);
 
-  // rAF scroll handler: gently darken covered banners (brightness 1 -> 0.88) without scaling
+  // rAF scroll handler: keep covered banners vibrant with only subtle depth cue (brightness 1 -> 0.96)
   useEffect(() => {
     const banners = bannerRefs.current.slice(0, steps.length);
     const inners = innerRefs.current.slice(0, steps.length);
@@ -201,7 +203,7 @@ export default function AdmissionsSection({
         const overlap = currRect.bottom - nextRect.top;
         const progress = Math.max(0, Math.min(1, overlap / travel));
 
-        const brightness = 1 - progress * 0.12;
+        const brightness = 1 - progress * 0.04;
         inner.style.setProperty('--stack-bright', brightness.toFixed(4));
       }
     };
@@ -232,6 +234,7 @@ export default function AdmissionsSection({
       style={navHeight !== undefined ? { '--nav': navHeight } : undefined}
     >
       {/* SECTION 1: HEADER */}
+      {show('header') && (
       <section className="adm-block adm-header-sec" aria-labelledby={headingId}>
         <div className="adm-wrap">
           <div className="adm-label">{header.eyebrow}</div>
@@ -254,8 +257,10 @@ export default function AdmissionsSection({
           </div>
         </div>
       </section>
+      )}
 
       {/* SECTION 2: STACKING STEP BANNERS */}
+      {show('steps') && (
       <section className="adm-block adm-stack-sec" aria-label="Four application steps">
         <div className="adm-wrap">
           <div className="adm-stack">
@@ -275,6 +280,7 @@ export default function AdmissionsSection({
                   className="adm-banner-inner"
                   style={{
                     '--b-bg': item.theme.bg,
+                    '--b-tab-bg': item.theme.tabBg || item.theme.bg,
                     '--b-ink': item.theme.ink,
                     '--b-accent': item.theme.accent,
                     '--b-pill-bg': item.theme.pillBg,
@@ -340,8 +346,10 @@ export default function AdmissionsSection({
           </div>
         </div>
       </section>
+      )}
 
       {/* SECTION 3: HOW HYBRID LEARNING WORKS */}
+      {show('hybrid') && (
       <section
         ref={hybridRef}
         className={`adm-block adm-hybrid-sec${hybridVisible ? ' is-visible' : ''}`}
@@ -410,8 +418,10 @@ export default function AdmissionsSection({
           </div>
         </div>
       </section>
+      )}
 
       {/* SECTION 4: ADMISSION TIMELINE (FULL-WIDTH BLACK) */}
+      {show('timeline') && (
       <section
         ref={timelineRef}
         className={`adm-block adm-timeline-sec${timelineVisible ? ' is-visible' : ''}`}
@@ -448,8 +458,10 @@ export default function AdmissionsSection({
           </div>
         </div>
       </section>
+      )}
 
       {/* SECTION 5: BEFORE YOU APPLY */}
+      {show('before') && (
       <section className="adm-block adm-before-sec" aria-labelledby={`${id}-before-heading`}>
         <div className="adm-wrap">
           <div className="adm-sec-head">
@@ -480,8 +492,10 @@ export default function AdmissionsSection({
           </div>
         </div>
       </section>
+      )}
 
       {/* SECTION 6: COMMON QUESTIONS */}
+      {show('faq') && (
       <section
         id="faq"
         className="adm-block adm-faq-sec"
@@ -513,8 +527,10 @@ export default function AdmissionsSection({
           <p className="adm-faq-note">{faq.note}</p>
         </div>
       </section>
+      )}
 
       {/* SECTION 7: READY TO BEGIN CTA BANNER */}
+      {show('cta') && (
       <section className="adm-block adm-cta-sec" aria-labelledby={`${id}-cta-heading`}>
         <div className="adm-wrap">
           <div className="adm-cta-banner">
@@ -536,6 +552,7 @@ export default function AdmissionsSection({
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }

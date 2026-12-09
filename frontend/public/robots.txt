@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+Disallow: /student/
+Disallow: /campus/
+Disallow: /apply
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+
+Sitemap: /sitemap.xml

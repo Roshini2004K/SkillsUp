@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 /**
@@ -110,6 +111,13 @@ export default function AnimatedButton({
   };
 
   if (href) {
+    if (href.startsWith('/')) {
+      return (
+        <Link to={href} {...sharedProps}>
+          {content}
+        </Link>
+      );
+    }
     return (
       <a href={href} {...sharedProps}>
         {content}

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { BRAND, NAVBAR_CONFIG } from '../data/degree';
 import { PROGRAMS, formatINR } from '../data/programs';
 import skillsPathLogo from '../assets/brand/skillspath-logo.png';
@@ -9,11 +10,14 @@ function getMenuItems(el) {
 }
 
 export default function Navbar({
-  currentRoute = '/degree',
+  currentRoute,
   onNavigate,
   config = NAVBAR_CONFIG,
   brand = BRAND,
 }) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const activePath = currentRoute || location.pathname;
   const [menuOpen, setMenuOpen] = useState(false);
   const [programsOpen, setProgramsOpen] = useState(false);
   const [mobileProgramsOpen, setMobileProgramsOpen] = useState(false);
@@ -88,23 +92,11 @@ export default function Navbar({
       return;
     }
 
-    if (href.startsWith('#')) {
-      const target = document.getElementById(href.slice(1));
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        return;
-      }
-      if (onNavigate) {
-        event.preventDefault();
-        onNavigate(`/degree${href}`);
-      }
-      return;
-    }
-
+    event.preventDefault();
     if (onNavigate) {
-      event.preventDefault();
       onNavigate(href);
+    } else {
+      navigate(href);
     }
   };
 
@@ -161,7 +153,10 @@ export default function Navbar({
         <nav className="ls-nav-desktop" aria-label="Primary navigation">
           <ul className="ls-nav-list">
             {config.links.map((link) => {
-              const isActive = link.route === currentRoute && !link.href.includes('#');
+              const isActive =
+                link.route === '/'
+                  ? activePath === '/'
+                  : activePath.startsWith(link.route);
 
               if (link.hasDropdown) {
                 return (
@@ -216,37 +211,46 @@ export default function Navbar({
                       >
                         <div className="ls-nav-dd-grid">
                           {PROGRAMS.slice(0, 6).map((program) => (
-                            <a
+                            <Link
                               key={program.id}
                               role="menuitem"
-                              href="/#programs"
+                              to={`/courses/${program.slug}`}
                               className="ls-nav-dd-item"
-                              onClick={(e) => handleLinkClick(e, '/#programs')}
+                              onClick={() => {
+                                setProgramsOpen(false);
+                                closeMenu(false);
+                              }}
                             >
                               <strong>{program.title}</strong>
                               <span>
                                 {program.months} months · {formatINR(program.fee)}
                               </span>
-                            </a>
+                            </Link>
                           ))}
                         </div>
                         <div className="ls-nav-dd-foot">
-                          <a
+                          <Link
                             role="menuitem"
-                            href="/program"
+                            to="/courses"
                             className="ls-nav-dd-footlink"
-                            onClick={(e) => handleLinkClick(e, '/program')}
+                            onClick={() => {
+                              setProgramsOpen(false);
+                              closeMenu(false);
+                            }}
                           >
-                            Program overview &amp; curriculum →
-                          </a>
-                          <a
+                            All {PROGRAMS.length} courses →
+                          </Link>
+                          <Link
                             role="menuitem"
-                            href="/#programs"
+                            to="/about"
                             className="ls-nav-dd-footlink"
-                            onClick={(e) => handleLinkClick(e, '/#programs')}
+                            onClick={() => {
+                              setProgramsOpen(false);
+                              closeMenu(false);
+                            }}
                           >
-                            Compare all {PROGRAMS.length} programs →
-                          </a>
+                            About SkillsPath →
+                          </Link>
                         </div>
                       </div>
                     )}
@@ -328,7 +332,10 @@ export default function Navbar({
 
           <ul className="ls-mobile-nav-list">
             {config.links.map((link) => {
-              const isActive = link.route === currentRoute && !link.href.includes('#');
+              const isActive =
+                link.route === '/'
+                  ? activePath === '/'
+                  : activePath.startsWith(link.route);
               if (link.hasDropdown) {
                 return (
                   <li key={link.label}>
@@ -345,23 +352,23 @@ export default function Navbar({
                       <ul className="ls-mobile-sublist">
                         {PROGRAMS.slice(0, 5).map((program) => (
                           <li key={program.id}>
-                            <a
-                              href="/#programs"
+                            <Link
+                              to={`/courses/${program.slug}`}
                               className="ls-mobile-sublink"
-                              onClick={(e) => handleLinkClick(e, '/#programs')}
+                              onClick={() => closeMenu(false)}
                             >
                               {program.title} ({formatINR(program.fee)})
-                            </a>
+                            </Link>
                           </li>
                         ))}
                         <li>
-                          <a
-                            href="/program"
+                          <Link
+                            to="/courses"
                             className="ls-mobile-sublink ls-mobile-sublink--all"
-                            onClick={(e) => handleLinkClick(e, '/program')}
+                            onClick={() => closeMenu(false)}
                           >
-                            Program overview &amp; fees →
-                          </a>
+                            View all {PROGRAMS.length} courses →
+                          </Link>
                         </li>
                       </ul>
                     )}

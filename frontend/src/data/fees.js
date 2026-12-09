@@ -41,8 +41,8 @@ export const CALCULATOR_CONFIG = {
   defaultTenure: PROGRAMS[0].months,
   tenures: EMI_TENURES,
   interestLabel: '0% (No-cost EMI · Sample)',
-  ctaLabel: 'Check scholarship eligibility',
-  ctaHref: '#apply',
+  ctaLabel: 'Explore scholarships & aid',
+  ctaHref: '/scholarships',
 };
 
 export const FEES_FOOTNOTE =

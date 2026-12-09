@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react';
-import { FIELD_META, computeMonthlyEmi, formatINR } from '../../data/programs';
+import { Link } from 'react-router-dom';
+import { FIELD_META } from '../../data/programs';
+import { usePlatform } from '../../context/PlatformContext';
+import { formatCurrencyAmount } from '../../services/countryCurrencyService';
+import { coursesService } from '../../services/domainServices';
+import { downloadCourseBrochure } from '../../utils/brochure';
 import {
   ArrowRightIcon,
   CheckIcon,
@@ -15,6 +20,7 @@ const DETAIL_TABS = [
 ];
 
 export default function ProgramDetail({ program, onApply }) {
+  const { countryCode } = usePlatform();
   const [activeTab, setActiveTab] = useState('overview');
   const [selectedMode, setSelectedMode] = useState('Online');
   const [brochureDownloaded, setBrochureDownloaded] = useState(false);
@@ -32,50 +38,18 @@ export default function ProgramDetail({ program, onApply }) {
 
   const fieldMeta = FIELD_META[program.field] || FIELD_META.Management;
   const [gradStart, gradEnd] = fieldMeta.gradient;
-  const monthlyEmi = computeMonthlyEmi(program.fee, program.months);
+  const pricing = coursesService.getCoursePriceForCountry(program, countryCode);
   const instalmentBars = Math.min(program.months, 24);
   const badgeLabel = program.tag || program.field;
 
   const handleDownloadBrochure = () => {
-    const lines = [
-      `${program.title}`,
-      `Offered by ${program.university} via SkillsPath`,
-      `============================================================`,
-      ``,
-      `Level: ${program.level} (${program.degree})`,
-      `Field: ${program.field}`,
-      `Duration: ${program.months} months`,
-      `Format: ${program.hybrid ? 'Online or Hybrid' : 'Online'}`,
-      `Total Fee: ${formatINR(program.fee)}`,
-      `0% EMI: ${formatINR(monthlyEmi)} / month (${program.months} instalments, 0% interest)`,
-      ``,
-      `Overview:`,
-      `${program.tagline}`,
-      `${fieldMeta.whoFor}`,
-      ``,
-      `Curriculum Highlights:`,
-      ...fieldMeta.learn.map((item, i) => `  0${i + 1}. ${item}`),
-      ``,
-      `Career Paths:`,
-      `  ${fieldMeta.jobs.join(' | ')}`,
-      ``,
-      `Eligibility:`,
-      `${fieldMeta.eligibility}`,
-    ];
-
-    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    const slug = program.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-    link.href = url;
-    link.download = `skillspath-${slug}-brochure.txt`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-
-    setBrochureDownloaded(true);
-    window.setTimeout(() => setBrochureDownloaded(false), 2600);
+    try {
+      downloadCourseBrochure(program);
+      setBrochureDownloaded(true);
+      window.setTimeout(() => setBrochureDownloaded(false), 2600);
+    } catch {
+      setBrochureDownloaded(false);
+    }
   };
 
   return (
@@ -144,7 +118,7 @@ export default function ProgramDetail({ program, onApply }) {
 
           <div className="pg-emi-card">
             <div className="pg-emi-amount">
-              {formatINR(monthlyEmi)} <span>/ month</span>
+              {formatCurrencyAmount(pricing.monthlyEmi, countryCode)} <span>/ month</span>
             </div>
             <div
               className="pg-emi-bars"
@@ -156,7 +130,8 @@ export default function ProgramDetail({ program, onApply }) {
               ))}
             </div>
             <p className="pg-emi-caption">
-              {program.months} instalments · 0% interest · total {formatINR(program.fee)}
+              {program.months} instalments · 0% interest · total{' '}
+              {formatCurrencyAmount(pricing.totalFee, countryCode)} ({pricing.currency})
             </p>
           </div>
 
@@ -254,22 +229,30 @@ export default function ProgramDetail({ program, onApply }) {
       </div>
 
       <div className="pg-detail-footer">
-        <button
-          type="button"
+        <Link
+          to={`/courses/${program.slug}`}
           className="pg-btn pg-btn--outline"
-          onClick={handleDownloadBrochure}
         >
-          {brochureDownloaded ? <CheckIcon /> : <DownloadIcon />}
-          <span>{brochureDownloaded ? 'Downloaded' : 'Download brochure'}</span>
-        </button>
+          <span>View Details</span>
+        </Link>
 
         <button
           type="button"
           className="pg-btn pg-btn--primary"
           onClick={() => onApply?.(program)}
         >
-          <span>Apply now</span>
+          <span>Apply Now</span>
           <ArrowRightIcon />
+        </button>
+      </div>
+      <div className="pg-detail-subfooter">
+        <button
+          type="button"
+          className="pg-brochure-text-btn"
+          onClick={handleDownloadBrochure}
+        >
+          {brochureDownloaded ? <CheckIcon /> : <DownloadIcon />}
+          <span>{brochureDownloaded ? 'Brochure downloaded' : 'Download sample brochure'}</span>
         </button>
       </div>
     </aside>
