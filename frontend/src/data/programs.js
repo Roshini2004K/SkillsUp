@@ -130,6 +130,13 @@ export const FIELD_META = {
   },
 };
 
+import {
+  getBudgetThresholds,
+  getFee,
+  getMonthlyEmi,
+} from './fees.config';
+import { formatCurrencyAmount } from '../services/countryCurrencyService';
+
 export const PROGRAMS = [
   {
     id: 0,
@@ -139,7 +146,7 @@ export const PROGRAMS = [
     field: 'Management',
     degree: "Master's degree",
     months: 24,
-    fee: 180000,
+    fee: getFee(0, 'INR'),
     tag: 'Most popular',
     hybrid: true,
     tagline:
@@ -154,7 +161,7 @@ export const PROGRAMS = [
     field: 'Finance',
     degree: "Master's degree",
     months: 24,
-    fee: 195000,
+    fee: getFee(1, 'INR'),
     tag: 'Trending',
     hybrid: true,
     tagline:
@@ -169,7 +176,7 @@ export const PROGRAMS = [
     field: 'Analytics & AI',
     degree: 'Postgraduate diploma',
     months: 12,
-    fee: 115000,
+    fee: getFee(2, 'INR'),
     tag: 'Trending',
     hybrid: false,
     tagline:
@@ -184,7 +191,7 @@ export const PROGRAMS = [
     field: 'Analytics & AI',
     degree: "Master's degree",
     months: 24,
-    fee: 210000,
+    fee: getFee(3, 'INR'),
     tag: 'New',
     hybrid: true,
     tagline:
@@ -199,7 +206,7 @@ export const PROGRAMS = [
     field: 'Marketing',
     degree: "Master's degree",
     months: 24,
-    fee: 165000,
+    fee: getFee(4, 'INR'),
     tag: '',
     hybrid: true,
     tagline:
@@ -214,7 +221,7 @@ export const PROGRAMS = [
     field: 'Management',
     degree: "Master's degree",
     months: 24,
-    fee: 145000,
+    fee: getFee(5, 'INR'),
     tag: '',
     hybrid: false,
     tagline:
@@ -229,7 +236,7 @@ export const PROGRAMS = [
     field: 'Finance',
     degree: 'Postgraduate diploma',
     months: 12,
-    fee: 95000,
+    fee: getFee(6, 'INR'),
     tag: '',
     hybrid: false,
     tagline:
@@ -244,7 +251,7 @@ export const PROGRAMS = [
     field: 'Marketing',
     degree: 'Postgraduate diploma',
     months: 9,
-    fee: 75000,
+    fee: getFee(7, 'INR'),
     tag: 'New',
     hybrid: false,
     tagline:
@@ -259,7 +266,7 @@ export const PROGRAMS = [
     field: 'Technology',
     degree: "Master's degree",
     months: 24,
-    fee: 185000,
+    fee: getFee(8, 'INR'),
     tag: '',
     hybrid: true,
     tagline:
@@ -274,7 +281,7 @@ export const PROGRAMS = [
     field: 'Technology',
     degree: 'Postgraduate diploma',
     months: 12,
-    fee: 125000,
+    fee: getFee(9, 'INR'),
     tag: 'Trending',
     hybrid: true,
     tagline:
@@ -298,18 +305,20 @@ export const PROGRAM_FIELDS = [...new Set(PROGRAMS.map((p) => p.field))];
 
 export const PROGRAM_UNIVERSITIES = [...new Set(PROGRAMS.map((p) => p.university))];
 
-export const BUDGET_OPTIONS = [
-  { value: 0, label: 'Any budget' },
-  { value: 100000, label: 'Up to ₹1,00,000' },
-  { value: 150000, label: 'Up to ₹1,50,000' },
-  { value: 200000, label: 'Up to ₹2,00,000' },
-];
+export function getBudgetOptions(currencyOrCountry = 'USD') {
+  const caps = getBudgetThresholds(currencyOrCountry);
+  return [
+    { value: 0, label: 'Any budget' },
+    ...caps.map((cap) => ({
+      value: cap,
+      label: `Up to ${formatCurrencyAmount(cap, currencyOrCountry)}`,
+    })),
+  ];
+}
+
+export const BUDGET_OPTIONS = getBudgetOptions('USD');
 
 export const EMI_TENURES = [6, 12, 18, 24];
-
-const INR_FORMATTER = new Intl.NumberFormat('en-IN', {
-  maximumFractionDigits: 0,
-});
 
 export function computeMonthlyEmi(totalFee, months) {
   const safeMonths = Math.max(1, Number(months) || 1);
@@ -321,8 +330,10 @@ export function computeTotalPayable(totalFee) {
 }
 
 export function formatINR(amount) {
-  return `₹${INR_FORMATTER.format(Math.round(Number(amount || 0)))}`;
+  return formatCurrencyAmount(amount, 'INR');
 }
+
+export { getFee, getMonthlyEmi };
 
 export const PROGRAM_DURATIONS = [...new Set(PROGRAMS.map((p) => p.months))].sort((a, b) => a - b);
 

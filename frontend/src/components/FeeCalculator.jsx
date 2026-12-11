@@ -4,6 +4,7 @@ import { usePlatform } from '../context/PlatformContext';
 import { formatCurrencyAmount } from '../services/countryCurrencyService';
 import { coursesService } from '../services/domainServices';
 import { CALCULATOR_CONFIG, computeMonthlyEmi, computeTotalPayable } from '../data/fees';
+import { getFeeListNotice } from '../data/fees.config';
 import { PROGRAMS } from '../data/programs';
 
 export default function FeeCalculator({
@@ -14,13 +15,13 @@ export default function FeeCalculator({
   config = CALCULATOR_CONFIG,
   onCtaClick,
 }) {
-  const { countryCode } = usePlatform();
+  const { countryCode, currencyCode } = usePlatform();
   const fmt = (val) => formatCurrencyAmount(val, countryCode);
   const sliderId = useId();
   const tenureGroupId = useId();
 
   const marketBounds = useMemo(() => {
-    const step = countryCode === 'IN' ? config.step || 5000 : countryCode === 'AE' ? 500 : 100;
+    const step = currencyCode === 'INR' ? config.step || 5000 : currencyCode === 'AED' ? 500 : 100;
     const marketFees = PROGRAMS.map(
       (p) => coursesService.getCoursePriceForCountry(p, countryCode).totalFee
     );
@@ -112,6 +113,9 @@ export default function FeeCalculator({
             <dd>{fmt(totalPayable)}</dd>
           </div>
         </dl>
+        <p style={{ margin: '10px 0 0', fontSize: '12px', opacity: 0.85 }}>
+          {getFeeListNotice(currencyCode)}
+        </p>
       </div>
 
       {onCtaClick ? (

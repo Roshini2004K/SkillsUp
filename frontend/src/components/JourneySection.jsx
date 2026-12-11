@@ -39,12 +39,15 @@ function buildSegments(activities) {
   });
 }
 
+const EDITORIAL_PURPLE_SHADES = ['#2E1A86', '#5B3DF0', '#7C63F4', '#B9AAFA'];
+
 export default function JourneySection({
   id = 'learning',
   steps = JOURNEY_STEPS,
   activities = WEEKLY_ACTIVITIES,
   total = WEEKLY_TOTAL,
   headingTag = 'h2',
+  variant = 'default',
 }) {
   const sectionRef = useRef(null);
   const reducedMotion = useReducedMotion();
@@ -78,6 +81,116 @@ export default function JourneySection({
   const rowsStart = DONUT_START + DONUT_DURATION;
   const Heading = headingTag === 'h1' ? 'h1' : 'h2';
   const headingId = `${id}-heading`;
+
+  if (variant === 'editorial') {
+    const editorialActivities = activities.map((a, idx) => ({
+      ...a,
+      purpleColor: EDITORIAL_PURPLE_SHADES[idx % EDITORIAL_PURPLE_SHADES.length],
+    }));
+    const editorialSegments = buildSegments(
+      editorialActivities.map((a) => ({ ...a, color: a.purpleColor }))
+    );
+
+    return (
+      <section
+        ref={sectionRef}
+        id={id}
+        className={`su-jr-sec su-reveal${visible ? ' is-visible' : ''}`}
+        aria-labelledby={headingId}
+      >
+        <div className="su-wrap">
+          <div className="su-sec-head">
+            <div className="su-sec-head-copy">
+              <div className="su-eyebrow">Your academic journey</div>
+              <Heading id={headingId} className="su-h2">
+                Learning that fits your life
+              </Heading>
+              <p className="su-lead">
+                Four simple steps from your first application to completing your program.
+              </p>
+            </div>
+          </div>
+
+          <div className="su-jr-timeline-wrap">
+            <div className="su-jr-rail" aria-hidden="true">
+              <span className="su-jr-rail-fill" />
+            </div>
+
+            <div className="su-jr-steps">
+              {steps.map((step, i) => (
+                <article
+                  key={step.title}
+                  className="su-jr-card su-stagger"
+                  style={{ '--su-delay': `${i * 75}ms` }}
+                >
+                  <div className="su-jr-step-head">
+                    <span className="su-jr-num" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="su-jr-node-dot" aria-hidden="true" />
+                  </div>
+                  <h3 className="su-jr-title">
+                    <span className="jr-sr">Step {i + 1}: </span>
+                    {step.title}
+                  </h3>
+                  <p className="su-jr-text">{step.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="su-jr-panel su-stagger" style={{ '--su-delay': '180ms' }}>
+            <div className="su-jr-ring">
+              <svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                <circle className="su-jr-track" cx="100" cy="100" r={RADIUS} strokeWidth={STROKE} />
+                {editorialSegments.map((s, idx) => (
+                  <circle
+                    key={s.color + s.rotation}
+                    className="su-jr-seg"
+                    cx="100"
+                    cy="100"
+                    r={RADIUS}
+                    stroke={s.color}
+                    strokeWidth={STROKE}
+                    strokeDasharray={`${s.length} ${CIRCUMFERENCE}`}
+                    style={{
+                      '--len': s.length,
+                      '--seg-delay': `${Math.round(idx * 130)}ms`,
+                    }}
+                    transform={`rotate(${s.rotation} 100 100)`}
+                  />
+                ))}
+              </svg>
+              <div className="su-jr-ring-label">
+                <strong>{total.value}</strong>
+                <span>{total.label}</span>
+              </div>
+            </div>
+
+            <div>
+              <span className="su-jr-panel-tag">Powered by LearnSpace</span>
+              <h3 className="su-jr-panel-title">A typical week, around your job</h3>
+              <ul className="su-jr-rows">
+                {editorialActivities.map((a) => (
+                  <li key={a.label} className="su-jr-row">
+                    <span
+                      className="su-jr-swatch"
+                      style={{ background: a.purpleColor }}
+                      aria-hidden="true"
+                    />
+                    <span className="su-jr-row-label">{a.label}</span>
+                    <span className="su-jr-row-detail">
+                      {a.detail} · {formatHours(a.hours)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section

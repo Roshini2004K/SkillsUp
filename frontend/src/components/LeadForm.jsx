@@ -3,6 +3,7 @@ import { submitLead } from '../api/leads';
 import { usePlatform } from '../context/PlatformContext';
 import { ADVISOR_SECTION } from '../data/degree';
 import { PROGRAMS } from '../data/programs';
+import { getFeeListNotice } from '../data/fees.config';
 import { formatCurrencyAmount } from '../services/countryCurrencyService';
 import { coursesService } from '../services/domainServices';
 import Stepper from './Stepper';
@@ -434,6 +435,9 @@ export default function LeadForm({
                           EMI)
                         </strong>
                       </div>
+                      <p style={{ margin: '6px 0 0', fontSize: 12, color: 'var(--ls-muted, #5A546E)' }}>
+                        {getFeeListNotice(selectedPricing.currency)}
+                      </p>
                     </div>
                   )}
 

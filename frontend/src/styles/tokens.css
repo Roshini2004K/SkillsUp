@@ -1,17 +1,42 @@
 :root {
-  --bg: #fff;
-  --surface: #fff;
-  --soft: #f6f7fc;
-  --tint: #f1efff;
-  --ink: #14142b;
-  --muted: #55566f;
-  --line: #e4e6f0;
-  --brand: #5a3df0;
-  --brand-2: #8b6bff;
+  /* Canonical SkillsUp Academic Purple & Neutral Design Tokens */
+  --su-purple-deep: #2E1A86;
+  --su-purple: #5B3DF0;
+  --su-purple-hover: #4A2ED6;
+  --su-lavender: #F3F0FF;
+  --su-white: #FFFFFF;
+  --su-neutral: #F8F7FB;
+  --su-ink: #161224;
+  --su-muted: #5A546E;
+  --su-line: #E8E4EF;
+  --su-line-strong: #D5CEE4;
+  --su-dark: #1B0F47;
+
+  --su-font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --su-font-body: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --su-container: 1280px;
+  --su-gutter: clamp(20px, 4.5vw, 72px);
+  --su-r-sm: 8px;
+  --su-r-md: 12px;
+  --su-r-lg: 16px;
+  --su-r-btn: 10px;
+  --su-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --su-ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Shared legacy aliases mapped cleanly to canonical tokens */
+  --bg: var(--su-white);
+  --surface: var(--su-white);
+  --soft: var(--su-neutral);
+  --tint: var(--su-lavender);
+  --ink: var(--su-ink);
+  --muted: var(--su-muted);
+  --line: var(--su-line);
+  --brand: var(--su-purple);
+  --brand-2: var(--su-purple-deep);
   --gold: #ffb84a;
   --ok: #13805a;
-  --dark: #f1efff;
-  --on-dark: #14142b;
+  --dark: var(--su-lavender);
+  --on-dark: var(--su-ink);
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -30,23 +55,24 @@ html {
 
 body {
   margin: 0;
-  background: #fff;
+  background: var(--su-white);
   color: var(--ink);
-  font: 400 17px/1.6 'Source Sans 3', system-ui, sans-serif;
+  font: 400 16px/1.6 var(--su-font-body);
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3 {
-  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-family: var(--su-font-display);
   line-height: 1.1;
   margin: 0;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 h2 {
-  font-size: clamp(28px, 4vw, 42px);
-  font-weight: 800;
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 600;
 }
 
 p {
@@ -58,19 +84,19 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 3px;
-  border-radius: 6px;
+  outline: 2px solid var(--su-purple);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .wrap {
-  max-width: 1360px;
+  max-width: var(--su-container);
   margin: 0 auto;
-  padding: 0 clamp(20px, 4.5vw, 64px);
+  padding: 0 var(--su-gutter);
 }
 
 section {
-  padding: 92px 0;
+  padding: 80px 0;
 }
 
 .alt {
@@ -80,55 +106,57 @@ section {
 
 .sub {
   color: var(--muted);
-  max-width: 58ch;
-  margin-top: 14px;
+  max-width: 60ch;
+  margin-top: 12px;
 }
 
 .eyebrow {
-  font: 700 13px 'Source Sans 3', sans-serif;
-  letter-spacing: 0.12em;
+  font: 600 13px var(--su-font-body);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--brand);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .head {
-  margin-bottom: 40px;
+  margin-bottom: 36px;
 }
 
 .head h2 {
-  max-width: 22ch;
+  max-width: 24ch;
 }
 
 .btn {
   display: inline-block;
   border: 0;
   cursor: pointer;
-  font: 700 16px/1 'Source Sans 3', sans-serif;
-  padding: 15px 24px;
-  border-radius: 12px;
+  font: 600 15.5px/1 var(--su-font-body);
+  padding: 13px 22px;
+  border-radius: var(--su-r-btn);
   text-decoration: none;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform 150ms var(--su-ease-ui), background-color 150ms var(--su-ease-ui), box-shadow 150ms var(--su-ease-ui);
 }
 
 .btn.pri {
   background: var(--brand);
   color: #fff;
-  box-shadow: 0 8px 22px -8px var(--brand);
+  box-shadow: none;
 }
 
 .btn.pri:hover {
-  transform: translateY(-2px);
+  background: var(--su-purple-hover);
+  transform: translateY(-1px);
 }
 
 .btn.ghost {
   background: transparent;
   color: var(--ink);
-  box-shadow: inset 0 0 0 1.5px var(--line);
+  box-shadow: inset 0 0 0 1px var(--su-line-strong);
 }
 
 .btn.ghost:hover {
-  box-shadow: inset 0 0 0 1.5px var(--brand);
+  box-shadow: inset 0 0 0 1px var(--brand);
+  color: var(--brand);
 }
 
 .rv {

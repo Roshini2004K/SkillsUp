@@ -1,12 +1,15 @@
 import { useMemo } from 'react';
 import {
-  BUDGET_OPTIONS,
+  getBudgetOptions,
   PROGRAM_FIELDS,
   PROGRAM_LEVELS,
   PROGRAMS,
   TAG_RANK,
-  formatINR,
 } from '../data/programs';
+import { getFeeListNotice } from '../data/fees.config';
+import { usePlatform } from '../context/PlatformContext';
+import { formatCurrencyAmount } from '../services/countryCurrencyService';
+import { coursesService } from '../services/domainServices';
 import Reveal from './Reveal';
 import FilterDropdown from './FilterDropdown';
 import RippleLink from './RippleLink';
@@ -26,16 +29,20 @@ export default function ProgramsSection({
   onFieldChange,
   onBudgetChange,
 }) {
+  const { countryCode, currencyCode } = usePlatform();
+  const budgetOptions = useMemo(() => getBudgetOptions(currencyCode), [currencyCode]);
+
   const filtered = useMemo(() => {
+    const resolveFee = (prog) => coursesService.getCoursePriceForCountry(prog, countryCode).totalFee;
     return PROGRAMS.filter(
       (p) =>
         (level === 'All' || p.level === level) &&
         (field === 'All fields' || p.field === field) &&
-        (!budget || p.fee <= budget)
+        (!budget || resolveFee(p) <= budget)
     ).sort((x, y) => TAG_RANK[x.tag] - TAG_RANK[y.tag]);
-  }, [level, field, budget]);
+  }, [level, field, budget, countryCode]);
 
-  const filterKey = `${level}-${field}-${budget}`;
+  const filterKey = `${level}-${field}-${budget}-${currencyCode}`;
 
   return (
     <section id="programs">
@@ -44,7 +51,8 @@ export default function ProgramsSection({
           <div className="eyebrow">Programs</div>
           <h2>Choose the program that fits your career</h2>
           <p className="sub">
-            Pick a level, a field and a budget. Popular and trending programs come first.
+            Pick a level, a field and a budget. Popular and trending programs come first.{' '}
+            {getFeeListNotice(currencyCode)}
           </p>
         </Reveal>
 
@@ -77,7 +85,7 @@ export default function ProgramsSection({
           <FilterDropdown
             id="bud"
             label="Budget"
-            options={BUDGET_OPTIONS}
+            options={budgetOptions}
             value={budget}
             isOpen={openDropdown === 'budget'}
             onToggle={() => onOpenDropdownChange(openDropdown === 'budget' ? null : 'budget')}
@@ -92,42 +100,47 @@ export default function ProgramsSection({
 
         <div className="grid" id="grid">
           {filtered.length > 0 ? (
-            filtered.map((p, i) => (
-              <article
-                key={`${filterKey}-${p.id}`}
-                className="card"
-                style={{ animationDelay: `${i * 45}ms` }}
-              >
-                {p.tag && (
-                  <span
-                    className={`tag${
-                      p.tag === 'Most popular' ? ' pop' : p.tag === 'New' ? ' new' : ''
-                    }`}
-                  >
-                    {p.tag}
-                  </span>
-                )}
-                <h3>{p.title}</h3>
-                <p className="meta">
-                  {p.level === 'MBA' ? 'Master’s degree' : 'Postgraduate diploma'} · {p.months}{' '}
-                  months · online
-                </p>
-                <div className="price">
-                  <span>
-                    {formatINR(p.fee)}
-                    <br />
-                    <span className="emi2">or {formatINR(p.fee / p.months)}/mo at 0% EMI</span>
-                  </span>
-                  <RippleLink
-                    className="card-apply"
-                    rippleTone="brand"
-                    href={`/apply?course=${encodeURIComponent(p.slug)}`}
-                  >
-                    Apply Now →
-                  </RippleLink>
-                </div>
-              </article>
-            ))
+            filtered.map((p, i) => {
+              const pricing = coursesService.getCoursePriceForCountry(p, countryCode);
+              return (
+                <article
+                  key={`${filterKey}-${p.id}`}
+                  className="card"
+                  style={{ animationDelay: `${i * 45}ms` }}
+                >
+                  {p.tag && (
+                    <span
+                      className={`tag${
+                        p.tag === 'Most popular' ? ' pop' : p.tag === 'New' ? ' new' : ''
+                      }`}
+                    >
+                      {p.tag}
+                    </span>
+                  )}
+                  <h3>{p.title}</h3>
+                  <p className="meta">
+                    {p.level === 'MBA' ? 'Master’s degree' : 'Postgraduate diploma'} · {p.months}{' '}
+                    months · online
+                  </p>
+                  <div className="price">
+                    <span>
+                      {formatCurrencyAmount(pricing.totalFee, countryCode)}
+                      <br />
+                      <span className="emi2">
+                        or {formatCurrencyAmount(pricing.monthlyEmi, countryCode)}/mo at 0% EMI
+                      </span>
+                    </span>
+                    <RippleLink
+                      className="card-apply"
+                      rippleTone="brand"
+                      href={`/apply?course=${encodeURIComponent(p.slug)}`}
+                    >
+                      Apply Now →
+                    </RippleLink>
+                  </div>
+                </article>
+              );
+            })
           ) : (
             <div className="empty">
               No programs match these filters. Try a different field or budget.

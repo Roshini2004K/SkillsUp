@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PROGRAMS } from '../data/programs';
+import { getFeeListNotice } from '../data/fees.config';
 import { TRENDING_COURSES } from '../data/trendingCourses';
 import { usePlatform } from '../context/PlatformContext';
 import { formatCurrencyAmount } from '../services/countryCurrencyService';
 import { coursesService } from '../services/domainServices';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { useReveal } from '../hooks/useReveal';
 import '../styles/trending.css';
 
 const AUTOPLAY_MS = 3600;
@@ -66,8 +68,12 @@ function CourseFallbackIcon({ name }) {
   }
 }
 
-export default function TrendingCoursesSection({ maxItems = 5, courses = TRENDING_COURSES }) {
-  const { countryCode } = usePlatform();
+export default function TrendingCoursesSection({
+  maxItems = 5,
+  courses = TRENDING_COURSES,
+  layout = 'carousel',
+}) {
+  const { countryCode, currencyCode } = usePlatform();
   const displayCourses = useMemo(() => {
     const sliced = maxItems ? courses.slice(0, maxItems) : courses;
     return sliced.map((course) => {
@@ -211,6 +217,198 @@ export default function TrendingCoursesSection({ maxItems = 5, courses = TRENDIN
   };
 
   const dx = Math.min(340, stageWidth * 0.78);
+  const [editorialRef, editorialVisible] = useReveal({ threshold: 0.08 });
+
+  if (layout === 'editorial') {
+    const [leadCourse, ...otherCourses] = displayCourses;
+
+    const renderFacts = (course) => (
+      <ul className="su-tr-facts" aria-label="Course details">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4" y="5" width="16" height="15" rx="2" />
+            <path d="M8 3v4M16 3v4M4 10h16" />
+          </svg>
+          Starts {course.startDate}
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" />
+          </svg>
+          {course.rating} rating
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="9" cy="8" r="3.2" />
+            <path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.6M17.5 14a5 5 0 0 1 3 5" />
+          </svg>
+          {course.learners} learners
+        </li>
+      </ul>
+    );
+
+    const renderSeats = (course) => {
+      const pct = Math.round(((course.totalSeats - course.seatsLeft) / course.totalSeats) * 100);
+      return (
+        <div className="su-tr-seats">
+          <div className="su-tr-seats-row">
+            <span>
+              <strong>{course.seatsLeft} seats left</strong> of {course.totalSeats}
+            </span>
+            <span>{pct}% filled</span>
+          </div>
+          <div className="su-tr-seats-bar" aria-hidden="true">
+            <i style={{ width: `${pct}%` }} />
+          </div>
+        </div>
+      );
+    };
+
+    return (
+      <section
+        ref={editorialRef}
+        className={`su-tr-sec su-reveal${editorialVisible ? ' is-visible' : ''}`}
+        id="trending"
+        aria-labelledby="trending-heading"
+      >
+        <div className="su-wrap">
+          <div className="su-sec-head">
+            <div className="su-sec-head-copy">
+              <div className="su-eyebrow">In-Demand Now</div>
+              <h2 id="trending-heading" className="su-h2">
+                In-Demand Courses
+              </h2>
+              <p className="su-lead">
+                Explore our featured MBA and Postgraduate Diploma tracks across management, finance,
+                data analytics, AI, and marketing.
+              </p>
+            </div>
+            <Link className="su-link-arrow" to="/courses">
+              <span>View all courses</span>
+              <span className="su-arrow" aria-hidden="true">
+                →
+              </span>
+            </Link>
+          </div>
+
+          {leadCourse && (
+            <article className="su-tr-lead su-stagger" style={{ '--su-delay': '40ms' }}>
+              <div className="su-tr-media">
+                <span className="su-tr-rank-pill">Featured · #{leadCourse.rank}</span>
+                <img
+                  src={leadCourse.banner}
+                  alt={leadCourse.bannerAlt}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="su-tr-media-overlay" aria-hidden="true" />
+                <div className="su-tr-media-caption">
+                  <span className="su-tr-media-meta">{leadCourse.university}</span>
+                  <span className="su-tr-media-meta">{leadCourse.rating} ★</span>
+                </div>
+              </div>
+
+              <div className="su-tr-body">
+                <div>
+                  <h3 className="su-tr-card-title">{leadCourse.title}</h3>
+                  <p className="su-tr-meta">
+                    {leadCourse.meta} · {leadCourse.university}
+                  </p>
+                </div>
+
+                {renderFacts(leadCourse)}
+
+                <div className="su-tr-skills">
+                  {leadCourse.skills.map((skill) => (
+                    <span key={skill} className="su-tr-skill">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+
+                {renderSeats(leadCourse)}
+
+                <div className="su-tr-foot">
+                  <div>
+                    <div className="su-tr-price">{leadCourse.price}</div>
+                    <div className="su-tr-emi">or {leadCourse.emi} at 0% EMI</div>
+                  </div>
+                  <Link className="su-btn su-tr-lead-btn" to={leadCourse.href}>
+                    <span>View details</span>
+                    <span className="su-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                </div>
+              </div>
+            </article>
+          )}
+
+          <div className="su-tr-grid">
+            {otherCourses.map((course, idx) => (
+              <article
+                key={course.rank}
+                className="su-tr-card su-stagger"
+                style={{ '--su-delay': `${Math.min((idx + 1) * 70, 350)}ms` }}
+              >
+                <div className="su-tr-media">
+                  <span className="su-tr-rank-pill">#{course.rank} · In-Demand</span>
+                  <img
+                    src={course.banner}
+                    alt={course.bannerAlt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="su-tr-media-overlay" aria-hidden="true" />
+                  <div className="su-tr-media-caption">
+                    <span className="su-tr-media-meta">{course.university}</span>
+                    <span className="su-tr-media-meta">{course.rating} ★</span>
+                  </div>
+                </div>
+
+                <div className="su-tr-body">
+                  <div>
+                    <h3 className="su-tr-card-title">{course.title}</h3>
+                    <p className="su-tr-meta">{course.meta}</p>
+                  </div>
+
+                  {renderFacts(course)}
+
+                  <div className="su-tr-skills">
+                    {course.skills.map((skill) => (
+                      <span key={skill} className="su-tr-skill">
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+
+                  {renderSeats(course)}
+
+                  <div className="su-tr-foot">
+                    <div>
+                      <div className="su-tr-price">{course.price}</div>
+                      <div className="su-tr-emi">or {course.emi} at 0% EMI</div>
+                    </div>
+                    <Link className="su-btn su-btn--outline" to={course.href}>
+                      <span>View details</span>
+                      <span className="su-arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <p className="su-tr-note">
+            {getFeeListNotice(currencyCode)} Seat availability, ratings and learner counts shown
+            above are sample preview indicators.
+          </p>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="tr-sec" id="trending">

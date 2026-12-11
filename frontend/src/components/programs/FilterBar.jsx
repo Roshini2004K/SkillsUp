@@ -26,6 +26,7 @@ export default function FilterBar({
   category,
   search,
   budget,
+  budgetOptions = BUDGET_OPTIONS,
   sortBy,
   totalCount,
   hasActiveFilters,
@@ -103,7 +104,7 @@ export default function FilterBar({
                 value={budget}
                 onChange={(e) => onBudgetChange(Number(e.target.value))}
               >
-                {BUDGET_OPTIONS.map((opt) => (
+                {budgetOptions.map((opt) => (
                   <option key={opt.value} value={opt.value}>
                     {opt.label}
                   </option>

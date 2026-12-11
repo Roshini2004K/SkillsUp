@@ -2,11 +2,16 @@
 // Every link resolves to a real React Router page.
 
 export const PRIMARY_NAV_LINKS = [
-  { label: 'Home', href: '/', end: true },
-  { label: 'Our Programs', href: '/courses', matchPrefix: '/courses', isPrograms: true },
+  { label: 'Courses', href: '/courses', matchPrefix: '/courses' },
   { label: 'Admissions', href: '/admissions', matchPrefix: '/admissions' },
-  { label: 'About Us', href: '/about', matchPrefix: '/about' },
-  { label: 'Contact', href: '/contact', matchPrefix: '/contact' },
+  { label: 'Why SkillPath', href: '/about', matchPrefix: '/about' },
+];
+
+export const MORE_DROPDOWN_LINKS = [
+  { label: 'Explore', href: '/program' },
+  { label: 'Alumni Stories', href: '/stories' },
+  { label: 'FAQs', href: '/faq' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export const EXPLORE_NAV_ITEMS = [

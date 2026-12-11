@@ -10,9 +10,12 @@ import AdmissionsSection from '../components/AdmissionsSection';
 import AlumniCard from '../components/AlumniCard';
 import Section from '../components/Section';
 import SectionHeader from '../components/SectionHeader';
+import StatsPanel from '../components/StatsPanel';
 import Footer from '../components/Footer';
 import { ADVANTAGE_FEATURES } from '../data/advantageFeatures';
 import { ALUMNI_HEADER, ALUMNI_STORIES } from '../data/alumni';
+import { PROGRAM_STATS, STATS_HEADER } from '../data/stats';
+import '../styles/homepage.css';
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -25,31 +28,49 @@ export default function HomePage() {
 
   return (
     <>
-      <Header />
+      <Header alwaysSolid variant="home" />
 
-      <main id="top">
+      <main id="top" className="su-home">
         {/* 1. Hero section & rotating images + recognition strip */}
-        <HeroCarousel />
+        <HeroCarousel variant="editorial" />
         <TrustBar />
 
-        {/* 2. Featured courses (5 symmetric carousel cards) */}
-        <TrendingCoursesSection maxItems={5} />
+        {/* 2. Featured courses (editorial 1 + 4 grid) */}
+        <TrendingCoursesSection maxItems={5} layout="editorial" />
 
-        {/* 3. Popular degree programs (compact popular showcase -> /courses) */}
+        {/* 3. Popular degree programs (embedded filter + detail explorer -> /courses) */}
         <div id="programs" className="pg-section-anchor">
           <Programs mode="popular" onApplyProgram={handleApplyProgram} />
         </div>
 
         {/* 4. Why Choose SkillsPath */}
-        <AdvantageSection features={ADVANTAGE_FEATURES} />
+        <AdvantageSection features={ADVANTAGE_FEATURES} variant="editorial" />
 
-        {/* 5. Short hybrid learning & weekly rhythm introduction */}
-        <JourneySection />
+        {/* 5. Deep-violet platform highlights & counter strip */}
+        <section className="su-stats-sec" id="highlights" aria-labelledby="home-stats-heading">
+          <div className="su-wrap">
+            <div className="su-sec-head">
+              <div className="su-sec-head-copy">
+                <div className="su-eyebrow su-eyebrow--dark">{STATS_HEADER.eyebrow}</div>
+                <h2 id="home-stats-heading" className="su-h2 su-h2--light">
+                  {STATS_HEADER.title}
+                </h2>
+                <p className="su-lead su-lead--light">{STATS_HEADER.subtitle}</p>
+              </div>
+            </div>
+            <StatsPanel stats={PROGRAM_STATS} />
+            <p className="su-stats-disclaimer">{STATS_HEADER.sampleNote}</p>
+          </div>
+        </section>
+
+        {/* 6. Hybrid learning & weekly rhythm introduction */}
+        <JourneySection variant="editorial" />
 
         {/* 6. Four-step application overview */}
         <AdmissionsSection
           id="admissions"
-          navHeight="66px"
+          navHeight="72px"
+          variant="editorial"
           visibleSections={['header', 'steps']}
         />
 
@@ -70,16 +91,17 @@ export default function HomePage() {
           </Section>
         </div>
 
-        {/* 8. Short FAQ section + Application CTA */}
+        {/* 8. FAQ section + Application CTA */}
         <AdmissionsSection
           id="faq-section"
-          navHeight="66px"
+          navHeight="72px"
+          variant="editorial"
           visibleSections={['faq', 'cta']}
         />
       </main>
 
-      {/* 9. Existing dark blue footer */}
-      <Footer variant="navy" />
+      {/* 9. Harmonised academic purple footer */}
+      <Footer variant="academic" />
     </>
   );
 }

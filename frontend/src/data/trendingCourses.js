@@ -1,7 +1,9 @@
 // Trending courses derived directly from the canonical PROGRAMS catalog
 // so titles, durations, total fees, and monthly EMI always match everywhere.
 
-import { PROGRAMS, computeMonthlyEmi, formatINR } from './programs';
+import { getFee, getMonthlyEmi } from './fees.config';
+import { PROGRAMS } from './programs';
+import { formatCurrencyAmount } from '../services/countryCurrencyService';
 
 const TRENDING_OVERRIDES = [
   {
@@ -88,7 +90,8 @@ const TRENDING_OVERRIDES = [
 
 export const TRENDING_COURSES = TRENDING_OVERRIDES.map((item) => {
   const program = PROGRAMS.find((p) => p.id === item.programId) || PROGRAMS[0];
-  const monthly = computeMonthlyEmi(program.fee, program.months);
+  const fee = getFee(program.id, 'INR');
+  const monthly = getMonthlyEmi(program.id, 'INR');
   return {
     ...item,
     slug: program.slug,
@@ -97,10 +100,10 @@ export const TRENDING_COURSES = TRENDING_OVERRIDES.map((item) => {
     hybrid: program.hybrid,
     title: program.title,
     meta: `${program.degree} · ${program.months} months`,
-    fee: program.fee,
+    fee,
     months: program.months,
-    price: formatINR(program.fee),
-    emi: `${formatINR(monthly)}/mo`,
+    price: formatCurrencyAmount(fee, 'INR'),
+    emi: `${formatCurrencyAmount(monthly, 'INR')}/mo`,
     href: `/courses/${program.slug}`,
   };
 });

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FIELD_META } from '../../data/programs';
+import { getFeeListNotice } from '../../data/fees.config';
 import { usePlatform } from '../../context/PlatformContext';
 import { formatCurrencyAmount } from '../../services/countryCurrencyService';
 import { coursesService } from '../../services/domainServices';
@@ -44,7 +45,7 @@ export default function ProgramDetail({ program, onApply }) {
 
   const handleDownloadBrochure = () => {
     try {
-      downloadCourseBrochure(program);
+      downloadCourseBrochure(program, countryCode);
       setBrochureDownloaded(true);
       window.setTimeout(() => setBrochureDownloaded(false), 2600);
     } catch {
@@ -132,6 +133,9 @@ export default function ProgramDetail({ program, onApply }) {
             <p className="pg-emi-caption">
               {program.months} instalments · 0% interest · total{' '}
               {formatCurrencyAmount(pricing.totalFee, countryCode)} ({pricing.currency})
+            </p>
+            <p className="pg-emi-caption" style={{ marginTop: 4, opacity: 0.85 }}>
+              {getFeeListNotice(pricing.currency)}
             </p>
           </div>
 

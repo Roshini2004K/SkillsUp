@@ -1,6 +1,7 @@
 // Derived program fees and 0% EMI financing calculator config.
-// Reads directly from PROGRAMS so cards, table, detail view, and form stay 100% consistent.
+// Reads directly from fees.config.js so cards, table, detail view, and form stay 100% consistent.
 
+import { getFee, getMonthlyEmi } from './fees.config';
 import {
   EMI_TENURES,
   PROGRAMS,
@@ -9,7 +10,7 @@ import {
   formatINR,
 } from './programs';
 
-export { computeMonthlyEmi, computeTotalPayable, formatINR };
+export { computeMonthlyEmi, computeTotalPayable, formatINR, getFee, getMonthlyEmi };
 
 export const FEES_HEADER = {
   eyebrow: 'Fees and financing',
@@ -18,16 +19,16 @@ export const FEES_HEADER = {
     'Every fee includes live faculty classes, recorded lectures, digital study resources, and 12 months of career support.',
 };
 
-// First 8 programs derived directly from the single PROGRAMS catalog
+// First 8 programs derived directly from fees.config.js + PROGRAMS metadata
 export const FEE_PROGRAMS = PROGRAMS.slice(0, 8).map((program) => ({
   id: program.id,
   name: program.title,
   durationMonths: program.months,
-  totalFee: program.fee,
-  monthlyEmi: computeMonthlyEmi(program.fee, program.months),
+  totalFee: getFee(program.id, 'INR'),
+  monthlyEmi: getMonthlyEmi(program.id, 'INR'),
 }));
 
-const allFees = PROGRAMS.map((p) => p.fee);
+const allFees = PROGRAMS.map((p) => getFee(p.id, 'INR'));
 const minProgramFee = Math.min(...allFees);
 const maxProgramFee = Math.max(...allFees);
 
@@ -37,7 +38,7 @@ export const CALCULATOR_CONFIG = {
   minFee: minProgramFee,
   maxFee: Math.ceil(maxProgramFee / 10000) * 10000,
   step: 5000,
-  defaultFee: PROGRAMS[0].fee,
+  defaultFee: getFee(PROGRAMS[0].id, 'INR'),
   defaultTenure: PROGRAMS[0].months,
   tenures: EMI_TENURES,
   interestLabel: '0% (No-cost EMI · Sample)',

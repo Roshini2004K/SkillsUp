@@ -7,6 +7,7 @@ import { InnerPageBanner, OrangeCtaStrip } from '../components/InnerPageParts';
 import { usePlatform } from '../context/PlatformContext';
 import { fetchCoursesCatalog } from '../api/backendApi';
 import { formatCurrencyAmount } from '../services/countryCurrencyService';
+import { getFeeListNotice } from '../data/fees.config';
 import { coursesService } from '../services/domainServices';
 import { useCourseActions } from '../hooks/useCourseActions';
 import { PROGRAM_FIELDS, PROGRAM_UNIVERSITIES, TAG_RANK } from '../data/programs';
@@ -28,7 +29,7 @@ const SPECIALIZATION_GRADIENT = {
 };
 
 export default function CoursesPage() {
-  const { countryCode } = usePlatform();
+  const { countryCode, currencyCode } = usePlatform();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const localCatalogCourses = coursesService.listCourses();
@@ -86,6 +87,11 @@ export default function CoursesPage() {
     clearCompare,
     dismissCompareNotice,
   } = useCourseActions();
+
+  const urlQuery = searchParams.get('q') || '';
+  useEffect(() => {
+    setSearch((prev) => (prev !== urlQuery ? urlQuery : prev));
+  }, [urlQuery]);
 
   useEffect(() => {
     const next = new URLSearchParams();
@@ -186,7 +192,8 @@ export default function CoursesPage() {
                 </h2>
                 <p className="sp-ip-sub">
                   Showing <strong>{filteredCourses.length}</strong> of{' '}
-                  <strong>{catalogCourses.length}</strong> sample programmes.
+                  <strong>{catalogCourses.length}</strong> sample programmes.{' '}
+                  {getFeeListNotice(currencyCode)}
                 </p>
               </div>
               {hasActiveFilters && (

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
 import {
   ADMISSIONS_CTA,
@@ -73,8 +74,11 @@ export default function AdmissionsSection({
   beforeApply = BEFORE_YOU_APPLY_CARDS,
   faq = ADMISSIONS_FAQ,
   cta = ADMISSIONS_CTA,
+  variant = 'default',
 }) {
   const show = (key) => visibleSections.includes(key);
+  const isEditorial = variant === 'editorial';
+  const [activeStepIdx, setActiveStepIdx] = useState(0);
   const reducedMotion = useReducedMotion();
   const [revealedSteps, setRevealedSteps] = useState(() =>
     reducedMotion ? steps.map(() => true) : steps.map(() => false)
@@ -226,6 +230,179 @@ export default function AdmissionsSection({
 
   const MainHeading = headingTag === 'h1' ? 'h1' : 'h2';
   const headingId = `${id}-heading`;
+
+  if (isEditorial) {
+    const activeStep = steps[activeStepIdx] || steps[0];
+
+    return (
+      <div id={id}>
+        {show('header') && show('steps') && (
+          <section className="su-adm-sec" aria-labelledby={headingId}>
+            <div className="su-wrap">
+              <div className="su-sec-head">
+                <div className="su-sec-head-copy">
+                  <div className="su-eyebrow">{header.eyebrow}</div>
+                  <MainHeading id={headingId} className="su-h2">
+                    {header.heading}
+                  </MainHeading>
+                  <p className="su-lead">{header.subtext}</p>
+                  <div className="su-adm-badges" role="list" aria-label="Admissions highlights">
+                    {header.badges.map((badge) => (
+                      <span
+                        key={badge.label}
+                        role="listitem"
+                        className={`su-adm-badge${badge.tone === 'open' ? ' su-adm-badge--open' : ''}`}
+                      >
+                        {badge.tone === 'open' && (
+                          <span className="su-adm-badge-dot" aria-hidden="true" />
+                        )}
+                        {badge.label}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <Link className="su-link-arrow" to="/admissions">
+                  <span>Full admissions guide</span>
+                  <span className="su-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              </div>
+
+              <div className="su-adm-progress-track" aria-hidden="true">
+                <span
+                  className="su-adm-progress-fill"
+                  style={{ width: `${((activeStepIdx + 1) / steps.length) * 100}%` }}
+                />
+              </div>
+
+              <div className="su-adm-split">
+                <div className="su-adm-tabs" role="tablist" aria-label="Four application steps">
+                  {steps.map((item, idx) => {
+                    const isActive = idx === activeStepIdx;
+                    return (
+                      <button
+                        key={item.step}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-controls={`su-adm-panel-${item.step}`}
+                        id={`su-adm-tab-${item.step}`}
+                        className={`su-adm-step-btn${isActive ? ' is-active' : ''}`}
+                        onClick={() => setActiveStepIdx(idx)}
+                      >
+                        <div className="su-adm-step-top">
+                          <span className="su-adm-step-num">0{item.step}</span>
+                          <span className="su-adm-step-title">{item.title}</span>
+                          <span className="su-adm-step-badge">{item.tabTitle}</span>
+                        </div>
+                        <p className="su-adm-step-lead">{item.lead}</p>
+                        {isActive && (
+                          <div className="su-adm-step-details">
+                            <ul className="su-adm-bullets">
+                              {item.bullets.map((bullet) => (
+                                <li key={bullet}>
+                                  <span className="su-adm-tick" aria-hidden="true">
+                                    <TickSvg />
+                                  </span>
+                                  <span>{bullet}</span>
+                                </li>
+                              ))}
+                            </ul>
+                            <div className="su-adm-tip">
+                              <strong>Tip:</strong> {item.tip}
+                            </div>
+                          </div>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {activeStep && (
+                  <div
+                    id={`su-adm-panel-${activeStep.step}`}
+                    role="tabpanel"
+                    aria-labelledby={`su-adm-tab-${activeStep.step}`}
+                    className="su-adm-preview-panel"
+                  >
+                    <div className="su-adm-preview-head">
+                      <span>
+                        Step 0{activeStep.step} · {activeStep.tabTitle}
+                      </span>
+                      <span>Interactive Preview</span>
+                    </div>
+                    <StepMockScreen type={activeStep.screen} revealed />
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {show('faq') && (
+          <section id="faq" className="su-faq-sec" aria-labelledby={`${id}-faq-heading`}>
+            <div className="su-wrap">
+              <div className="su-faq-layout">
+                <div>
+                  <div className="su-eyebrow">Questions &amp; Answers</div>
+                  <h2 id={`${id}-faq-heading`} className="su-h2">
+                    {faq.heading}
+                  </h2>
+                  <p className="su-faq-note">{faq.note}</p>
+                </div>
+
+                <div className="su-faq-list">
+                  {faq.items.map((item) => (
+                    <details key={item.question} className="su-faq-item">
+                      <summary className="su-faq-q">
+                        <span>{item.question}</span>
+                        <span className="su-faq-plus" aria-hidden="true">
+                          +
+                        </span>
+                      </summary>
+                      <div className="su-faq-a">
+                        <p>{item.answer}</p>
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {show('cta') && (
+          <section className="su-cta-sec" aria-labelledby={`${id}-cta-heading`}>
+            <div className="su-wrap">
+              <div className="su-cta-band">
+                <div>
+                  <h2 id={`${id}-cta-heading`} className="su-cta-title">
+                    {cta.heading}
+                  </h2>
+                  <p className="su-cta-text">{cta.text}</p>
+                </div>
+                <div className="su-cta-actions">
+                  <Link to={cta.primaryHref} className="su-btn su-btn--light">
+                    <span>{cta.primaryLabel}</span>
+                    <span className="su-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                  <Link to={cta.secondaryHref} className="su-btn su-btn--ghost-light">
+                    <span>{cta.secondaryLabel}</span>
+                    <span className="su-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div

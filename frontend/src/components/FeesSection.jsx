@@ -1,13 +1,32 @@
-import { useEffect, useRef, useState } from 'react';
-import { EMI_TENURES, PROGRAMS, formatINR } from '../data/programs';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { EMI_TENURES, PROGRAMS } from '../data/programs';
+import { getFee, getFeeListNotice } from '../data/fees.config';
+import { usePlatform } from '../context/PlatformContext';
+import { formatCurrencyAmount } from '../services/countryCurrencyService';
+import { coursesService } from '../services/domainServices';
 import Reveal from './Reveal';
 
 export default function FeesSection() {
-  const [fee, setFee] = useState(180000);
+  const { countryCode, currencyCode } = usePlatform();
+  const [fee, setFee] = useState(() => getFee(0, currencyCode));
   const [months, setMonths] = useState(24);
   const [bumping, setBumping] = useState(false);
   const bumpTimerRef = useRef(null);
   const isFirstRender = useRef(true);
+
+  const bounds = useMemo(() => {
+    const step = currencyCode === 'INR' ? 5000 : currencyCode === 'AED' ? 500 : 100;
+    const all = PROGRAMS.map((p) => coursesService.getCoursePriceForCountry(p, countryCode).totalFee);
+    return {
+      min: Math.floor(Math.min(...all) / step) * step,
+      max: Math.ceil(Math.max(...all) / step) * step,
+      step,
+    };
+  }, [countryCode, currencyCode]);
+
+  useEffect(() => {
+    setFee(getFee(0, currencyCode));
+  }, [currencyCode]);
 
   useEffect(() => {
     if (isFirstRender.current) {
@@ -44,33 +63,36 @@ export default function FeesSection() {
                   </tr>
                 </thead>
                 <tbody id="ft">
-                  {PROGRAMS.slice(0, 8).map((p) => (
-                    <tr key={p.id}>
-                      <td>{p.title}</td>
-                      <td>{p.months} months</td>
-                      <td>{formatINR(p.fee)}</td>
-                      <td>{formatINR(p.fee / p.months)}</td>
-                    </tr>
-                  ))}
+                  {PROGRAMS.slice(0, 8).map((p) => {
+                    const pricing = coursesService.getCoursePriceForCountry(p, countryCode);
+                    return (
+                      <tr key={p.id}>
+                        <td>{p.title}</td>
+                        <td>{p.months} months</td>
+                        <td>{formatCurrencyAmount(pricing.totalFee, countryCode)}</td>
+                        <td>{formatCurrencyAmount(pricing.monthlyEmi, countryCode)}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
             <p className="note">
-              Scholarships of up to 15% for early applicants and women in leadership. Refunds follow
-              our published refund policy. Sample fees only.
+              {getFeeListNotice(currencyCode)} Scholarships of up to 15% for early applicants and
+              women in leadership. Refunds follow our published refund policy.
             </p>
           </div>
 
           <div className="emi">
             <label htmlFor="fee">
-              Program fee: <span id="feeV">{formatINR(fee)}</span>
+              Program fee: <span id="feeV">{formatCurrencyAmount(fee, countryCode)}</span>
             </label>
             <input
               id="fee"
               type="range"
-              min={90000}
-              max={220000}
-              step={5000}
+              min={bounds.min}
+              max={bounds.max}
+              step={bounds.step}
               value={fee}
               onChange={(e) => setFee(Number(e.target.value))}
             />
@@ -92,7 +114,7 @@ export default function FeesSection() {
 
             <div style={{ opacity: 0.8 }}>Estimated monthly payment</div>
             <div className={`big${bumping ? ' bump' : ''}`} id="mo">
-              {formatINR(fee / months)}
+              {formatCurrencyAmount(fee / months, countryCode)}
             </div>
 
             <dl>
@@ -101,7 +123,7 @@ export default function FeesSection() {
               <dt>Tenure</dt>
               <dd id="tn">{months} months</dd>
               <dt>Total payable</dt>
-              <dd id="tt">{formatINR(fee)}</dd>
+              <dd id="tt">{formatCurrencyAmount(fee, countryCode)}</dd>
             </dl>
           </div>
         </Reveal>

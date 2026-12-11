@@ -19,6 +19,7 @@ import { FEATURED_AWARD, SECONDARY_AWARDS } from '../data/awards';
 import { CURRICULUM_COLUMNS, CURRICULUM_HEADER } from '../data/curriculum';
 import { FACULTY_HEADER, FACULTY_PROFILES } from '../data/faculty';
 import { CALCULATOR_CONFIG, FEES_FOOTNOTE, FEES_HEADER } from '../data/fees';
+import { getFeeListNotice } from '../data/fees.config';
 import { PARTNER_COMPANIES, PARTNER_ROW_TWO, PARTNERS_HEADER } from '../data/partners';
 import { PROGRAMS } from '../data/programs';
 import { PROGRAM_STATS, STATS_HEADER } from '../data/stats';
@@ -52,7 +53,7 @@ export function ProLightSections({
   onRequestSyllabus,
 }) {
   const navigate = useNavigate();
-  const { countryCode } = usePlatform();
+  const { countryCode, currencyCode } = usePlatform();
 
   const feePrograms = useMemo(
     () =>
@@ -248,7 +249,9 @@ export function ProLightSections({
               selectedProgramId={selectedProgramId}
               onSelectProgram={handleSelectProgram}
             />
-            <p className="ls-fees-footnote">{FEES_FOOTNOTE}</p>
+            <p className="ls-fees-footnote">
+              {getFeeListNotice(currencyCode)} {FEES_FOOTNOTE}
+            </p>
           </div>
 
           <FeeCalculator

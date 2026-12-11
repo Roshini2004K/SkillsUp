@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { BRAND, NAVBAR_CONFIG } from '../data/degree';
-import { PROGRAMS, formatINR } from '../data/programs';
+import { getFee } from '../data/fees.config';
+import { PROGRAMS } from '../data/programs';
+import { usePlatform } from '../context/PlatformContext';
+import { formatCurrencyAmount } from '../services/countryCurrencyService';
 import skillsPathLogo from '../assets/brand/skillspath-logo.png';
 
 function getMenuItems(el) {
@@ -17,6 +20,7 @@ export default function Navbar({
 }) {
   const location = useLocation();
   const navigate = useNavigate();
+  const { currencyCode } = usePlatform();
   const activePath = currentRoute || location.pathname;
   const [menuOpen, setMenuOpen] = useState(false);
   const [programsOpen, setProgramsOpen] = useState(false);
@@ -223,7 +227,8 @@ export default function Navbar({
                             >
                               <strong>{program.title}</strong>
                               <span>
-                                {program.months} months · {formatINR(program.fee)}
+                                {program.months} months ·{' '}
+                                {formatCurrencyAmount(getFee(program.id, currencyCode), currencyCode)}
                               </span>
                             </Link>
                           ))}
@@ -357,7 +362,8 @@ export default function Navbar({
                               className="ls-mobile-sublink"
                               onClick={() => closeMenu(false)}
                             >
-                              {program.title} ({formatINR(program.fee)})
+                              {program.title} (
+                              {formatCurrencyAmount(getFee(program.id, currencyCode), currencyCode)})
                             </Link>
                           </li>
                         ))}

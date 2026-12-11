@@ -1,4 +1,5 @@
 import { FIELD_META, PROGRAMS } from '../data/programs';
+import { getFee, getProgramDiscount } from '../data/fees.config';
 
 export const PLATFORM_DB_KEY = 'skillspath_platform_db_v2';
 export const PLATFORM_SYNC_EVENT = 'skillspath:platform-db-sync';
@@ -647,10 +648,10 @@ export function createSeedDatabase() {
         courseTitle: 'Executive MBA in Business Administration',
         countryCode: 'IN',
         currency: 'INR',
-        baseFee: 180000,
-        discount: 15000,
+        baseFee: getFee(0, 'INR'),
+        discount: getProgramDiscount(0, 'INR'),
         additionalCharges: 0,
-        amountPaid: 165000,
+        amountPaid: getFee(0, 'INR') - getProgramDiscount(0, 'INR'),
         method: 'Demo UPI / NetBanking',
         status: 'succeeded',
         paidAt: '2026-11-15T12:10:00.000Z',

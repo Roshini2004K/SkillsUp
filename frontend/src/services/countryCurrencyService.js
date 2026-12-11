@@ -1,7 +1,10 @@
+import { FIXED_FEE_CURRENCIES, normalizeFeeCurrency } from '../data/fees.config';
+
 /**
- * Centralized country and currency registry.
- * Country code on each student profile dictates formatting without FX math.
+ * Centralized country/currency registry, detection & Intl formatting helpers.
  */
+
+export const CURRENCY_STORAGE_KEY = 'skillsup_currency_v1';
 
 export const SUPPORTED_COUNTRIES = [
   {
@@ -29,87 +32,133 @@ export const SUPPORTED_COUNTRIES = [
     callingCode: '+44',
   },
   {
-    code: 'AE',
-    name: 'United Arab Emirates',
-    currency: 'AED',
-    symbol: 'د.إ',
-    locale: 'en-AE',
-    callingCode: '+971',
-  },
-  {
-    code: 'EU',
-    name: 'Eurozone (EU)',
+    code: 'EUR',
+    name: 'Europe (Eurozone)',
     currency: 'EUR',
     symbol: '€',
     locale: 'en-IE',
     callingCode: '+49',
   },
   {
-    code: 'SG',
-    name: 'Singapore',
-    currency: 'SGD',
-    symbol: 'S$',
-    locale: 'en-SG',
-    callingCode: '+65',
-  },
-  {
-    code: 'AU',
-    name: 'Australia',
-    currency: 'AUD',
-    symbol: 'A$',
-    locale: 'en-AU',
-    callingCode: '+61',
-  },
-  {
-    code: 'CA',
-    name: 'Canada',
-    currency: 'CAD',
-    symbol: 'C$',
-    locale: 'en-CA',
-    callingCode: '+1',
-  },
-  {
-    code: 'OTHER',
-    name: 'Other Country (USD International)',
-    currency: 'USD',
-    symbol: '$',
-    locale: 'en-US',
-    callingCode: '+1',
+    code: 'AE',
+    name: 'United Arab Emirates',
+    currency: 'AED',
+    symbol: 'AED',
+    locale: 'en-AE',
+    callingCode: '+971',
   },
 ];
 
-export const DEFAULT_COUNTRY_CODE = 'IN';
+// Keep alias 'EU' mapped cleanly to EUR config for backwards compatibility with stored accounts
+const EU_ALIAS = { ...SUPPORTED_COUNTRIES[3], code: 'EU' };
 
-const COUNTRY_BY_CODE = Object.fromEntries(
-  SUPPORTED_COUNTRIES.map((item) => [item.code, item])
-);
+export const DEFAULT_COUNTRY_CODE = 'US';
+export const DEFAULT_CURRENCY = 'USD';
+
+const COUNTRY_BY_CODE = {
+  ...Object.fromEntries(SUPPORTED_COUNTRIES.map((item) => [item.code, item])),
+  EU: EU_ALIAS,
+  SG: { ...SUPPORTED_COUNTRIES[1], code: 'SG', name: 'Singapore' },
+  AU: { ...SUPPORTED_COUNTRIES[1], code: 'AU', name: 'Australia' },
+  CA: { ...SUPPORTED_COUNTRIES[1], code: 'CA', name: 'Canada' },
+  OTHER: { ...SUPPORTED_COUNTRIES[1], code: 'OTHER', name: 'Other Country (USD International)' },
+};
 
 const COUNTRY_BY_CURRENCY = {
   INR: COUNTRY_BY_CODE.IN,
   USD: COUNTRY_BY_CODE.US,
   GBP: COUNTRY_BY_CODE.GB,
+  EUR: COUNTRY_BY_CODE.EUR,
   AED: COUNTRY_BY_CODE.AE,
-  EUR: COUNTRY_BY_CODE.EU,
-  SGD: COUNTRY_BY_CODE.SG,
-  AUD: COUNTRY_BY_CODE.AU,
-  CAD: COUNTRY_BY_CODE.CA,
 };
 
-export function getCountryConfig(countryCode = DEFAULT_COUNTRY_CODE) {
-  return COUNTRY_BY_CODE[countryCode] || COUNTRY_BY_CODE[DEFAULT_COUNTRY_CODE];
+const EUROPEAN_REGION_CODES = new Set([
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+  'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+  'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'CH', 'NO', 'IS',
+]);
+
+export function readSavedCurrency() {
+  if (typeof window === 'undefined') return null;
+  try {
+    const saved = window.localStorage.getItem(CURRENCY_STORAGE_KEY);
+    if (saved && FIXED_FEE_CURRENCIES.includes(saved.toUpperCase())) {
+      return saved.toUpperCase();
+    }
+  } catch {
+    // Ignore storage read blocks
+  }
+  return null;
 }
 
-export function getCurrencyConfig(currencyOrCountry = 'INR') {
-  if (COUNTRY_BY_CODE[currencyOrCountry]) {
-    return COUNTRY_BY_CODE[currencyOrCountry];
+export function saveCurrencyPreference(currency) {
+  const normalized = normalizeFeeCurrency(currency);
+  if (typeof window === 'undefined') return normalized;
+  try {
+    window.localStorage.setItem(CURRENCY_STORAGE_KEY, normalized);
+  } catch {
+    // Ignore storage write blocks
   }
-  return COUNTRY_BY_CURRENCY[currencyOrCountry] || COUNTRY_BY_CODE[DEFAULT_COUNTRY_CODE];
+  return normalized;
+}
+
+export function detectCurrencyByEnvironment() {
+  if (typeof window === 'undefined') return DEFAULT_CURRENCY;
+
+  // 1. Saved user choice in localStorage
+  const saved = readSavedCurrency();
+  if (saved) return saved;
+
+  // 2. Timezone detection
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta') return 'INR';
+    if (tz === 'Europe/London') return 'GBP';
+    if (tz === 'Asia/Dubai') return 'AED';
+    if (tz.startsWith('Europe/')) return 'EUR';
+  } catch {
+    // Continue to language fallback
+  }
+
+  // 3. navigator.language / navigator.languages region detection
+  try {
+    const langs = Array.isArray(navigator.languages) && navigator.languages.length > 0
+      ? navigator.languages
+      : [navigator.language].filter(Boolean);
+
+    for (const lang of langs) {
+      const parts = String(lang).split(/[-_]/);
+      const region = parts.length > 1 ? parts[parts.length - 1].toUpperCase() : '';
+      if (region === 'IN') return 'INR';
+      if (region === 'GB' || region === 'UK') return 'GBP';
+      if (region === 'AE') return 'AED';
+      if (EUROPEAN_REGION_CODES.has(region)) return 'EUR';
+      if (region === 'US') return 'USD';
+    }
+  } catch {
+    // Continue to USD default
+  }
+
+  // 4. Fallback
+  return DEFAULT_CURRENCY;
+}
+
+export function getCountryConfig(countryOrCurrency = DEFAULT_CURRENCY) {
+  if (COUNTRY_BY_CODE[countryOrCurrency]) {
+    return COUNTRY_BY_CODE[countryOrCurrency];
+  }
+  const currency = normalizeFeeCurrency(countryOrCurrency);
+  return COUNTRY_BY_CURRENCY[currency] || COUNTRY_BY_CODE[DEFAULT_COUNTRY_CODE];
+}
+
+export function getCurrencyConfig(currencyOrCountry = DEFAULT_CURRENCY) {
+  return getCountryConfig(currencyOrCountry);
 }
 
 /**
- * Formats an explicit amount using Intl.NumberFormat for the resolved market config.
+ * Formats an explicit amount using Intl.NumberFormat for the resolved locale (uses en-IN for INR).
  */
-export function formatCurrencyAmount(amount, currencyOrCountry = 'IN') {
+export function formatCurrencyAmount(amount, currencyOrCountry = DEFAULT_CURRENCY) {
   const cfg = getCurrencyConfig(currencyOrCountry);
   const value = Math.round(Number(amount) || 0);
   try {
@@ -125,4 +174,8 @@ export function formatCurrencyAmount(amount, currencyOrCountry = 'IN') {
 
 export function listSupportedCountries() {
   return SUPPORTED_COUNTRIES;
+}
+
+export function listSupportedCurrencies() {
+  return FIXED_FEE_CURRENCIES.map((code) => COUNTRY_BY_CURRENCY[code]);
 }

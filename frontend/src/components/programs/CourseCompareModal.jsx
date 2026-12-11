@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { usePlatform } from '../../context/PlatformContext';
 import { FIELD_META } from '../../data/programs';
+import { getFeeListNotice } from '../../data/fees.config';
 import { formatCurrencyAmount } from '../../services/countryCurrencyService';
 import { coursesService } from '../../services/domainServices';
 import { ArrowRightIcon, CloseIcon } from './Icons';
@@ -13,7 +14,7 @@ export default function CourseCompareModal({
   onRemove,
   onClearAll,
 }) {
-  const { countryCode } = usePlatform();
+  const { countryCode, currencyCode } = usePlatform();
   useEffect(() => {
     if (!isOpen) return undefined;
     const handleKeyDown = (event) => {
@@ -159,6 +160,9 @@ export default function CourseCompareModal({
               </tr>
             </tbody>
           </table>
+          <p style={{ margin: '10px 0 0', fontSize: 12.5, color: 'var(--pg-muted)' }}>
+            {getFeeListNotice(currencyCode)}
+          </p>
         </div>
       </div>
     </div>

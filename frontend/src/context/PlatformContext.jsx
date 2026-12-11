@@ -4,15 +4,22 @@ import {
   fetchAuthProfileApi,
   logoutUserApi,
 } from '../api/backendApi';
-import { getCountryConfig } from '../services/countryCurrencyService';
+import {
+  CURRENCY_STORAGE_KEY,
+  detectCurrencyByEnvironment,
+  getCountryConfig,
+  readSavedCurrency,
+  saveCurrencyPreference,
+} from '../services/countryCurrencyService';
 import { authService } from '../services/domainServices';
-import { PLATFORM_SYNC_EVENT, readPlatformDb, updatePlatformDb } from '../services/platformStore';
+import { PLATFORM_SYNC_EVENT, updatePlatformDb } from '../services/platformStore';
 
 const PlatformContext = createContext(null);
 
 export function PlatformProvider({ children }) {
   const [tick, setTick] = useState(0);
   const [apiUser, setApiUser] = useState(null);
+  const [selectedCurrency, setSelectedCurrency] = useState(() => detectCurrencyByEnvironment());
   const [backendHealth, setBackendHealth] = useState({
     checked: false,
     ok: false,
@@ -46,12 +53,23 @@ export function PlatformProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    const onSync = () => setTick((t) => t + 1);
+    const onSync = () => {
+      const saved = readSavedCurrency();
+      if (saved) setSelectedCurrency(saved);
+      setTick((t) => t + 1);
+    };
+    const onStorage = (e) => {
+      if (!e || e.key === CURRENCY_STORAGE_KEY) {
+        onSync();
+      } else {
+        setTick((t) => t + 1);
+      }
+    };
     window.addEventListener(PLATFORM_SYNC_EVENT, onSync);
-    window.addEventListener('storage', onSync);
+    window.addEventListener('storage', onStorage);
     return () => {
       window.removeEventListener(PLATFORM_SYNC_EVENT, onSync);
-      window.removeEventListener('storage', onSync);
+      window.removeEventListener('storage', onStorage);
     };
   }, []);
 
@@ -76,18 +94,36 @@ export function PlatformProvider({ children }) {
     }
   }, []);
 
-  const db = readPlatformDb();
-  const localUser = authService.getCurrentUser();
-  const user = apiUser || localUser;
-  const activeCountryCode = user?.countryCode || db.guestCountryCode || 'IN';
-  const countryConfig = getCountryConfig(activeCountryCode);
-
-  const setGuestCountry = useCallback((code) => {
+  const setCurrency = useCallback((currencyCode) => {
+    const saved = saveCurrencyPreference(currencyCode);
+    const cfg = getCountryConfig(saved);
+    setSelectedCurrency(saved);
     updatePlatformDb((draft) => {
-      draft.guestCountryCode = getCountryConfig(code).code;
+      draft.guestCountryCode = cfg.code;
       return draft;
     });
   }, []);
+
+  const setGuestCountry = useCallback((codeOrCurrency) => {
+    const cfg = getCountryConfig(codeOrCurrency);
+    saveCurrencyPreference(cfg.currency);
+    setSelectedCurrency(cfg.currency);
+    updatePlatformDb((draft) => {
+      draft.guestCountryCode = cfg.code;
+      return draft;
+    });
+  }, []);
+
+  const localUser = authService.getCurrentUser();
+  const user = apiUser || localUser;
+
+  // Priority: explicit user saved localStorage currency choice -> logged-in user country (only when no local override) -> environment detection
+  const hasExplicitSaved = Boolean(readSavedCurrency());
+  const effectiveConfig = hasExplicitSaved
+    ? getCountryConfig(selectedCurrency)
+    : user?.countryCode
+      ? getCountryConfig(user.countryCode)
+      : getCountryConfig(selectedCurrency);
 
   const value = {
     tick,
@@ -98,9 +134,10 @@ export function PlatformProvider({ children }) {
     apiUser,
     setAuthenticatedUser,
     logoutAuthenticatedUser,
-    countryCode: countryConfig.code,
-    currencyCode: countryConfig.currency,
-    countryConfig,
+    countryCode: effectiveConfig.code,
+    currencyCode: effectiveConfig.currency,
+    countryConfig: effectiveConfig,
+    setCurrency,
     setGuestCountry,
   };
 

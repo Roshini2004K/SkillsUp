@@ -2,6 +2,7 @@ import { isValidElement, useEffect, useRef, useState } from 'react';
 import { ADVANTAGE_FEATURES } from '../data/advantageFeatures';
 import { useCardTilt } from '../hooks/useCardTilt';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import slide3 from '../assets/hero/slide-3.jpg';
 import '../styles/advantage.css';
 
 const SVG_PROPS = {
@@ -114,6 +115,7 @@ export default function AdvantageSection({
   heading = 'Learning designed around your ambitions',
   headingTag = 'h2',
   id = 'why',
+  variant = 'default',
 }) {
   const sectionRef = useRef(null);
   const reducedMotion = useReducedMotion();
@@ -154,6 +156,64 @@ export default function AdvantageSection({
 
   const HeadingTag = headingTag === 'h1' ? 'h1' : 'h2';
   const headingId = `${id}-heading`;
+
+  if (variant === 'editorial') {
+    return (
+      <section
+        ref={sectionRef}
+        id={id}
+        className={`su-adv-sec su-reveal${inView ? ' is-visible' : ''}`}
+        aria-labelledby={headingId}
+      >
+        <div className="su-wrap">
+          <div className="su-adv-layout">
+            <div className="su-adv-intro su-stagger" style={{ '--su-delay': '40ms' }}>
+              <div>
+                {eyebrow && <div className="su-eyebrow">{eyebrow}</div>}
+                <HeadingTag id={headingId} className="su-h2">
+                  {heading}
+                </HeadingTag>
+                <p className="su-lead">
+                  Structured postgraduate education designed for working professionals balancing
+                  career commitments, academic rigour, and measurable outcomes.
+                </p>
+              </div>
+
+              <div className="su-adv-photo-frame">
+                <img
+                  src={slide3}
+                  alt="Postgraduate learners collaborating during a seminar discussion"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div className="su-adv-photo-tint" aria-hidden="true" />
+                <div className="su-adv-photo-badge">
+                  <strong>LearnSpace · Hybrid Cohort Model</strong>
+                  <span>MBA &amp; PGD</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="su-adv-grid">
+              {features.map((feature, idx) => (
+                <article
+                  key={feature.title}
+                  className={`su-adv-card su-stagger${idx === 0 ? ' su-adv-card--accent' : ''}`}
+                  style={{ '--su-delay': `${Math.min(idx * 65, 325)}ms` }}
+                >
+                  <div className="su-adv-icon" aria-hidden="true">
+                    <AdvantageIcon icon={feature.icon} />
+                  </div>
+                  <h3 className="su-adv-title">{feature.title}</h3>
+                  <p className="su-adv-desc">{feature.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section

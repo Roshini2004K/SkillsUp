@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PROGRAMS, TAG_RANK } from '../data/programs';
+import { getBudgetOptions, PROGRAMS, TAG_RANK } from '../data/programs';
+import { usePlatform } from '../context/PlatformContext';
+import { coursesService } from '../services/domainServices';
 import FilterBar from '../components/programs/FilterBar';
 import ProgramRow from '../components/programs/ProgramRow';
 import ProgramDetail from '../components/programs/ProgramDetail';
@@ -64,6 +66,9 @@ export default function Programs({
   mode = 'popular',
   headingTag,
 }) {
+  const { countryCode, currencyCode } = usePlatform();
+  const budgetOptions = useMemo(() => getBudgetOptions(currencyCode), [currencyCode]);
+
   const HeadingTag = headingTag || (mode === 'popular' ? 'h2' : 'h1');
   const [category, setCategory] = useState(() => mapLevelToCategory(initialLevel));
   const [search, setSearch] = useState('');
@@ -73,6 +78,10 @@ export default function Programs({
   const [selectedId, setSelectedId] = useState(
     initialSelectedId !== null ? initialSelectedId : PROGRAMS[0]?.id ?? null
   );
+
+  useEffect(() => {
+    setBudget(0);
+  }, [currencyCode]);
 
   const listTopRef = useRef(null);
   const detailRef = useRef(null);
@@ -99,10 +108,11 @@ export default function Programs({
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     const tokens = q ? q.split(/\s+/) : [];
+    const resolveFee = (prog) => coursesService.getCoursePriceForCountry(prog, countryCode).totalFee;
 
     const matched = PROGRAMS.filter((p) => {
       if (!matchesCategory(p, category)) return false;
-      if (budget > 0 && p.fee > budget) return false;
+      if (budget > 0 && resolveFee(p) > budget) return false;
       if (tokens.length > 0) {
         const haystack =
           `${p.title} ${p.university} ${p.field} ${p.level} ${p.degree} ${p.tagline}`.toLowerCase();
@@ -112,15 +122,15 @@ export default function Programs({
     });
 
     return matched.sort((a, b) => {
-      if (sortBy === 'fee-asc') return a.fee - b.fee;
-      if (sortBy === 'fee-desc') return b.fee - a.fee;
-      if (sortBy === 'duration-asc') return a.months - b.months || a.fee - b.fee;
+      if (sortBy === 'fee-asc') return resolveFee(a) - resolveFee(b);
+      if (sortBy === 'fee-desc') return resolveFee(b) - resolveFee(a);
+      if (sortBy === 'duration-asc') return a.months - b.months || resolveFee(a) - resolveFee(b);
       if (sortBy === 'hybrid-first') {
         if (a.hybrid !== b.hybrid) return a.hybrid ? -1 : 1;
       }
       return (TAG_RANK[a.tag] ?? 3) - (TAG_RANK[b.tag] ?? 3);
     });
-  }, [category, search, budget, sortBy]);
+  }, [category, search, budget, sortBy, countryCode]);
 
   // Keep selectedId valid whenever filtered results change
   useEffect(() => {
@@ -207,45 +217,48 @@ export default function Programs({
   return (
     <div className="pg-page">
       <div className="pg-container">
-        <section className="pg-hero" aria-label="Explore partner university programs">
-          <span className="pg-orb pg-orb--1" aria-hidden="true" />
-          <span className="pg-orb pg-orb--2" aria-hidden="true" />
+        {!isPopularHome && (
+          <section className="pg-hero" aria-label="Explore partner university programs">
+            <span className="pg-orb pg-orb--1" aria-hidden="true" />
+            <span className="pg-orb pg-orb--2" aria-hidden="true" />
 
-          <div className="pg-hero-grid">
-            <div className="pg-hero-copy">
-              <span className="pg-eyebrow">
-                <span className="pg-eyebrow-dot" aria-hidden="true" />
-                Admissions open
-              </span>
-              <HeadingTag className="pg-hero-title">
-                Programs built around your career, not your calendar
-              </HeadingTag>
-              <p className="pg-hero-sub">
-                Programs from leading partner universities. Study online or in a hybrid format, with
-                0% EMI on every program.
-              </p>
-            </div>
+            <div className="pg-hero-grid">
+              <div className="pg-hero-copy">
+                <span className="pg-eyebrow">
+                  <span className="pg-eyebrow-dot" aria-hidden="true" />
+                  Admissions open
+                </span>
+                <HeadingTag className="pg-hero-title">
+                  Programs built around your career, not your calendar
+                </HeadingTag>
+                <p className="pg-hero-sub">
+                  Programs from leading partner universities. Study online or in a hybrid format,
+                  with 0% EMI on every program.
+                </p>
+              </div>
 
-            <div className="pg-trust-list">
-              {HERO_TRUST_CARDS.map(({ title, text, Icon }) => (
-                <div key={title} className="pg-trust-card">
-                  <span className="pg-trust-icon" aria-hidden="true">
-                    <Icon />
-                  </span>
-                  <div className="pg-trust-text">
-                    <strong>{title}</strong>
-                    <span>{text}</span>
+              <div className="pg-trust-list">
+                {HERO_TRUST_CARDS.map(({ title, text, Icon }) => (
+                  <div key={title} className="pg-trust-card">
+                    <span className="pg-trust-icon" aria-hidden="true">
+                      <Icon />
+                    </span>
+                    <div className="pg-trust-text">
+                      <strong>{title}</strong>
+                      <span>{text}</span>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         <FilterBar
           category={category}
           search={search}
           budget={budget}
+          budgetOptions={budgetOptions}
           sortBy={sortBy}
           totalCount={filtered.length}
           hasActiveFilters={hasActiveFilters}

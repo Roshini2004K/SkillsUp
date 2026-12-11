@@ -16,6 +16,7 @@ import {
 } from '../../data/faq';
 import { CALCULATOR_CONFIG, FEES_FOOTNOTE } from '../../data/fees';
 import { PROGRAMS } from '../../data/programs';
+import { getFeeListNotice } from '../../data/fees.config';
 import { getCourseLandingData } from '../../data/courseDetailsContent';
 import { formatCurrencyAmount, listSupportedCountries } from '../../services/countryCurrencyService';
 import { coursesService } from '../../services/domainServices';
@@ -346,7 +347,7 @@ export function FeesPublicPage() {
             </tbody>
           </table>
           <p style={{ padding: '12px 16px', fontSize: '12.5px', color: 'var(--sp-muted)' }}>
-            {FEES_FOOTNOTE} Notice: Scholarship percentages and financing partner terms remain
+            {getFeeListNotice(pricing.currency)} {FEES_FOOTNOTE} Notice: Scholarship percentages and financing partner terms remain
             subject to institutional confirmation; see{' '}
             <Link to="/scholarships" style={{ color: 'var(--sp-accent)', fontWeight: 700 }}>
               Scholarships &amp; Aid

@@ -8,6 +8,7 @@ import NotFoundPage from './NotFoundPage';
 import { usePlatform } from '../context/PlatformContext';
 import { submitLead } from '../api/leads';
 import { formatCurrencyAmount } from '../services/countryCurrencyService';
+import { getFeeListNotice } from '../data/fees.config';
 import { coursesService } from '../services/domainServices';
 import { useCourseActions } from '../hooks/useCourseActions';
 import { PROGRAMS, getCourseByParam } from '../data/programs';
@@ -443,6 +444,10 @@ export default function CourseDetailPage() {
                   <strong>{formatCurrencyAmount(pricing.monthlyEmi, countryCode)} / mo</strong>
                 </li>
               </ul>
+
+              <p style={{ margin: '0 0 14px', fontSize: 12.5, color: 'var(--sp-ip-muted)' }}>
+                {getFeeListNotice(pricing.currency)}
+              </p>
 
               <div style={{ display: 'grid', gap: 10, marginBottom: 18 }}>
                 <Link

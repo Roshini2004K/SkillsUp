@@ -1,21 +1,28 @@
 import {
   FIELD_META,
-  computeMonthlyEmi,
-  formatINR,
   getSemesterCurriculum,
 } from '../data/programs';
+import {
+  getFee,
+  getFeeListNotice,
+  getMonthlyEmi,
+  normalizeFeeCurrency,
+} from '../data/fees.config';
+import { formatCurrencyAmount } from '../services/countryCurrencyService';
 
 /**
  * Generates and downloads a plain-text course brochure built strictly from
- * verified course and field records. Throws if program data or browser APIs fail.
+ * verified course and fixed-fee records. Throws if program data or browser APIs fail.
  */
-export function downloadCourseBrochure(program) {
+export function downloadCourseBrochure(program, currencyOrCountry = 'USD') {
   if (!program) {
     throw new Error('Course record is unavailable for download.');
   }
 
+  const currency = normalizeFeeCurrency(currencyOrCountry);
+  const totalFee = getFee(program, currency);
+  const monthlyEmi = getMonthlyEmi(program, currency);
   const fieldMeta = FIELD_META[program.field] || FIELD_META.Management;
-  const monthlyEmi = computeMonthlyEmi(program.fee, program.months);
   const semesters = getSemesterCurriculum(program);
 
   const lines = [
@@ -27,8 +34,9 @@ export function downloadCourseBrochure(program) {
     `Specialization: ${program.field}`,
     `Duration: ${program.months} months`,
     `Learning Mode: ${program.hybrid ? 'Online or Hybrid' : 'Online'}`,
-    `Total Fee: ${formatINR(program.fee)}`,
-    `0% EMI: ${formatINR(monthlyEmi)} / month (${program.months} instalments, 0% interest)`,
+    `Total Fee: ${formatCurrencyAmount(totalFee, currency)} (${currency})`,
+    `0% EMI: ${formatCurrencyAmount(monthlyEmi, currency)} / month (${program.months} instalments, 0% interest)`,
+    `${getFeeListNotice(currency)}`,
     ``,
     `Overview:`,
     `${program.tagline}`,
