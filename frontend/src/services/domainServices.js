@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import { fetchCoursesCatalog } from '../api/backendApi';
 import { getCountryConfig } from './countryCurrencyService';
 import { resolveCoursePricing } from './coursePricingService';
 import { readPlatformDb, updatePlatformDb } from './platformStore';
@@ -14,56 +16,12 @@ export const authService = {
     return db.users.find((u) => u.id === db.sessionUserId) || null;
   },
 
-  login(email, password) {
-    const cleanEmail = String(email || '').trim().toLowerCase();
-    const db = readPlatformDb();
-    const user = db.users.find((u) => u.email.toLowerCase() === cleanEmail);
-    if (!user || user.password !== password) {
-      throw new Error('Invalid email or password.');
-    }
-    updatePlatformDb((draft) => {
-      draft.sessionUserId = user.id;
-      return draft;
-    });
-    return user;
+  login() {
+    throw new Error('Local demo login is disabled. Please sign in through the SkillsPath backend.');
   },
 
-  registerStudent({ fullName, email, password, countryCode = 'IN', phone = '' }) {
-    const cleanEmail = String(email || '').trim().toLowerCase();
-    const db = readPlatformDb();
-    if (db.users.some((u) => u.email.toLowerCase() === cleanEmail)) {
-      throw new Error('An account with this email already exists.');
-    }
-    const newStudent = {
-      id: uid('stu'),
-      role: 'student',
-      fullName: fullName.trim(),
-      email: cleanEmail,
-      password,
-      countryCode: getCountryConfig(countryCode).code,
-      phone: phone.trim(),
-      city: '',
-      highestQualification: '',
-      institution: '',
-      graduationYear: '',
-      percentageOrGpa: '',
-      workExperienceYears: '',
-      createdAt: new Date().toISOString(),
-    };
-    updatePlatformDb((draft) => {
-      draft.users.push(newStudent);
-      draft.sessionUserId = newStudent.id;
-      draft.notifications.unshift({
-        id: uid('notif'),
-        recipientId: newStudent.id,
-        title: 'Welcome to SkillsPath',
-        message: 'Complete your student profile and submit an admission application when ready.',
-        read: false,
-        createdAt: new Date().toISOString(),
-      });
-      return draft;
-    });
-    return newStudent;
+  registerStudent() {
+    throw new Error('Local demo registration is disabled. Please register through the SkillsPath backend.');
   },
 
   logout() {
@@ -73,38 +31,12 @@ export const authService = {
     });
   },
 
-  requestPasswordResetDemo(email) {
-    const cleanEmail = String(email || '').trim().toLowerCase();
-    const db = readPlatformDb();
-    const user = db.users.find((u) => u.email.toLowerCase() === cleanEmail);
-    if (!user) {
-      throw new Error('No account matches that email address.');
-    }
-    return {
-      ok: true,
-      email: user.email,
-      demoCode: 'DEMO-4829',
-    };
+  requestPasswordResetDemo() {
+    throw new Error('Password recovery requires an active SkillsPath backend connection.');
   },
 
-  resetPasswordDemo(email, newPassword) {
-    const cleanEmail = String(email || '').trim().toLowerCase();
-    if (!newPassword || newPassword.length < 6) {
-      throw new Error('Password must be at least 6 characters.');
-    }
-    let updated = false;
-    updatePlatformDb((draft) => {
-      const user = draft.users.find((u) => u.email.toLowerCase() === cleanEmail);
-      if (user) {
-        user.password = newPassword;
-        updated = true;
-      }
-      return draft;
-    });
-    if (!updated) {
-      throw new Error('Account not found.');
-    }
-    return true;
+  resetPasswordDemo() {
+    throw new Error('Password recovery requires an active SkillsPath backend connection.');
   },
 };
 
@@ -158,10 +90,219 @@ export const studentService = {
 };
 
 /* ==================== COURSES SERVICE ==================== */
+let publishedCatalogCache = null;
+let publishedTaxonomyCache = null;
+let publishedCatalogPromise = null;
+let publishedCatalogError = '';
+const catalogListeners = new Set();
+const COURSES_SYNC_KEY = 'skillspath:courses-updated';
+
+function notifyCatalogListeners(courses) {
+  catalogListeners.forEach((listener) => {
+    try {
+      listener(courses);
+    } catch {
+      // Ignore subscriber errors
+    }
+  });
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (event) => {
+    if (event.key === COURSES_SYNC_KEY) {
+      publishedCatalogCache = null;
+      publishedTaxonomyCache = null;
+      coursesService.loadPublishedCourses(true).catch(() => {});
+    }
+  });
+}
+
+const PROGRAMME_LEVEL_ORDER = ['UG', 'PG', 'Diploma', 'Certificate', 'Doctoral', 'Integrated'];
+const LEARNING_MODE_ORDER = ['Online', 'Regular', 'Distance', 'Hybrid'];
+
+const LOCAL_TAXONOMY_FALLBACK = {
+  'executive-mba-business-administration': ['PG', 'Management', 'MBA', 'Business Administration'],
+  'mba-digital-finance-fintech': ['PG', 'Commerce', 'MBA', 'Digital Finance & Fintech'],
+  'pg-diploma-data-analytics': ['PG', 'Science', 'PG Diploma', 'Data Analytics'],
+  'mba-business-analytics-ai': ['PG', 'Management', 'MBA', 'Business Analytics & AI'],
+  'mba-marketing-brand-strategy': ['PG', 'Management', 'MBA', 'Marketing & Brand Strategy'],
+  'mba-human-resource-management': ['PG', 'Management', 'MBA', 'Human Resource Management'],
+  'pg-diploma-financial-management': ['PG', 'Commerce', 'PG Diploma', 'Financial Management'],
+  'pg-diploma-digital-marketing': ['PG', 'Management', 'PG Diploma', 'Digital Marketing'],
+  'mba-information-technology-management': ['PG', 'Engineering', 'MBA', 'Information Technology Management'],
+  'pg-diploma-cloud-devops': ['PG', 'Engineering', 'PG Diploma', 'Cloud & DevOps'],
+  'bba-global-business-operations': ['UG', 'Management', 'BBA', 'Global Business Operations'],
+  'certificate-strategic-project-leadership': ['Certificate', 'Management', 'Certificate', 'Strategic Project Leadership'],
+  'bsc-computer-science-cloud-systems': ['UG', 'Science', 'BSc', 'Computer Science & Cloud Systems'],
+  'short-course-full-stack-web-engineering': ['Certificate', 'Engineering', 'Short Course', 'Full-Stack Web Engineering'],
+  'msc-artificial-intelligence-machine-learning': ['PG', 'Science', 'MSc', 'Artificial Intelligence & Machine Learning'],
+  'certificate-applied-generative-ai': ['Certificate', 'Science', 'Certificate', 'Applied Generative AI'],
+  'bcom-corporate-accounting-auditing': ['UG', 'Commerce', 'BCom', 'Corporate Accounting & Auditing'],
+  'pg-diploma-investment-risk-analysis': ['PG', 'Commerce', 'PG Diploma', 'Investment & Risk Analysis'],
+  'ba-digital-media-strategic-communication': ['UG', 'Arts', 'BA', 'Digital Media & Strategic Communication'],
+  'short-course-performance-marketing-analytics': ['Certificate', 'Management', 'Short Course', 'Performance Marketing & Growth Analytics'],
+  'diploma-ux-ui-product-design': ['Diploma', 'Design', 'Diploma', 'UX/UI & Digital Product Design'],
+  'certificate-visual-brand-motion-design': ['Certificate', 'Design', 'Certificate', 'Visual Brand & Motion Design'],
+  'btech-industrial-automation-iot': ['UG', 'Engineering', 'BTech', 'Industrial Automation & IoT'],
+  'msc-renewable-energy-systems-engineering': ['PG', 'Engineering', 'MSc', 'Renewable Energy Systems Engineering'],
+  'bsc-healthcare-management-informatics': ['UG', 'Medical', 'BSc', 'Healthcare Management & Clinical Informatics'],
+  'pg-diploma-public-health-epidemiology': ['PG', 'Medical', 'PG Diploma', 'Public Health & Epidemiology'],
+  'med-digital-pedagogy-curriculum-design': ['PG', 'Arts', 'MEd', 'Digital Pedagogy & Curriculum Design'],
+  'certificate-instructional-design-edtech': ['Certificate', 'Arts', 'Certificate', 'Instructional Design & EdTech'],
+  'llm-corporate-technology-governance': ['PG', 'Law', 'LLM', 'Corporate & Technology Law'],
+  'diploma-compliance-regulatory-affairs': ['Diploma', 'Law', 'Diploma', 'Corporate Compliance & Regulatory Affairs'],
+  'bdes-interaction-digital-product-design': ['UG', 'Design', 'BDes', 'Interaction & Digital Product Design'],
+  'mdes-human-centred-experience-design': ['PG', 'Design', 'MDes', 'Human-Centred Experience Design'],
+  'llb-business-regulatory-law': ['UG', 'Law', 'LLB', 'Business & Regulatory Law'],
+  'certificate-data-privacy-cyber-law': ['Certificate', 'Law', 'Certificate', 'Data Privacy & Cyber Law'],
+  'bed-educational-technology-learning-design': ['UG', 'Arts', 'BEd', 'Learning Design & EdTech'],
+  'certificate-clinical-data-health-analytics': ['Certificate', 'Medical', 'Certificate', 'Clinical Data & Health Analytics'],
+  'certificate-financial-modelling-corporate-treasury': ['Certificate', 'Commerce', 'Certificate', 'Financial Modelling & Treasury'],
+};
+
+export function enrichCourseTaxonomy(course) {
+  if (!course) return course;
+  const fallback = LOCAL_TAXONOMY_FALLBACK[course.slug];
+  const programmeLevel = course.programmeLevel || (fallback ? fallback[0] : '') || (
+    /bachelor/i.test(course.level || '') ? 'UG'
+      : /master|mba|pg diploma/i.test(course.level || '') ? 'PG'
+        : /diploma/i.test(course.level || '') ? 'Diploma'
+          : /certificate|short/i.test(course.level || '') ? 'Certificate'
+            : ''
+  );
+  const academicStream = course.academicStream || (fallback ? fallback[1] : '') || course.field || '';
+  const programme = course.programme || (fallback ? fallback[2] : '') || course.degree || course.level || '';
+  const specialization = course.specialization || (fallback ? fallback[3] : '') || course.field || '';
+  const learningModes = Array.isArray(course.learningModes) && course.learningModes.length > 0
+    ? course.learningModes
+    : (course.hybrid ? ['Online', 'Hybrid'] : ['Online']);
+
+  return {
+    ...course,
+    programmeLevel,
+    academicStream,
+    programme,
+    specialization,
+    learningModes,
+  };
+}
+
+function mergePublishedCourses(apiCourses, localCourses) {
+  const bySlug = new Map((localCourses || []).map((c) => [c.slug, c]));
+  return (apiCourses || []).map((remote) => {
+    const local = bySlug.get(remote.slug) || {};
+    return enrichCourseTaxonomy({
+      ...local,
+      ...remote,
+      id: remote.id,
+      dbId: remote.id,
+      fee: Number(remote.feeInr ?? local.fee ?? 0),
+      months: Number(remote.months ?? local.months ?? 12),
+      degree: remote.degree || remote.level || local.degree,
+      isSampleRecord: Boolean(remote.isSampleRecord),
+    });
+  });
+}
+
 export const coursesService = {
   listCourses() {
-    const db = readPlatformDb();
-    return db.courses;
+    if (Array.isArray(publishedCatalogCache)) {
+      return publishedCatalogCache;
+    }
+    return [];
+  },
+
+  invalidatePublishedCache(broadcast = true) {
+    publishedCatalogCache = null;
+    publishedTaxonomyCache = null;
+    publishedCatalogError = '';
+    if (broadcast && typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(COURSES_SYNC_KEY, String(Date.now()));
+      } catch {
+        // Ignore storage errors
+      }
+    }
+    return this.loadPublishedCourses(true);
+  },
+
+  async loadPublishedCourses(force = false) {
+    if (!force && Array.isArray(publishedCatalogCache)) {
+      return publishedCatalogCache;
+    }
+    if (!force && publishedCatalogPromise) {
+      return publishedCatalogPromise;
+    }
+
+    publishedCatalogPromise = fetchCoursesCatalog()
+      .then((res) => {
+        if (res?.ok && Array.isArray(res.courses)) {
+          const db = readPlatformDb();
+          publishedCatalogCache = mergePublishedCourses(res.courses, db.courses);
+          publishedTaxonomyCache = res.taxonomy || null;
+          publishedCatalogError = '';
+          notifyCatalogListeners(publishedCatalogCache);
+          return publishedCatalogCache;
+        }
+        publishedCatalogError = res?.message || 'Unable to load programmes from database.';
+        return Array.isArray(publishedCatalogCache) ? publishedCatalogCache : [];
+      })
+      .catch((err) => {
+        publishedCatalogError = err?.message || 'Unable to load programmes from database.';
+        return Array.isArray(publishedCatalogCache) ? publishedCatalogCache : [];
+      })
+      .finally(() => {
+        publishedCatalogPromise = null;
+      });
+
+    return publishedCatalogPromise;
+  },
+
+  subscribe(listener) {
+    if (typeof listener !== 'function') return () => {};
+    catalogListeners.add(listener);
+    return () => {
+      catalogListeners.delete(listener);
+    };
+  },
+
+  getFilterMetadata(sourceCourses = null) {
+    const list = (Array.isArray(sourceCourses) ? sourceCourses : this.listCourses()).map(
+      enrichCourseTaxonomy
+    );
+    const fields = [...new Set(list.map((c) => c.field).filter(Boolean))];
+    const qualifications = [...new Set(list.map((c) => c.degree || c.level).filter(Boolean))];
+    const levels = [...new Set(list.map((c) => c.level).filter(Boolean))];
+    const universities = [...new Set(list.map((c) => c.university).filter(Boolean))].sort();
+    const durations = [...new Set(list.map((c) => Number(c.months)).filter((n) => n > 0))].sort(
+      (a, b) => a - b
+    );
+    const hasHybrid = list.some((c) => Boolean(c.hybrid) || (c.learningModes || []).includes('Hybrid'));
+
+    const rawLevels = new Set(list.map((c) => c.programmeLevel).filter(Boolean));
+    const programmeLevels = [
+      ...PROGRAMME_LEVEL_ORDER.filter((lvl) => rawLevels.has(lvl)),
+      ...[...rawLevels].filter((lvl) => !PROGRAMME_LEVEL_ORDER.includes(lvl)).sort(),
+    ];
+    const academicStreams = [...new Set(list.map((c) => c.academicStream).filter(Boolean))].sort();
+    const programmes = [...new Set(list.map((c) => c.programme).filter(Boolean))].sort();
+    const specializations = [...new Set(list.map((c) => c.specialization).filter(Boolean))].sort();
+    const rawModes = new Set(list.flatMap((c) => c.learningModes || []));
+    const learningModes = LEARNING_MODE_ORDER.filter((m) => rawModes.has(m));
+
+    return {
+      fields,
+      qualifications,
+      levels,
+      universities,
+      durations,
+      hasHybrid,
+      programmeLevels,
+      academicStreams,
+      programmes,
+      specializations,
+      learningModes,
+    };
   },
 
   getCourseBySlugOrId(param) {
@@ -169,7 +310,12 @@ export const coursesService = {
     if (!param) return null;
     const raw = String(param).trim().toLowerCase();
     return (
-      courses.find((c) => c.slug.toLowerCase() === raw || String(c.id) === raw) || null
+      courses.find(
+        (c) =>
+          String(c.slug || '').toLowerCase() === raw ||
+          String(c.id) === raw ||
+          (c.dbId !== undefined && String(c.dbId) === raw)
+      ) || null
     );
   },
 
@@ -178,6 +324,65 @@ export const coursesService = {
     return resolveCoursePricing(course, countryCode, db.pricingOverrides);
   },
 };
+
+export function usePublishedCourses() {
+  const [courses, setCourses] = useState(() => coursesService.listCourses());
+  const [loading, setLoading] = useState(() => !Array.isArray(publishedCatalogCache));
+  const [error, setError] = useState(() => publishedCatalogError);
+
+  useEffect(() => {
+    let active = true;
+    const unsubscribe = coursesService.subscribe((next) => {
+      if (active) {
+        setCourses(next);
+        setLoading(false);
+        setError('');
+      }
+    });
+
+    fetchCoursesCatalog()
+      .then((res) => {
+        if (!active) return;
+        if (res?.ok && Array.isArray(res.courses)) {
+          const db = readPlatformDb();
+          publishedCatalogCache = mergePublishedCourses(res.courses, db.courses);
+          publishedTaxonomyCache = res.taxonomy || null;
+          publishedCatalogError = '';
+          notifyCatalogListeners(publishedCatalogCache);
+          setCourses(publishedCatalogCache);
+          setError('');
+        } else {
+          const msg = res?.message || 'Unable to load programmes from database.';
+          publishedCatalogError = msg;
+          setError(msg);
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          const msg = err?.message || 'Unable to load programmes from database.';
+          publishedCatalogError = msg;
+          setError(msg);
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, []);
+
+  return {
+    courses,
+    taxonomy: publishedTaxonomyCache,
+    metadata: coursesService.getFilterMetadata(courses),
+    loading,
+    error,
+    refresh: () => coursesService.invalidatePublishedCache(false),
+  };
+}
 
 /* ==================== ADMISSIONS & DOCUMENTS SERVICE ==================== */
 export const admissionsService = {
@@ -427,45 +632,8 @@ export const admissionsService = {
     return updated;
   },
 
-  reviewApplication(applicationId, status, reviewNote) {
-    let updated = null;
-    const now = new Date().toISOString();
-    updatePlatformDb((draft) => {
-      const app = draft.applications.find((a) => a.id === applicationId);
-      if (!app) throw new Error('Application not found.');
-      app.status = status;
-      app.reviewNote = reviewNote || app.reviewNote;
-      app.updatedAt = now;
-
-      const statusLabels = {
-        approved: 'Approved — proceed to demo tuition payment',
-        payment_pending: 'Payment Pending — complete fee settlement',
-        rejected: 'Application not approved',
-        more_info_required: 'More information / clearer documents required',
-        under_review: 'Application moved to Under Review',
-      };
-      app.reviewHistory = [
-        ...(app.reviewHistory || []),
-        {
-          status,
-          label: status.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
-          note: reviewNote || statusLabels[status] || 'Application status updated.',
-          actor: 'University Admissions (Demo)',
-          timestamp: now,
-        },
-      ];
-      draft.notifications.unshift({
-        id: uid('notif'),
-        recipientId: app.studentId,
-        title: `${app.courseTitle}: ${status.replace(/_/g, ' ').toUpperCase()}`,
-        message: reviewNote || statusLabels[status] || 'Application status updated.',
-        read: false,
-        createdAt: now,
-      });
-      updated = { ...app };
-      return draft;
-    });
-    return updated;
+  reviewApplication() {
+    throw new Error('Client-side application review is disabled. Admissions decisions must be recorded on the backend.');
   },
 
   verifyDocument(applicationId, docId, verifiedStatus) {
@@ -533,112 +701,8 @@ export const paymentsService = {
     };
   },
 
-  processDemoPayment({ applicationId, method, simulate = 'success' }) {
-    const db = readPlatformDb();
-    const app = db.applications.find((a) => a.id === applicationId);
-    if (!app) throw new Error('Application record not found.');
-    if (!['approved', 'payment_pending'].includes(app.status)) {
-      throw new Error('Demo payment is available only after admission approval.');
-    }
-
-    const student = db.users.find((u) => u.id === app.studentId);
-    const course = db.courses.find((c) => c.slug === app.courseSlug);
-    const pricing = resolveCoursePricing(course, student?.countryCode || 'IN', db.pricingOverrides);
-
-    if (simulate === 'failure') {
-      const failedRecord = {
-        id: uid('pay'),
-        transactionRef: `DEMO-FAIL-${String(Math.floor(100000 + Math.random() * 899999))}`,
-        studentId: app.studentId,
-        applicationId: app.id,
-        courseSlug: course.slug,
-        courseTitle: course.title,
-        countryCode: pricing.countryCode,
-        currency: pricing.currency,
-        baseFee: pricing.totalFee,
-        discount: pricing.discount,
-        additionalCharges: pricing.registrationCharge,
-        amountPaid: pricing.netPayable,
-        method,
-        status: 'failed',
-        paidAt: new Date().toISOString(),
-      };
-      updatePlatformDb((draft) => {
-        draft.payments.unshift(failedRecord);
-        return draft;
-      });
-      return { ok: false, payment: failedRecord, enrollment: null };
-    }
-
-    const paymentRecord = {
-      id: uid('pay'),
-      transactionRef: `DEMO-TXN-${String(Math.floor(100000 + Math.random() * 899999))}`,
-      studentId: app.studentId,
-      applicationId: app.id,
-      courseSlug: course.slug,
-      courseTitle: course.title,
-      countryCode: pricing.countryCode,
-      currency: pricing.currency,
-      baseFee: pricing.totalFee,
-      discount: pricing.discount,
-      additionalCharges: pricing.registrationCharge,
-      amountPaid: pricing.netPayable,
-      method,
-      status: 'succeeded',
-      paidAt: new Date().toISOString(),
-    };
-
-    const enrollmentRecord = {
-      id: uid('enr'),
-      enrollmentNumber: `ENR-2026-${String(Math.floor(10000 + Math.random() * 89999))}`,
-      studentId: app.studentId,
-      applicationId: app.id,
-      paymentId: paymentRecord.id,
-      courseSlug: course.slug,
-      courseTitle: course.title,
-      status: 'active',
-      enrolledAt: new Date().toISOString(),
-      campusAccessOverride: null,
-    };
-
-    const now = new Date().toISOString();
-    updatePlatformDb((draft) => {
-      draft.payments.unshift(paymentRecord);
-      const targetApp = draft.applications.find((a) => a.id === app.id);
-      if (targetApp) {
-        targetApp.status = 'enrolled';
-        targetApp.reviewNote = `Tuition settled (${paymentRecord.transactionRef}) · Enrollment ${enrollmentRecord.enrollmentNumber} confirmed.`;
-        targetApp.updatedAt = now;
-        targetApp.reviewHistory = [
-          ...(targetApp.reviewHistory || []),
-          {
-            status: 'enrolled',
-            label: 'Enrolled',
-            note: targetApp.reviewNote,
-            actor: 'Enrollment System',
-            timestamp: now,
-          },
-        ];
-      }
-      if (
-        !draft.enrollments.some(
-          (e) => e.studentId === app.studentId && e.courseSlug === course.slug && e.status === 'active'
-        )
-      ) {
-        draft.enrollments.unshift(enrollmentRecord);
-      }
-      draft.notifications.unshift({
-        id: uid('notif'),
-        recipientId: app.studentId,
-        title: `Enrollment Confirmed: ${course.title}`,
-        message: `Enrollment ${enrollmentRecord.enrollmentNumber} is active. Smart Campus classroom is now unlocked.`,
-        read: false,
-        createdAt: now,
-      });
-      return draft;
-    });
-
-    return { ok: true, payment: paymentRecord, enrollment: enrollmentRecord };
+  processDemoPayment() {
+    throw new Error('Client-side demo payment execution is disabled. Payments must be initiated and verified on the backend.');
   },
 };
 

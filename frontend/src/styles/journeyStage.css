@@ -1,0 +1,390 @@
+/* ==========================================================================
+   Learner Journey — Immersive Stage (.jstage-*)
+   ========================================================================== */
+
+#learner-journey.jstage-section {
+  padding: 32px 0;
+  background:
+    radial-gradient(900px 500px at 15% 0, rgba(124, 58, 237, 0.15) 0, transparent 60%),
+    radial-gradient(700px 420px at 90% 100%, rgba(167, 139, 250, 0.14) 0, transparent 60%),
+    linear-gradient(180deg, #faf5ff 0%, #f7efe6 100%);
+  border-top: 1px solid rgba(90, 47, 214, 0.1);
+  border-bottom: 1px solid rgba(90, 47, 214, 0.1);
+}
+
+@media (min-width: 1024px) {
+  #learner-journey.jstage-section {
+    padding: 48px 0;
+  }
+}
+
+.jstage-panel {
+  position: relative;
+  color: #10182f;
+  font-family: var(--ab-font-body, 'Inter', 'Plus Jakarta Sans', sans-serif);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.jstage-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.jstage-heading {
+  margin: 0;
+  font-family: var(--ab-font-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(26px, 3.2vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  color: #0d152b;
+  max-width: 24ch;
+}
+
+.jstage-heading-accent {
+  color: #c85b0f;
+}
+
+.jstage-subtext {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #475569;
+  max-width: 52ch;
+}
+
+/* Middle 2-Column Grid */
+.jstage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+/* Left: Stage */
+.jstage-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.jstage-ring-wrap {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.jstage-ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  display: block;
+}
+
+.jstage-ring-track {
+  fill: none;
+  stroke: rgba(90, 47, 214, 0.14);
+  stroke-width: 6;
+}
+
+.jstage-ring-arc {
+  fill: none;
+  stroke: #6d3df0;
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jstage-ring-num {
+  position: absolute;
+  font-family: var(--ab-font-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #10182f;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes jstageCopyIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.jstage-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: jstageCopyIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.jstage-step-title {
+  margin: 0;
+  font-family: var(--ab-font-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: #10182f;
+}
+
+.jstage-step-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #475569;
+  max-width: 40ch;
+  min-height: 2.9em;
+}
+
+.jstage-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.jstage-nav-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  border: 1px solid rgba(90, 47, 214, 0.24);
+  background: #ffffff;
+  color: #10182f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+.jstage-nav-btn:hover {
+  background: #f3eeff;
+  border-color: #6d3df0;
+  color: #5425b8;
+  transform: translateY(-1px);
+}
+
+/* Right: 6-Button List */
+.jstage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.jstage-list-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(90, 47, 214, 0.14);
+  background: rgba(255, 255, 255, 0.72);
+  color: #1e293b;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--ab-font-body, 'Inter', 'Plus Jakarta Sans', sans-serif);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    color 0.25s ease;
+}
+
+.jstage-list-btn:hover:not(.is-active) {
+  background: #ffffff;
+  border-color: rgba(90, 47, 214, 0.32);
+  color: #10182f;
+}
+
+.jstage-list-btn.is-active {
+  background: linear-gradient(90deg, #5a2fd6 0%, #7c52d9 100%);
+  border-color: #5425b8;
+  color: #ffffff;
+  box-shadow: 0 12px 24px -10px rgba(90, 47, 214, 0.45);
+  transform: translateX(-12px);
+}
+
+.jstage-list-num {
+  font-family: var(--ab-font-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: #5425b8;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.jstage-list-btn.is-active .jstage-list-num {
+  color: #ffffff;
+  opacity: 0.85;
+}
+
+.jstage-list-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #6d3df0;
+}
+
+.jstage-list-btn.is-active .jstage-list-icon {
+  color: #ffffff;
+}
+
+.jstage-list-title {
+  min-width: 0;
+}
+
+/* Bottom: Notice Card */
+.jstage-notice {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(90, 47, 214, 0.16);
+  border-radius: 18px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.jstage-notice-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #f3eeff;
+  color: #6d3df0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.jstage-notice-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.jstage-notice-text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #475569;
+  flex: 1 1 380px;
+}
+
+.jstage-notice-text strong {
+  color: #10182f;
+}
+
+.jstage-guide-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  border: 1px solid rgba(90, 47, 214, 0.28);
+  background: #ffffff;
+  color: #5425b8;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.jstage-guide-btn:hover {
+  background: #f3eeff;
+  border-color: #6d3df0;
+  transform: translateY(-1px);
+}
+
+/* Visible Focus Ring on Every Control */
+.jstage-nav-btn:focus-visible,
+.jstage-list-btn:focus-visible,
+.jstage-guide-btn:focus-visible {
+  outline: 3px solid #8b5cf6;
+  outline-offset: 2px;
+}
+
+/* Responsive: <= 860px */
+@media (max-width: 860px) {
+  .jstage-panel {
+    gap: 18px;
+  }
+
+  .jstage-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .jstage-ring-wrap {
+    width: 116px;
+    height: 116px;
+  }
+
+  .jstage-ring-num {
+    font-size: 38px;
+  }
+
+  .jstage-step-title {
+    font-size: 24px;
+  }
+
+  .jstage-list-btn.is-active {
+    transform: none;
+  }
+}
+
+/* Responsive: <= 480px */
+@media (max-width: 480px) {
+  .jstage-list-btn {
+    padding: 10px 12px;
+    font-size: 15px;
+    gap: 10px;
+  }
+
+  .jstage-notice {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 16px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .jstage-ring-arc,
+  .jstage-copy,
+  .jstage-list-btn,
+  .jstage-nav-btn,
+  .jstage-guide-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}

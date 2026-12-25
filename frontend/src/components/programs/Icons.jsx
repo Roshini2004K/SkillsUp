@@ -43,6 +43,39 @@ export function FieldIcon({ name, className = '' }) {
           <path d="M19.5 9.5a3.5 3.5 0 0 1 0 5" />
         </svg>
       );
+    case 'design':
+      return (
+        <svg {...baseSvgProps} className={className}>
+          <path d="M12 19l7-7 3 3-7 7-3-3z" />
+          <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+          <path d="M2 2l7.586 7.586" />
+          <circle cx="11" cy="11" r="2" />
+        </svg>
+      );
+    case 'engineering':
+      return (
+        <svg {...baseSvgProps} className={className}>
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      );
+    case 'healthcare':
+      return (
+        <svg {...baseSvgProps} className={className}>
+          <path d="M12 21s-7-4.35-9.33-8.5C.8 9.2 2.7 5 6.5 5c2.1 0 3.7 1.1 4.5 2.4C11.8 6.1 13.4 5 15.5 5c3.8 0 5.7 4.2 3.83 7.5C19 16.65 12 21 12 21z" />
+          <path d="M9 12h6M12 9v6" />
+        </svg>
+      );
+    case 'law':
+      return (
+        <svg {...baseSvgProps} className={className}>
+          <path d="M12 3v18" />
+          <path d="M5 7h14" />
+          <path d="M5 7l-2.5 5.5a2.5 2.5 0 0 0 5 0L5 7z" />
+          <path d="M19 7l-2.5 5.5a2.5 2.5 0 0 0 5 0L19 7z" />
+          <path d="M8 21h8" />
+        </svg>
+      );
     case 'technology':
     default:
       return (
@@ -93,6 +126,14 @@ export function ChevronDownIcon({ className = '' }) {
   return (
     <svg {...baseSvgProps} className={className}>
       <path d="M6 9l6 6 6-6" />
+    </svg>
+  );
+}
+
+export function ChevronRightIcon({ className = '' }) {
+  return (
+    <svg {...baseSvgProps} className={className}>
+      <path d="M9 6l6 6-6 6" />
     </svg>
   );
 }

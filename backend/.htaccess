@@ -9,7 +9,7 @@ Options -Indexes
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteRule ^(config|helpers|middleware|models|migrations)/ - [F,L]
+  RewriteRule ^(config|helpers|middleware|models|migrations|scripts|storage)/ - [F,L]
   RewriteCond %{HTTP:Authorization} .
   RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 </IfModule>

@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { BRAND, NAVBAR_CONFIG } from '../data/degree';
-import { getFee } from '../data/fees.config';
-import { PROGRAMS } from '../data/programs';
+import { usePublishedCourses, coursesService } from '../services/domainServices';
 import { usePlatform } from '../context/PlatformContext';
 import { formatCurrencyAmount } from '../services/countryCurrencyService';
-import skillsPathLogo from '../assets/brand/skillspath-logo.png';
+import BrandLogo from './BrandLogo';
 
 function getMenuItems(el) {
   if (!el) return [];
@@ -20,7 +19,8 @@ export default function Navbar({
 }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { currencyCode } = usePlatform();
+  const { countryCode, currencyCode } = usePlatform();
+  const { courses: publishedCourses } = usePublishedCourses();
   const activePath = currentRoute || location.pathname;
   const [menuOpen, setMenuOpen] = useState(false);
   const [programsOpen, setProgramsOpen] = useState(false);
@@ -151,7 +151,7 @@ export default function Navbar({
           onClick={(e) => handleLinkClick(e, '/')}
           aria-label={`${brand.name} home`}
         >
-          <img src={skillsPathLogo} alt={brand.name} className="ls-brand-logo-img" />
+          <BrandLogo />
         </a>
 
         <nav className="ls-nav-desktop" aria-label="Primary navigation">
@@ -214,7 +214,9 @@ export default function Navbar({
                         onKeyDown={handleDropdownMenuKeyDown}
                       >
                         <div className="ls-nav-dd-grid">
-                          {PROGRAMS.slice(0, 6).map((program) => (
+                          {publishedCourses.slice(0, 6).map((program) => {
+                            const pricing = coursesService.getCoursePriceForCountry(program, countryCode);
+                            return (
                             <Link
                               key={program.id}
                               role="menuitem"
@@ -228,10 +230,11 @@ export default function Navbar({
                               <strong>{program.title}</strong>
                               <span>
                                 {program.months} months ·{' '}
-                                {formatCurrencyAmount(getFee(program.id, currencyCode), currencyCode)}
+                                {formatCurrencyAmount(pricing.totalFee, currencyCode)}
                               </span>
                             </Link>
-                          ))}
+                            );
+                          })}
                         </div>
                         <div className="ls-nav-dd-foot">
                           <Link
@@ -243,7 +246,7 @@ export default function Navbar({
                               closeMenu(false);
                             }}
                           >
-                            All {PROGRAMS.length} courses →
+                            All {publishedCourses.length} courses →
                           </Link>
                           <Link
                             role="menuitem"

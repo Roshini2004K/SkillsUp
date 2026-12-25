@@ -19,8 +19,8 @@
   --cp-pink: #E23E6F;
   --cp-footer-bg: #100E26;
   --cp-footer-head: #B7A3FF;
-  --cp-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
-  --cp-body: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --cp-display: 'Plus Jakarta Sans', sans-serif;
+  --cp-body: 'Plus Jakarta Sans', sans-serif;
   --cp-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   background: var(--cp-bg);
@@ -1608,7 +1608,7 @@
 
 .cp-footer-watermark span {
   display: block;
-  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: clamp(70px, 14vw, 220px);
   line-height: 0.88;

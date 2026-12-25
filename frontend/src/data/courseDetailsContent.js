@@ -11,7 +11,7 @@ import { FIELD_META, PROGRAMS, getSemesterCurriculum } from './programs';
 const COMMON_STEPS = [
   { step: 'Step 01', title: 'Apply Online', desc: 'Submit programme selection and background details.' },
   { step: 'Step 02', title: 'Document Review', desc: 'Academic transcripts and eligibility check.' },
-  { step: 'Step 03', title: 'Fee & Financing', desc: 'Confirm tuition schedule or 0% EMI option.' },
+  { step: 'Step 03', title: 'Fee & Financing', desc: 'Complete tuition payment after admission approval.' },
   { step: 'Step 04', title: 'Onboarding', desc: 'Access LearnSpace classes and orientation.' },
 ];
 
@@ -193,15 +193,55 @@ const MARKETING_MBA_CONTENT = {
   ],
 };
 
-function createCourseEntry(slug, config) {
-  const program = PROGRAMS.find((p) => p.slug === slug) || PROGRAMS[0];
+function getQualificationEligibility(program) {
+  if (program?.eligibilityOverview) {
+    return `${program.eligibilityOverview} (Sample — subject to institution confirmation)`;
+  }
+  const deg = `${program?.degree || ''} ${program?.level || ''}`.toLowerCase();
+  if (deg.includes('bachelor')) {
+    return 'Completion of Higher Secondary Education (10+2 or equivalent) from a recognised board (Sample — subject to institution confirmation).';
+  }
+  if (deg.includes('master') || deg.includes('mba') || deg.includes('pg diploma')) {
+    return "Recognised Bachelor's degree in a relevant discipline (Sample — subject to institution confirmation).";
+  }
+  if (deg.includes('diploma')) {
+    return 'Higher Secondary (10+2) or recognised diploma/undergraduate qualification depending on track (Sample — subject to institution confirmation).';
+  }
+  return 'Open to graduates, learners, and working professionals meeting foundational entry criteria (Sample — subject to institution confirmation).';
+}
+
+function getRequiredDocumentsForProgram(program) {
+  const deg = `${program?.degree || ''} ${program?.level || ''}`.toLowerCase();
+  if (deg.includes('bachelor')) {
+    return 'Higher secondary (10+2) mark sheets and certificate, government-issued photo ID, and recent photograph (Sample checklist — awaiting institution confirmation).';
+  }
+  if (deg.includes('certificate') || deg.includes('short') || deg.includes('bootcamp')) {
+    return 'Relevant academic qualification record, government-issued photo ID, and brief applicant profile (Sample checklist — awaiting institution confirmation).';
+  }
+  return 'Academic transcripts, degree/diploma certificate, government-issued photo ID, and applicant profile (Sample checklist — awaiting institution confirmation).';
+}
+
+function createCourseEntry(programOrSlug, config) {
+  const program =
+    typeof programOrSlug === 'object' && programOrSlug !== null
+      ? programOrSlug
+      : PROGRAMS.find((p) => p.slug === programOrSlug) || PROGRAMS[0];
   const meta = FIELD_META[program.field] || FIELD_META.Management;
   const totalSems = config.roadmap.length;
+  const isModular =
+    program.months < 12 ||
+    `${program.degree || ''} ${program.level || ''}`.toLowerCase().includes('certificate') ||
+    `${program.degree || ''} ${program.level || ''}`.toLowerCase().includes('bootcamp');
+  const structureUnit = isModular ? 'modules' : 'semesters';
+  const resolvedEligibility = config.eligibility || getQualificationEligibility(program);
+  const intakeText = program.nextIntake?.label
+    ? `${program.nextIntake.label} (Sample)`
+    : `${config.intakeMonth || 'Upcoming Intake'} (Sample, awaiting confirmation)`;
 
   return {
     heroLead: config.heroLead,
-    nextIntake: `${config.intakeMonth || 'January 2027'} (Sample, awaiting confirmation)`,
-    semesterSummary: `${program.months} months, ${totalSems} semesters`,
+    nextIntake: intakeText,
+    semesterSummary: `${program.months} months, ${totalSems} ${structureUnit}`,
     discover: {
       eyebrow: 'Discover the Program',
       title: config.discoverTitle,
@@ -219,58 +259,54 @@ function createCourseEntry(slug, config) {
     outcomesImageHint: config.outcomesImageHint,
     skillsDeveloped: config.skillsDeveloped,
     programmeInfo: {
-      duration: `${program.months} months (${totalSems} semesters)`,
-      eligibility: config.eligibility,
-      learningMode: program.hybrid
-        ? 'Live online classes + LearnSpace recordings + optional campus sessions (Hybrid)'
-        : '100% Online live evening classes & on-demand recordings on LearnSpace',
+      duration: `${program.months} months (${totalSems} ${structureUnit})`,
+      eligibility: resolvedEligibility,
+      learningMode: '100% Online structured modules, study materials & recorded resources',
       assessmentMethod: config.assessmentMethod,
-      certificationInfo: `${program.degree} issued by ${program.university} (statutory recognition awaiting confirmation)`,
+      certificationInfo: `${program.degree || program.level} issued by ${program.university} (Sample — statutory recognition awaiting confirmation)`,
     },
     roadmap: config.roadmap,
     roadmapInfoBox:
-      'Credits, weekly live contact hours, examination split and final syllabus weighting are awaiting academic confirmation by ' + program.university + '.',
+      'Credits, weekly study hours, examination split and final syllabus weighting are sample placeholders awaiting academic confirmation by ' + program.university + '.',
     expertise: config.expertise,
     expertiseInfoBox: config.expertiseInfoBox,
     practice: config.practice,
     mentors: [
       { role: `${program.title} academic lead`, status: 'Profile pending' },
       { role: `${program.field} faculty instructor`, status: 'Profile pending' },
-      { role: `${program.field} industry practitioner & reviewer`, status: 'Profile pending' },
+      { role: `${program.field} subject reviewer`, status: 'Profile pending' },
     ],
     mentorsNote:
-      'Academic faculty and practitioner reviewers support each term. Official names, photographs and credentials are awaiting confirmation rather than invented.',
+      'Official faculty names, photographs, and academic credentials are awaiting confirmation by the partner institution rather than invented.',
     mentorsInfoBox:
       'Add verified faculty profiles (qualifications, institutional role and domain expertise) once supplied by ' + program.university + '.',
     careers: config.careers,
-    careersNote: 'No placement percentages, salary bands or hiring guarantees are claimed for any cohort.',
+    careersNote: 'Career pathways are illustrative possibilities only. No placement percentages, salary bands or hiring guarantees are claimed.',
     enrolment: {
-      eligibility: config.eligibility,
-      documents: 'Academic transcripts, undergraduate degree certificate, government-issued photo ID and updated CV (final checklist awaiting confirmation).',
-      intake: `Next planned cohort: ${config.intakeMonth || 'Upcoming 2027 intake'} (Sample · final dates awaiting confirmation by ${program.university}).`,
+      eligibility: resolvedEligibility,
+      documents: getRequiredDocumentsForProgram(program),
+      intake: `Next planned intake: ${intakeText}`,
       steps: COMMON_STEPS,
       note: 'Sample admission sequence. Final deadlines, fee terms and document rules are confirmed upon application.',
     },
     experience: {
-      imageHint: `LearnSpace online study environment for ${program.title}`,
+      imageHint: `SkillsPath online study environment for ${program.title}`,
       rows: [
-        { icon: 'play', title: 'Live classes + LearnSpace recordings', desc: 'Scheduled evening or weekend sessions paired with full on-demand recordings for working professionals.' },
+        { icon: 'play', title: '100% Online recorded & structured study', desc: 'Organised modules, digital readings, and recorded walkthroughs designed for flexible self-paced progression.' },
         {
           icon: 'map',
-          title: program.hybrid ? 'Optional campus orientation & workshops' : '100% remote study schedule',
-          desc: program.hybrid
-            ? 'Join optional on-campus clinics or complete coursework fully online without pausing work.'
-            : 'Complete all coursework, collaborative reviews and assessments remotely from anywhere.',
+          title: 'Study remotely from anywhere',
+          desc: 'Complete all coursework, assignments, and assessments online without mandatory campus visits.',
         },
-        { icon: 'compass', title: 'Structured project milestones', desc: 'Applied labs, practitioner critiques and capstone reviews keep skill growth measurable each term.' },
-        { icon: 'shield', title: 'Academic policies (Awaiting confirmation)', desc: `Official syllabus weightage, attendance expectations and examination guidelines will be confirmed by ${program.university}.` },
+        { icon: 'compass', title: 'Structured project milestones', desc: 'Applied exercises, case analyses, and capstone deliverables keep skill development structured.' },
+        { icon: 'shield', title: 'Academic policies (Awaiting confirmation)', desc: `Official syllabus weightage, credit structure, and examination guidelines will be confirmed by ${program.university}.` },
       ],
     },
     faqs: config.faqs || [
-      { question: `What qualification does ${program.title} award?`, answer: `${program.degree} awarded upon completing requirements set by ${program.university} (statutory recognition awaiting confirmation).` },
-      { question: 'Is campus attendance mandatory?', answer: meta ? (program.hybrid ? 'No mandatory campus residency is required; hybrid campus workshops are optional.' : 'Delivered 100% online with zero campus visits required.') : '' },
-      { question: 'Are credits and assessment weightage finalised?', answer: 'Exact credits, contact hours and exam weightage are marked awaiting academic confirmation.' },
-      { question: 'Are job guarantees included?', answer: 'No job placement or salary guarantee is claimed; focus is placed on applied projects and career readiness clinics.' },
+      { question: `What qualification does ${program.title} award?`, answer: `${program.degree || program.level} awarded upon completing requirements set by ${program.university} (Sample — statutory recognition awaiting confirmation).` },
+      { question: 'Is campus attendance mandatory?', answer: 'Delivered 100% online with no mandatory campus visits required.' },
+      { question: 'Are credits and assessment weightage finalised?', answer: 'Exact credits, contact hours and exam weightage are sample placeholders awaiting academic confirmation.' },
+      { question: 'Are job guarantees included?', answer: 'No job placement or salary guarantee is claimed; career pathways listed are illustrative possibilities only.' },
     ],
   };
 }
@@ -1056,24 +1092,28 @@ export function getCourseLandingData(program) {
     return SPECIFIC_COURSE_CONTENT[program.slug];
   }
   const semesters = getSemesterCurriculum(program);
-  return createCourseEntry(program.slug, {
-    heroLead: `A ${program.months}-month ${program.degree.toLowerCase()} from ${program.university} covering ${program.field.toLowerCase()}. ${program.tagline}`,
+  return createCourseEntry(program, {
+    heroLead: `A ${program.months}-month ${(program.degree || program.level || 'programme').toLowerCase()} from ${program.university} in ${program.field}. ${program.tagline}`,
     discoverTitle: `${program.title}`,
-    discoverLead: program.tagline,
+    discoverLead: program.programmeSummary || program.tagline,
     purpose: FIELD_META[program.field]?.whoFor || '',
-    whyStudy: 'Structured postgraduate preparation balancing foundations and applied capstone practice.',
+    whyStudy: `Structured ${program.field.toLowerCase()} preparation balancing core foundations and applied practice.`,
     keyObjectives: FIELD_META[program.field]?.learn || [],
     suits: FIELD_META[program.field]?.jobs || [],
     discoverImageHint: `${program.field} programme session`,
-    advantages: MARKETING_MBA_CONTENT.advantages,
+    advantages: [
+      'Flexible 100% online study schedule',
+      `Curriculum aligned with ${program.field}`,
+      'Structured assignments and learner support',
+    ],
     outcomes: (FIELD_META[program.field]?.learn || []).map((t, i) => ({
       text: t,
-      sem: `Semester ${Math.min(semesters.length, i + 1)}`,
+      sem: `${semesters[Math.min(Math.max(semesters.length - 1, 0), i)]?.semester || 'Module 1'}`,
     })),
     outcomesImageHint: `${program.title} outcome review`,
     skillsDeveloped: FIELD_META[program.field]?.jobs || [],
-    eligibility: FIELD_META[program.field]?.eligibility || '',
-    assessmentMethod: 'Coursework and capstone project (weightage awaiting confirmation)',
+    eligibility: getQualificationEligibility(program),
+    assessmentMethod: 'Coursework and structured assessments (Sample — weightage awaiting confirmation)',
     roadmap: semesters.map((s, si) => ({
       sem: s.semester,
       title: s.title,
@@ -1081,13 +1121,21 @@ export function getCourseLandingData(program) {
         code: `${si + 1}.${mi + 1}`,
         title: m,
         explores: `Core concepts and applied methods in ${m}.`,
-        learn: `Apply ${m} principles cleanly.`,
+        learn: `Apply ${m} principles in practice.`,
         matters: `Builds competence in ${program.field}.`,
       })),
     })),
-    expertise: MARKETING_MBA_CONTENT.expertise,
+    expertise: [
+      `Guided modules across ${program.field}`,
+      'Structured digital study materials and assessments',
+      'Academic support from onboarding to completion',
+    ],
     expertiseInfoBox: 'Curriculum details await final partner confirmation.',
-    practice: MARKETING_MBA_CONTENT.practice,
+    practice: [
+      'Applied case studies and functional exercises',
+      `Hands-on ${program.field.toLowerCase()} assignments`,
+      'Integrative capstone or final project',
+    ],
     careers: (FIELD_META[program.field]?.jobs || []).map((role) => ({
       role,
       desc: `Apply ${program.field} training in practice.`,

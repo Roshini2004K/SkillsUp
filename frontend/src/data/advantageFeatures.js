@@ -1,50 +1,44 @@
-// Feature items for <AdvantageSection />.
-// To add, reorder, or edit a card, update this array with:
-// { title, description, icon, color }
-// Built-in icon keys: 'flexible' | 'faculty' | 'practical' | 'curriculum' | 'support' | 'digital'
-// (You can also pass a custom SVG/React node as `icon`.)
-
 export const ADVANTAGE_FEATURES = [
   {
-    title: 'Flexible learning',
+    title: 'University Programme Choices',
     description:
-      'Evening and weekend live sessions paired with on-demand recordings so you never pause your career.',
+      'Explore paid online university programmes offered by different partner universities across disciplines.',
     icon: 'flexible',
     color: '#2f7df6',
   },
   {
-    title: 'Expert faculty',
+    title: 'Multiple Academic Fields',
     description:
-      'Learn directly from seasoned professors, researchers, and industry practitioners.',
+      'Discover opportunities across business, technology, AI, finance, healthcare, design, engineering, education, and law.',
     icon: 'faculty',
     color: '#6a35f0',
   },
   {
-    title: 'Practical knowledge',
+    title: 'Clear Programme Information',
     description:
-      'Case studies, applied simulations, and capstone projects grounded in real organizational challenges.',
+      'Understand each programme’s qualification, curriculum, semesters, duration, eligibility, and published fees.',
     icon: 'practical',
     color: '#e8830f',
   },
   {
-    title: 'Structured curriculum',
+    title: 'Flexible Payment Options',
     description:
-      'Term-by-term academic progression with clear milestones, electives, and faculty evaluations.',
+      'Choose full payment or available EMI options where offered for your selected university programme.',
     icon: 'curriculum',
     color: '#12a370',
   },
   {
-    title: 'Learner support',
+    title: 'Guided Admission Process',
     description:
-      'Dedicated academic advisors, mentor office hours, and structured guidance from onboarding to graduation.',
+      'Apply online, submit required documents, and track admission and payment confirmation in one place.',
     icon: 'support',
     color: '#e04a72',
   },
   {
-    title: 'Digital learning',
+    title: 'Verified Learning Access',
     description:
-      'Seamless access to LearnSpace, our unified digital campus for classes, resources, and assessments.',
+      'Access structured online learning resources and semester-wise progress tracking after admission and payment confirmation.',
     icon: 'digital',
-    color: '#0a9fc4',
+    color: '#76509A',
   },
 ];

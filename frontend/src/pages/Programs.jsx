@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { getBudgetOptions, PROGRAMS, TAG_RANK } from '../data/programs';
 import { usePlatform } from '../context/PlatformContext';
 import { coursesService } from '../services/domainServices';
-import FilterBar from '../components/programs/FilterBar';
+import FilterBar, { FilterHead } from '../components/programs/FilterBar';
 import ProgramRow from '../components/programs/ProgramRow';
 import ProgramDetail from '../components/programs/ProgramDetail';
 import {
@@ -36,26 +36,20 @@ const HERO_TRUST_CARDS = [
 ];
 
 function mapLevelToCategory(level) {
-  if (level === 'MBA') return 'MBA Specializations';
-  if (level === 'Diploma') return 'Postgraduate Diplomas';
-  return 'All';
+  if (!level || level === 'All') return 'All';
+  return level;
 }
 
 function matchesCategory(program, category) {
-  switch (category) {
-    case 'All':
-      return true;
-    case 'Executive MBA':
-      return program.title.toLowerCase().includes('executive mba');
-    case 'MBA Specializations':
-      return program.level === 'MBA';
-    case 'Postgraduate Diplomas':
-      return program.level === 'Diploma';
-    case 'Hybrid':
-      return Boolean(program.hybrid);
-    default:
-      return program.field === category;
+  if (!category || category === 'All') return true;
+  if (category === 'Executive MBA') {
+    return program.title.toLowerCase().includes('executive mba');
   }
+  return (
+    program.field === category ||
+    program.level === category ||
+    program.degree === category
+  );
 }
 
 export default function Programs({
@@ -254,94 +248,103 @@ export default function Programs({
           </section>
         )}
 
-        <FilterBar
-          category={category}
-          search={search}
-          budget={budget}
-          budgetOptions={budgetOptions}
-          sortBy={sortBy}
-          totalCount={filtered.length}
-          hasActiveFilters={hasActiveFilters}
-          onCategoryChange={handleCategoryChange}
-          onSearchChange={handleSearchChange}
-          onBudgetChange={handleBudgetChange}
-          onSortChange={handleSortChange}
-          onReset={handleResetFilters}
-        />
+        {isPopularHome && <FilterHead />}
 
-        <div ref={listTopRef} className="pg-list-anchor" />
+        <div className={isPopularHome ? 'pg-explorer-shell pg-grid-mode' : undefined}>
+          <FilterBar
+            category={category}
+            search={search}
+            budget={budget}
+            budgetOptions={budgetOptions}
+            sortBy={sortBy}
+            totalCount={filtered.length}
+            hasActiveFilters={hasActiveFilters}
+            onCategoryChange={handleCategoryChange}
+            onSearchChange={handleSearchChange}
+            onBudgetChange={handleBudgetChange}
+            onSortChange={handleSortChange}
+            onReset={handleResetFilters}
+            showHeader={!isPopularHome}
+          />
 
-        {filtered.length === 0 ? (
-          <div className="pg-empty" role="status">
-            <span className="pg-empty-icon" aria-hidden="true">
-              <EmptyFilterIcon />
-            </span>
-            <p className="pg-empty-title">No programs match these filters.</p>
-            <button type="button" className="pg-empty-btn" onClick={handleResetFilters}>
-              Reset filters
-            </button>
-          </div>
-        ) : (
-          <>
-            <div className="pg-layout">
-              <div className="pg-list-col">
-                <div className="pg-list" aria-label="Programs list">
-                  {visiblePrograms.map((program, idx) => (
-                    <ProgramRow
-                      key={`${filterKey}-${program.id}`}
-                      program={program}
-                      index={idx}
-                      isSelected={selectedProgram?.id === program.id}
-                      onSelect={handleSelectRow}
-                    />
-                  ))}
-                </div>
-              </div>
+          <div ref={listTopRef} className="pg-list-anchor" />
 
-              <div ref={detailRef} className="pg-detail-col">
-                <ProgramDetail program={selectedProgram} onApply={onApplyProgram} />
-              </div>
+          {filtered.length === 0 ? (
+            <div className="pg-empty" role="status">
+              <span className="pg-empty-icon" aria-hidden="true">
+                <EmptyFilterIcon />
+              </span>
+              <p className="pg-empty-title">No programs match these filters.</p>
+              <button type="button" className="pg-empty-btn" onClick={handleResetFilters}>
+                Reset filters
+              </button>
             </div>
-
-            {isPopularHome ? (
-              <div className="pg-show-more">
-                <div className="pg-show-more-info">
-                  <p className="pg-progress-text">
-                    Showing {visiblePrograms.length} popular of {filtered.length} total courses
-                  </p>
+          ) : (
+            <>
+              <div className="pg-layout">
+                <div className="pg-list-col">
+                  <div className="pg-list" aria-label="Programs list">
+                    {visiblePrograms.map((program, idx) => (
+                      <ProgramRow
+                        key={`${filterKey}-${program.id}`}
+                        program={program}
+                        index={idx}
+                        isSelected={!isPopularHome && selectedProgram?.id === program.id}
+                        onSelect={isPopularHome ? undefined : handleSelectRow}
+                        linkTo={isPopularHome ? `/courses/${program.slug}` : ''}
+                        showViewDetails={isPopularHome}
+                      />
+                    ))}
+                  </div>
                 </div>
-                <Link to="/courses" className="pg-show-more-btn">
-                  <span>View all {PROGRAMS.length} courses</span>
-                  <ChevronDownIcon className="pg-show-more-chev pg-chev-right" />
-                </Link>
+
+                {!isPopularHome && (
+                  <div ref={detailRef} className="pg-detail-col">
+                    <ProgramDetail program={selectedProgram} onApply={onApplyProgram} />
+                  </div>
+                )}
               </div>
-            ) : (
-              filtered.length > PAGE_SIZE && (
+
+              {isPopularHome ? (
                 <div className="pg-show-more">
                   <div className="pg-show-more-info">
                     <p className="pg-progress-text">
-                      Showing {visiblePrograms.length} of {filtered.length} programs
+                      Showing {visiblePrograms.length} popular of {filtered.length} total courses
                     </p>
-                    <div className="pg-progress-track" aria-hidden="true">
-                      <span
-                        className="pg-progress-fill"
-                        style={{ width: `${progressPercent}%` }}
-                      />
-                    </div>
                   </div>
-                  <button
-                    type="button"
-                    className={`pg-show-more-btn${allVisible ? ' is-expanded' : ''}`}
-                    onClick={handleToggleShowMore}
-                  >
-                    <span>{allVisible ? 'Show less' : 'Show more programs'}</span>
-                    <ChevronDownIcon className="pg-show-more-chev" />
-                  </button>
+                  <Link to="/courses" className="pg-show-more-btn">
+                    <span>View all {PROGRAMS.length} courses</span>
+                    <ChevronDownIcon className="pg-show-more-chev pg-chev-right" />
+                  </Link>
                 </div>
-              )
-            )}
-          </>
-        )}
+              ) : (
+                filtered.length > PAGE_SIZE && (
+                  <div className="pg-show-more">
+                    <div className="pg-show-more-info">
+                      <p className="pg-progress-text">
+                        Showing {visiblePrograms.length} of {filtered.length} programs
+                      </p>
+                      <div className="pg-progress-track" aria-hidden="true">
+                        <span
+                          className="pg-progress-fill"
+                          style={{ width: `${progressPercent}%` }}
+                        />
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className={`pg-show-more-btn${allVisible ? ' is-expanded' : ''}`}
+                      onClick={handleToggleShowMore}
+                    >
+                      <span>{allVisible ? 'Show less' : 'Show more programs'}</span>
+                      <ChevronDownIcon className="pg-show-more-chev" />
+                    </button>
+                  </div>
+                )
+              )}
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

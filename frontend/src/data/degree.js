@@ -5,10 +5,10 @@ import { CONTACT_INFO } from './contact';
 import { PROGRAMS } from './programs';
 
 export const BRAND = {
-  name: 'SkillsPath University',
+  name: 'SkillsPath',
   shortName: 'SkillsPath',
-  tagline: 'Online degrees and postgraduate diplomas built for working professionals.',
-  copyright: '© 2026 SkillsPath University (Sample demonstration site). All rights reserved.',
+  tagline: '100% online higher-education programmes across disciplines and qualification levels.',
+  copyright: '© 2026 SkillsPath. All rights reserved.',
 };
 
 export const NAVBAR_CONFIG = {
@@ -94,19 +94,19 @@ export const ADVISOR_SECTION = {
 
 export const FOOTER_COLUMNS = [
   {
-    heading: 'Courses & Partners',
+    heading: 'Programmes & Partners',
     links: [
-      { label: PROGRAMS[0].title, href: `/courses/${PROGRAMS[0].slug}` },
-      { label: PROGRAMS[3].title, href: `/courses/${PROGRAMS[3].slug}` },
-      { label: 'All Courses & Filters', href: '/courses' },
-      { label: 'Universities & Partners', href: '/universities' },
+      { label: 'All Programmes & Filters', href: '/courses' },
+      { label: "Bachelor's & Master's Degrees", href: '/courses?programmeLevel=UG' },
+      { label: 'Diplomas & Certificates', href: '/courses?programmeLevel=Diploma' },
+      { label: 'Participating Institutions', href: '/universities' },
     ],
   },
   {
     heading: 'Explore',
     links: [
       { label: 'Admissions & Eligibility', href: '/admissions' },
-      { label: 'Fees & Scholarships', href: '/scholarships' },
+      { label: 'Tuition & Fees', href: '/fees' },
       { label: 'Careers & Support', href: '/careers' },
       { label: 'Resources & Guides', href: '/resources' },
       { label: 'Verify Certificate', href: '/verify' },

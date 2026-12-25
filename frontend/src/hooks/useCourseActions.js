@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { usePlatform } from '../context/PlatformContext';
+import { PROGRAMS } from '../data/programs';
 
-const WISHLIST_KEY = 'skillspath_wishlist_v1';
 const COMPARE_KEY = 'skillspath_compare_v1';
 const SYNC_EVENT = 'skillspath:course-actions-sync';
 export const MAX_COMPARE_COURSES = 3;
@@ -29,11 +31,43 @@ function writeIdList(key, ids) {
   }
 }
 
+function resolveCourseSlug(courseOrIdOrSlug, savedCourses = []) {
+  if (courseOrIdOrSlug && typeof courseOrIdOrSlug === 'object') {
+    const objSlug = String(courseOrIdOrSlug.slug || '').trim().toLowerCase();
+    if (objSlug) return objSlug;
+    if (courseOrIdOrSlug.dbId !== undefined) {
+      return resolveCourseSlug(courseOrIdOrSlug.dbId, savedCourses);
+    }
+    return resolveCourseSlug(courseOrIdOrSlug.id, savedCourses);
+  }
+  if (typeof courseOrIdOrSlug === 'string' && Number.isNaN(Number(courseOrIdOrSlug))) {
+    return courseOrIdOrSlug.trim().toLowerCase();
+  }
+  const num = Number(courseOrIdOrSlug);
+  if (!Number.isFinite(num)) return '';
+
+  // Prefer matching real API saved course DB IDs first (1-based MySQL IDs)
+  const savedMatch = (savedCourses || []).find(
+    (c) => Number(c.id) === num || Number(c.dbId) === num
+  );
+  if (savedMatch?.slug) return String(savedMatch.slug).trim().toLowerCase();
+
+  // Fallback for 0-based static PROGRAMS IDs (0..9) or 1-based offset (1..10)
+  const byLocalId = PROGRAMS.find((p) => p.id === num);
+  if (byLocalId) return byLocalId.slug;
+  const byDbOffset = PROGRAMS[num - 1];
+  return byDbOffset ? byDbOffset.slug : '';
+}
+
 /**
- * Shared localStorage-backed state for course wishlist and comparison (up to 3 courses).
+ * Database-backed Saved Programmes for authenticated users (via PlatformContext)
+ * plus temporary side-by-side comparison state (up to 3 courses).
  */
 export function useCourseActions() {
-  const [wishlistIds, setWishlistIds] = useState(() => readIdList(WISHLIST_KEY));
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { isApiSession, savedCourses, toggleSavedCourse } = usePlatform();
+
   const [compareIds, setCompareIds] = useState(() =>
     readIdList(COMPARE_KEY).slice(0, MAX_COMPARE_COURSES)
   );
@@ -41,7 +75,6 @@ export function useCourseActions() {
 
   useEffect(() => {
     const syncFromStorage = () => {
-      setWishlistIds(readIdList(WISHLIST_KEY));
       setCompareIds(readIdList(COMPARE_KEY).slice(0, MAX_COMPARE_COURSES));
     };
 
@@ -53,22 +86,46 @@ export function useCourseActions() {
     };
   }, []);
 
-  const toggleWishlist = useCallback((courseId) => {
-    const id = Number(courseId);
-    if (!Number.isFinite(id)) return false;
+  const savedSlugs = useMemo(
+    () => new Set((savedCourses || []).map((c) => String(c.slug || '').toLowerCase())),
+    [savedCourses]
+  );
 
-    const current = readIdList(WISHLIST_KEY);
-    const exists = current.includes(id);
-    const next = exists ? current.filter((item) => item !== id) : [...current, id];
-    writeIdList(WISHLIST_KEY, next);
-    setWishlistIds(next);
-    return !exists;
-  }, []);
+  const wishlistIds = useMemo(
+    () =>
+      (savedCourses || [])
+        .map((c) => Number(c.id))
+        .filter((id) => Number.isFinite(id)),
+    [savedCourses]
+  );
 
-  const clearWishlist = useCallback(() => {
-    writeIdList(WISHLIST_KEY, []);
-    setWishlistIds([]);
-  }, []);
+  const toggleWishlist = useCallback(
+    async (courseIdOrSlug) => {
+      if (!isApiSession) {
+        const nextPath = `${location.pathname}${location.search}`;
+        navigate(`/login?next=${encodeURIComponent(nextPath)}`, {
+          state: { from: nextPath },
+        });
+        return null;
+      }
+
+      const slug = resolveCourseSlug(courseIdOrSlug, savedCourses);
+      if (!slug) return false;
+      try {
+        return await toggleSavedCourse(slug, 'toggle');
+      } catch {
+        return false;
+      }
+    },
+    [isApiSession, location.pathname, location.search, navigate, savedCourses, toggleSavedCourse]
+  );
+
+  const clearWishlist = useCallback(async () => {
+    if (!isApiSession) return;
+    for (const course of savedCourses || []) {
+      await toggleSavedCourse(course.slug, 'remove').catch(() => {});
+    }
+  }, [isApiSession, savedCourses, toggleSavedCourse]);
 
   const toggleCompare = useCallback((courseId) => {
     const id = Number(courseId);
@@ -116,8 +173,12 @@ export function useCourseActions() {
   }, []);
 
   const isWishlisted = useCallback(
-    (courseId) => wishlistIds.includes(Number(courseId)),
-    [wishlistIds]
+    (courseIdOrSlug) => {
+      if (!isApiSession) return false;
+      const slug = resolveCourseSlug(courseIdOrSlug, savedCourses);
+      return slug ? savedSlugs.has(slug) : false;
+    },
+    [isApiSession, savedCourses, savedSlugs]
   );
 
   const isCompared = useCallback(
@@ -127,6 +188,8 @@ export function useCourseActions() {
 
   return {
     wishlistIds,
+    savedSlugs,
+    savedCourses,
     compareIds,
     compareNotice,
     isWishlisted,

@@ -1,9 +1,6 @@
-import { isValidElement, useEffect, useRef, useState } from 'react';
+import { isValidElement, useState } from 'react';
 import { ADVANTAGE_FEATURES } from '../data/advantageFeatures';
-import { useCardTilt } from '../hooks/useCardTilt';
-import { useReducedMotion } from '../hooks/useReducedMotion';
-import slide3 from '../assets/hero/slide-3.jpg';
-import '../styles/advantage.css';
+import slide3 from '../assets/hero/slide-3.png';
 
 const SVG_PROPS = {
   viewBox: '0 0 28 28',
@@ -19,7 +16,7 @@ const SVG_PROPS = {
  * Two-tone decorative SVG icons.
  * Stroke uses the card's accent color (`currentColor`); tinted fills use `--adv-icon-fill` (22% opacity).
  */
-function AdvantageIcon({ icon }) {
+export function AdvantageIcon({ icon }) {
   if (isValidElement(icon)) {
     return icon;
   }
@@ -115,162 +112,70 @@ export default function AdvantageSection({
   heading = 'Learning designed around your ambitions',
   headingTag = 'h2',
   id = 'why',
-  variant = 'default',
 }) {
-  const sectionRef = useRef(null);
-  const reducedMotion = useReducedMotion();
-  const [inView, setInView] = useState(reducedMotion);
-  const { onPointerMove, onPointerLeave } = useCardTilt(4);
-
-  useEffect(() => {
-    if (reducedMotion) {
-      setInView(true);
-      return undefined;
-    }
-
-    const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setInView(true);
-      return undefined;
-    }
-
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      setInView(true);
-      return undefined;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.01, rootMargin: '0px' }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [reducedMotion]);
+  const [activeIdx, setActiveIdx] = useState(0);
 
   const HeadingTag = headingTag === 'h1' ? 'h1' : 'h2';
   const headingId = `${id}-heading`;
 
-  if (variant === 'editorial') {
-    return (
-      <section
-        ref={sectionRef}
-        id={id}
-        className={`su-adv-sec su-reveal${inView ? ' is-visible' : ''}`}
-        aria-labelledby={headingId}
-      >
-        <div className="su-wrap">
-          <div className="su-adv-layout">
-            <div className="su-adv-intro su-stagger" style={{ '--su-delay': '40ms' }}>
-              <div>
-                {eyebrow && <div className="su-eyebrow">{eyebrow}</div>}
-                <HeadingTag id={headingId} className="su-h2">
-                  {heading}
-                </HeadingTag>
-                <p className="su-lead">
-                  Structured postgraduate education designed for working professionals balancing
-                  career commitments, academic rigour, and measurable outcomes.
-                </p>
-              </div>
-
-              <div className="su-adv-photo-frame">
-                <img
-                  src={slide3}
-                  alt="Postgraduate learners collaborating during a seminar discussion"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className="su-adv-photo-tint" aria-hidden="true" />
-                <div className="su-adv-photo-badge">
-                  <strong>LearnSpace · Hybrid Cohort Model</strong>
-                  <span>MBA &amp; PGD</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="su-adv-grid">
-              {features.map((feature, idx) => (
-                <article
-                  key={feature.title}
-                  className={`su-adv-card su-stagger${idx === 0 ? ' su-adv-card--accent' : ''}`}
-                  style={{ '--su-delay': `${Math.min(idx * 65, 325)}ms` }}
-                >
-                  <div className="su-adv-icon" aria-hidden="true">
-                    <AdvantageIcon icon={feature.icon} />
-                  </div>
-                  <h3 className="su-adv-title">{feature.title}</h3>
-                  <p className="su-adv-desc">{feature.description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
   return (
     <section
-      ref={sectionRef}
       id={id}
-      className={`adv-sec${inView ? ' is-visible' : ''}`}
+      className="su-adv-sec su-reveal is-visible"
       aria-labelledby={headingId}
     >
-      {/* Drifting ambient color blobs behind section content */}
-      <div className="adv-backdrop" aria-hidden="true">
-        <span className="adv-blob adv-blob--purple" />
-        <span className="adv-blob adv-blob--pink" />
-        <span className="adv-blob adv-blob--blue" />
-      </div>
-
-      <div className="adv-container">
-        <div className="adv-header">
-          {eyebrow && (
-            <div className="adv-eyebrow">
-              <span className="adv-eyebrow-dot" aria-hidden="true" />
-              <span>{eyebrow}</span>
+        <div className="su-wrap">
+          <div className="su-adv-head-row">
+            <div className="su-sec-head-copy">
+              {eyebrow && <div className="su-eyebrow">{eyebrow}</div>}
+              <HeadingTag id={headingId} className="su-h2">
+                {heading}
+              </HeadingTag>
+              <p className="su-lead">
+                Structured postgraduate education designed for working professionals balancing
+                career commitments, academic rigour, and measurable outcomes.
+              </p>
             </div>
-          )}
-          <HeadingTag id={headingId} className="adv-heading">
-            {heading}
-          </HeadingTag>
-        </div>
 
-        <div className="adv-grid">
-          {features.map((feature, index) => (
-            <article
-              key={feature.title}
-              className="adv-card"
-              tabIndex={0}
-              style={{
-                '--adv-accent': feature.color,
-                '--adv-i': index,
-              }}
-              onPointerMove={onPointerMove}
-              onPointerLeave={onPointerLeave}
-            >
-              {/* Top 4px accent bar sweeping in from left */}
-              <span className="adv-card-bar" aria-hidden="true" />
-              {/* Pointer-following soft radial glow */}
-              <span className="adv-card-glow" aria-hidden="true" />
-
-              <div className="adv-card-content">
-                <div className="adv-icon-tile" aria-hidden="true">
-                  <AdvantageIcon icon={feature.icon} />
-                </div>
-                <h3 className="adv-card-title">{feature.title}</h3>
-                <p className="adv-card-desc">{feature.description}</p>
+            <div className="su-adv-photo-chip">
+              <img
+                src={slide3}
+                alt="Postgraduate learners collaborating during a seminar discussion"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="su-adv-photo-chip-copy">
+                <strong>LearnSpace · Hybrid Cohort Model</strong>
+                <span>MBA &amp; PGD</span>
               </div>
-            </article>
-          ))}
+            </div>
+          </div>
+
+          <div className="su-adv-accordion" role="region" aria-label={heading}>
+            {features.map((feature, idx) => {
+              const isOpen = idx === activeIdx;
+              return (
+                <button
+                  key={feature.title}
+                  type="button"
+                  aria-expanded={isOpen}
+                  className={`su-adv-panel${isOpen ? ' is-open' : ''}`}
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  onFocus={() => setActiveIdx(idx)}
+                  onClick={() => setActiveIdx(idx)}
+                >
+                  <span className="su-adv-panel-icon" aria-hidden="true">
+                    <AdvantageIcon icon={feature.icon} />
+                  </span>
+                  <span className="su-adv-panel-content">
+                    <h3 className="su-adv-panel-title">{feature.title}</h3>
+                    <p className="su-adv-panel-desc">{feature.description}</p>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
     </section>
   );
 }

@@ -1,7 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import PortalLayout from '../../components/portal/PortalLayout';
 import { usePlatform } from '../../context/PlatformContext';
+import {
+  fetchCampusProgressApi,
+  fetchEnrollmentsApi,
+  submitCampusAssignmentApi,
+  submitCampusQuizApi,
+  toggleCampusChapterApi,
+} from '../../api/backendApi';
 import { campusService, enrollmentsService } from '../../services/domainServices';
 
 export const CAMPUS_NAV_ITEMS = [
@@ -28,14 +35,53 @@ function downloadSampleMaterial(title, summary) {
 
 /* ---------- 1. Smart Campus Dashboard & My Learning (ZERO payment/fee data) ---------- */
 export function SmartCampusDashboardPage() {
-  const { user } = usePlatform();
+  const { user, isApiSession, tick } = usePlatform();
+  const [apiWorkspaces, setApiWorkspaces] = useState([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (!isApiSession) return undefined;
+    fetchEnrollmentsApi()
+      .then(async (enrollments) => {
+        const items = await Promise.all(
+          enrollments.map(async (enr) => {
+            const localWs = campusService.getCourseWorkspace(user.id, enr.courseSlug);
+            const remote = await fetchCampusProgressApi(enr.courseSlug).catch(() => null);
+            const progress = remote?.progress || localWs.progress;
+            const unlocked = remote ? Boolean(remote.unlocked) : Boolean(enr.unlocked);
+            const completedCount = progress.completedChapterIds?.length || 0;
+            const percent = localWs.totalChapters
+              ? Math.round((completedCount / localWs.totalChapters) * 100)
+              : 0;
+            return {
+              enrollment: enr,
+              workspace: {
+                ...localWs,
+                unlocked,
+                progress,
+                completedCount,
+                percent,
+              },
+            };
+          })
+        );
+        if (!cancelled) setApiWorkspaces(items.filter((i) => i.workspace.unlocked));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isApiSession, user.id, tick]);
+
   const enrollments = enrollmentsService.listStudentEnrollments(user.id);
-  const unlockedWorkspaces = enrollments
-    .map((enr) => ({
-      enrollment: enr,
-      workspace: campusService.getCourseWorkspace(user.id, enr.courseSlug),
-    }))
-    .filter((item) => item.workspace.unlocked);
+  const unlockedWorkspaces = isApiSession
+    ? apiWorkspaces
+    : enrollments
+        .map((enr) => ({
+          enrollment: enr,
+          workspace: campusService.getCourseWorkspace(user.id, enr.courseSlug),
+        }))
+        .filter((item) => item.workspace.unlocked);
 
   return (
     <PortalLayout
@@ -133,8 +179,42 @@ export function SmartCampusDashboardPage() {
 /* ---------- 2. Course Classroom Workspace (Access-Gated, Zero Fees) ---------- */
 export function CourseClassroomPage() {
   const { courseId } = useParams();
-  const { user, refresh } = usePlatform();
-  const workspace = campusService.getCourseWorkspace(user.id, courseId);
+  const { user, isApiSession, tick, refresh } = usePlatform();
+  const localWorkspace = campusService.getCourseWorkspace(user.id, courseId);
+  const [apiState, setApiState] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (!isApiSession) return undefined;
+    fetchCampusProgressApi(courseId)
+      .then((res) => {
+        if (!cancelled) setApiState(res);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isApiSession, courseId, user.id, tick]);
+
+  const workspace = (() => {
+    if (!isApiSession) return localWorkspace;
+    const progress = apiState?.progress || {
+      completedChapterIds: [],
+      assignmentSubmissions: [],
+      quizAttempts: [],
+    };
+    const completedCount = progress.completedChapterIds.length;
+    const percent = localWorkspace.totalChapters
+      ? Math.round((completedCount / localWorkspace.totalChapters) * 100)
+      : 0;
+    return {
+      ...localWorkspace,
+      unlocked: Boolean(apiState?.unlocked),
+      progress,
+      completedCount,
+      percent,
+    };
+  })();
 
   const [tab, setTab] = useState('modules');
   const [activeVideo, setActiveVideo] = useState(null);
@@ -190,37 +270,71 @@ export function CourseClassroomPage() {
 
   const { course, content, progress, percent, totalChapters, completedCount } = workspace;
 
-  const handleToggleChapter = (chapterId) => {
-    campusService.toggleChapterComplete(user.id, course.slug, chapterId);
+  const handleToggleChapter = async (chapterId) => {
+    if (isApiSession) {
+      await toggleCampusChapterApi(course.slug, chapterId);
+    } else {
+      campusService.toggleChapterComplete(user.id, course.slug, chapterId);
+    }
     refresh();
   };
 
-  const handleSubmitAssignment = (event, assignmentId) => {
+  const handleSubmitAssignment = async (event, assignmentId) => {
     event.preventDefault();
     if (!asgText.trim()) return;
-    campusService.submitAssignment({
-      studentId: user.id,
-      studentName: user.fullName,
-      courseSlug: course.slug,
-      assignmentId,
-      responseText: asgText.trim(),
-      fileName: asgFile.trim() || `${user.fullName.toLowerCase().replace(/\s+/g, '-')}-response.txt`,
-    });
+    const fileName =
+      asgFile.trim() || `${user.fullName.toLowerCase().replace(/\s+/g, '-')}-response.txt`;
+    if (isApiSession) {
+      await submitCampusAssignmentApi({
+        courseSlug: course.slug,
+        assignmentId,
+        responseText: asgText.trim(),
+        fileName,
+      });
+    } else {
+      campusService.submitAssignment({
+        studentId: user.id,
+        studentName: user.fullName,
+        courseSlug: course.slug,
+        assignmentId,
+        responseText: asgText.trim(),
+        fileName,
+      });
+    }
     setAsgText('');
     setAsgFile('');
     refresh();
     setFeedbackBanner('Assignment submitted for faculty evaluation.');
   };
 
-  const handleQuizSubmit = (event, quizId) => {
+  const handleQuizSubmit = async (event, quizId) => {
     event.preventDefault();
-    const attempt = campusService.submitQuizAttempt({
-      studentId: user.id,
-      courseSlug: course.slug,
-      quizId,
-      answers: quizAnswers,
-    });
-    setQuizResult(attempt);
+    const quiz = content?.quizzes?.find((q) => q.id === quizId);
+    if (!quiz) return;
+    if (isApiSession) {
+      let correct = 0;
+      quiz.questions.forEach((q, idx) => {
+        if (Number(quizAnswers[idx]) === q.correctIndex) correct += 1;
+      });
+      const scorePercent = Math.round((correct / quiz.questions.length) * 100);
+      const res = await submitCampusQuizApi(course.slug, {
+        quizId,
+        quizTitle: quiz.title,
+        correct,
+        total: quiz.questions.length,
+        scorePercent,
+        passed: scorePercent >= 60,
+      });
+      setQuizResult(res?.attempt || null);
+    } else {
+      const attempt = campusService.submitQuizAttempt({
+        studentId: user.id,
+        courseSlug: course.slug,
+        quizId,
+        answers: quizAnswers,
+      });
+      setQuizResult(attempt);
+    }
     refresh();
   };
 

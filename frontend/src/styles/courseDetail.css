@@ -21,7 +21,7 @@
 
   background: var(--cd-white);
   color: var(--cd-ink);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 16px;
   line-height: 1.65;
   scroll-padding-top: calc(var(--cd-nav-h) + 64px);

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="48%" r="46%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#4C1D95" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hoodie" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="laptopLid" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="deskTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="lampGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft ambient glow -->
+  <circle cx="268" cy="205" r="185" fill="url(#bgGlow)"/>
+
+  <!-- Subtle stars / sparkles -->
+  <path d="M404 126l3.5 9.5 9.5 3.5-9.5 3.5-3.5 9.5-3.5-9.5-9.5-3.5 9.5-3.5 3.5-9.5z" fill="#C4B5FD" opacity="0.65"/>
+  <circle cx="102" cy="156" r="3" fill="#C4B5FD" opacity="0.5"/>
+  <circle cx="445" cy="212" r="2.5" fill="#DDD6FE" opacity="0.55"/>
+  <circle cx="136" cy="96" r="2" fill="#DDD6FE" opacity="0.45"/>
+
+  <!-- Floating graduation cap speech bubble (left) -->
+  <g transform="translate(132, 92) rotate(-6)">
+    <rect x="0" y="0" width="60" height="46" rx="12" fill="#F8FAFC" opacity="0.96"/>
+    <path d="M16 44l10-8h-12l2 8z" fill="#F8FAFC" opacity="0.96"/>
+    <path d="M30 14l16 7-16 7-16-7 16-7z" fill="#6D28D9"/>
+    <path d="M21 24v7c0 3 4 5 9 5s9-2 9-5v-7l-9 4-9-4z" fill="#5B21B6"/>
+    <path d="M44 22v10" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Floating video lesson card (right) -->
+  <g transform="translate(324, 118) rotate(6)">
+    <rect x="0" y="0" width="76" height="54" rx="11" fill="#F8FAFC" opacity="0.96"/>
+    <rect x="6" y="6" width="64" height="10" rx="4" fill="#E0E7FF"/>
+    <circle cx="12" cy="11" r="2" fill="#818CF8"/>
+    <circle cx="18" cy="11" r="2" fill="#A5B4FC"/>
+    <rect x="10" y="21" width="56" height="26" rx="6" fill="#DDD6FE"/>
+    <path d="M34 28l12 6-12 6V28z" fill="#6D28D9"/>
+  </g>
+
+  <!-- Floating open book (far right) -->
+  <g transform="translate(414, 186) rotate(10)">
+    <path d="M0 6c10-4 20-2 26 4 6-6 16-8 26-4v30c-10-4-20-2-26 3-6-5-16-7-26-3V6z" fill="#F8FAFC" opacity="0.94"/>
+    <path d="M26 10v29" stroke="#C4B5FD" stroke-width="2"/>
+    <path d="M6 15h14M6 22h12M32 15h14M32 22h12" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Chair back -->
+  <rect x="182" y="196" width="112" height="128" rx="22" fill="#5B21B6"/>
+  <rect x="228" y="320" width="18" height="44" rx="6" fill="#4C1D95"/>
+  <path d="M202 364h70" stroke="#4C1D95" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Desk legs -->
+  <path d="M126 274l-26 116M148 274l20 116M372 274l22 116M396 274l-24 116" stroke="#A5B4FC" stroke-width="11" stroke-linecap="round" opacity="0.88"/>
+  <path d="M114 344h44M366 344h40" stroke="#818CF8" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Student legs & sneakers -->
+  <path d="M242 272h76c14 0 24 10 26 24l10 66-26 6-14-56-38 4-16 62-26-5 8-101z" fill="#1E293B"/>
+  <!-- Right shoe -->
+  <path d="M332 360l28-8c6-2 12 2 14 7l2 6-40 12-4-17z" fill="#FFFFFF"/>
+  <!-- Left shoe -->
+  <path d="M232 372l30 4c6 1 10 6 10 12v4h-42l2-20z" fill="#FFFFFF"/>
+
+  <!-- Student torso (purple hoodie) -->
+  <path d="M214 166c0-18 16-30 34-30h16c20 0 36 14 40 34l10 58-16 40h-84l-6-62c-1-16 2-28 6-40z" fill="url(#hoodie)"/>
+  <!-- Hoodie drawstrings -->
+  <path d="M248 152v28M262 152v26" stroke="#DDD6FE" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Student head & hair -->
+  <circle cx="256" cy="112" r="24" fill="#FDBA74"/>
+  <path d="M232 108c0-18 14-30 32-30 16 0 26 10 26 24 0 6-3 10-7 12-4-10-12-14-24-14-12 0-20 6-27 16v-8z" fill="#1E1B4B"/>
+  <!-- Facial features -->
+  <circle cx="264" cy="112" r="2.2" fill="#1E1B4B"/>
+  <circle cx="274" cy="111" r="2.2" fill="#1E1B4B"/>
+  <path d="M266 121c3 3 8 3 10 0" stroke="#9A3412" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Student arms typing -->
+  <path d="M222 174l-16 44c-3 8 2 16 10 18l38 6 4-14-30-6 12-38-18-10z" fill="#7C3AED"/>
+  <path d="M254 226l14 2c4 1 6 5 5 9-1 3-4 5-8 5l-13-2 2-14z" fill="#FDBA74"/>
+
+  <!-- Desk lamp (left) -->
+  <path d="M126 260h38" stroke="#6366F1" stroke-width="7" stroke-linecap="round"/>
+  <path d="M138 258l-14-38 24-22" stroke="#818CF8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M144 190l22 10-12 22-22-10 12-22z" fill="#6366F1"/>
+  <polygon points="158,204 202,258 148,258" fill="url(#lampGlow)"/>
+
+  <!-- Stacked books on desk -->
+  <rect x="150" y="246" width="52" height="12" rx="4" fill="#F472B6"/>
+  <rect x="154" y="234" width="46" height="12" rx="4" fill="#A78BFA"/>
+
+  <!-- Laptop -->
+  <path d="M256 258h68l22-56h-68l-22 56z" fill="url(#laptopLid)"/>
+  <circle cx="302" cy="230" r="5" fill="#F8FAFC" opacity="0.8"/>
+  <rect x="234" y="256" width="76" height="6" rx="3" fill="#94A3B8"/>
+
+  <!-- Pen cup on desk -->
+  <rect x="366" y="234" width="22" height="26" rx="4" fill="#E2E8F0"/>
+  <path d="M372 234l-3-12M378 234l2-14M383 234l4-10" stroke="#818CF8" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Desk surface -->
+  <rect x="92" y="260" width="336" height="15" rx="7.5" fill="url(#deskTop)"/>
+
+  <!-- Potted plant (bottom right) -->
+  <path d="M398 344h44l-7 44h-30l-7-44z" fill="#F1F5F9"/>
+  <path d="M420 344c-4-24-22-38-34-36 2 18 14 30 34 36z" fill="#34D399"/>
+  <path d="M420 344c2-28 20-44 36-40-2 20-14 34-36 40z" fill="#10B981"/>
+  <path d="M420 344c0-26 6-46 0-58-10 14-12 36 0 58z" fill="#6EE7B7"/>
+</svg>

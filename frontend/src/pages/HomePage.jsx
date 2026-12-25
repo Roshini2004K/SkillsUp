@@ -1,107 +1,142 @@
-import { useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
-import HeroCarousel from '../components/HeroCarousel';
-import TrustBar from '../components/TrustBar';
-import TrendingCoursesSection from '../components/TrendingCoursesSection';
-import Programs from './Programs';
-import AdvantageSection from '../components/AdvantageSection';
+import HeroSection from '../components/HeroSection/HeroSection';
+import WhyChooseSkillsPath from '../components/home/WhyChooseSkillsPath';
+import LearningCategories from '../components/home/LearningCategories';
+import InDemandCourses from '../components/home/InDemandCourses';
+import ProgramFinder from '../components/home/ProgramFinder';
+import LearningPathways from '../components/home/LearningPathways';
+import AmbitionsShowcase from '../components/home/AmbitionsShowcase';
+import OnlineHybridSection from '../components/home/OnlineHybridSection';
+import LearningExperience from '../components/home/LearningExperience';
 import JourneySection from '../components/JourneySection';
 import AdmissionsSection from '../components/AdmissionsSection';
 import AlumniCard from '../components/AlumniCard';
-import Section from '../components/Section';
-import SectionHeader from '../components/SectionHeader';
 import StatsPanel from '../components/StatsPanel';
 import Footer from '../components/Footer';
-import { ADVANTAGE_FEATURES } from '../data/advantageFeatures';
 import { ALUMNI_HEADER, ALUMNI_STORIES } from '../data/alumni';
 import { PROGRAM_STATS, STATS_HEADER } from '../data/stats';
-import '../styles/homepage.css';
+import '../styles/stitchHome.css';
 
 export default function HomePage() {
-  const navigate = useNavigate();
-
-  const handleApplyProgram = (program) => {
-    navigate(
-      program?.slug ? `/apply?course=${encodeURIComponent(program.slug)}` : '/apply'
-    );
-  };
-
   return (
     <>
-      <Header alwaysSolid variant="home" />
+      <Header variant="home" />
 
       <main id="top" className="su-home">
-        {/* 1. Hero section & rotating images + recognition strip */}
-        <HeroCarousel variant="editorial" />
-        <TrustBar />
+        {/* 1. Hero section & rotating images + University partners marquee */}
+        <HeroSection />
 
-        {/* 2. Featured courses (editorial 1 + 4 grid) */}
-        <TrendingCoursesSection maxItems={5} layout="editorial" />
+        {/* 3. Why Choose SkillsPath */}
+        <WhyChooseSkillsPath />
 
-        {/* 3. Popular degree programs (embedded filter + detail explorer -> /courses) */}
-        <div id="programs" className="pg-section-anchor">
-          <Programs mode="popular" onApplyProgram={handleApplyProgram} />
-        </div>
+        {/* 4. Learning categories */}
+        <LearningCategories />
 
-        {/* 4. Why Choose SkillsPath */}
-        <AdvantageSection features={ADVANTAGE_FEATURES} variant="editorial" />
+        {/* 5. In-demand courses carousel */}
+        <InDemandCourses />
 
-        {/* 5. Deep-violet platform highlights & counter strip */}
-        <section className="su-stats-sec" id="highlights" aria-labelledby="home-stats-heading">
-          <div className="su-wrap">
-            <div className="su-sec-head">
-              <div className="su-sec-head-copy">
-                <div className="su-eyebrow su-eyebrow--dark">{STATS_HEADER.eyebrow}</div>
-                <h2 id="home-stats-heading" className="su-h2 su-h2--light">
-                  {STATS_HEADER.title}
-                </h2>
-                <p className="su-lead su-lead--light">{STATS_HEADER.subtitle}</p>
+        {/* 6. Programme finder with live filters */}
+        <ProgramFinder />
+
+        {/* 6b. Explore Your Learning Pathways */}
+        <LearningPathways />
+
+        {/* 7. Learning around your ambitions */}
+        <AmbitionsShowcase />
+
+        {/* 8. Online & hybrid learning */}
+        <OnlineHybridSection />
+
+        {/* 9. The SkillsPath learning experience */}
+        <LearningExperience />
+
+        {/* 10. Deep-navy platform highlights & counter band */}
+        <section className="sh-stats" id="highlights" aria-labelledby="home-stats-heading">
+          <div className="sh-stats__ambient" aria-hidden="true">
+            <div className="sh-stats__grid-bg" />
+            <div className="sh-stats__glow" />
+            <div className="sh-stats__ring sh-stats__ring--tr" />
+            <div className="sh-stats__ring sh-stats__ring--bl" />
+          </div>
+
+          <div className="sh-container sh-stats__inner">
+            <div className="sh-stats__head">
+              <div className="sh-stats__eyebrow-pill">
+                <svg
+                  className="sh-stats__eyebrow-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                  <circle cx="7" cy="7" r="1.2" fill="currentColor" stroke="none" />
+                </svg>
+                <span>{STATS_HEADER.eyebrow}</span>
               </div>
+
+              <h2 id="home-stats-heading" className="sh-stats__title">
+                Our <span className="sh-stats__title-gradient">Learning Community</span>
+              </h2>
+              <p className="sh-stats__subtitle">{STATS_HEADER.subtitle}</p>
             </div>
-            <StatsPanel stats={PROGRAM_STATS} />
-            <p className="su-stats-disclaimer">{STATS_HEADER.sampleNote}</p>
+            <StatsPanel stats={PROGRAM_STATS} variant="stitch" />
+            <p className="sh-stats__disclaimer">{STATS_HEADER.sampleNote}</p>
           </div>
         </section>
 
-        {/* 6. Hybrid learning & weekly rhythm introduction */}
-        <JourneySection variant="editorial" />
+        {/* 11. Learning journey & weekly cadence */}
+        <JourneySection variant="stitch" />
 
-        {/* 6. Four-step application overview */}
+        {/* 12. Four-step application stacking folder cards */}
         <AdmissionsSection
           id="admissions"
-          navHeight="72px"
-          variant="editorial"
+          navHeight="80px"
+          variant="stitch"
           visibleSections={['header', 'steps']}
         />
 
-        {/* 7. Student / alumni testimonials */}
-        <div className="ls-pro-band">
-          <Section id="alumni" ariaLabelledBy="home-testimonials-heading">
-            <SectionHeader
-              headingId="home-testimonials-heading"
-              eyebrow={ALUMNI_HEADER.eyebrow}
-              title={ALUMNI_HEADER.title}
-              subtitle={ALUMNI_HEADER.subtitle}
-            />
-            <div className="ls-alumni-grid">
+        {/* 13. Graduate success stories */}
+        <section id="alumni" className="sh-alumni" aria-labelledby="home-testimonials-heading">
+          <div className="sh-container">
+            <div className="sh-sec-head">
+              <div className="sh-sec-head__copy">
+                <h2 id="home-testimonials-heading" className="sh-sec-title">
+                  Learning Experiences and <span className="sh-title-accent">Achievements</span>
+                </h2>
+                <p className="sh-sec-lead">{ALUMNI_HEADER.subtitle}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="sh-alumni-marquee">
+            <div className="sh-alumni-track">
               {ALUMNI_STORIES.map((story, idx) => (
-                <AlumniCard key={story.id} story={story} index={idx} />
+                <AlumniCard key={story.id} story={story} index={idx} variant="stitch" />
+              ))}
+              {ALUMNI_STORIES.map((story, idx) => (
+                <div key={`${story.id}-dup`} className="sh-alumni-dup" aria-hidden="true">
+                  <AlumniCard story={story} index={idx} variant="stitch" />
+                </div>
               ))}
             </div>
-          </Section>
-        </div>
+          </div>
+        </section>
 
-        {/* 8. FAQ section + Application CTA */}
+        {/* 14. FAQ section + Application CTA */}
         <AdmissionsSection
           id="faq-section"
-          navHeight="72px"
-          variant="editorial"
+          navHeight="80px"
+          variant="stitch"
           visibleSections={['faq', 'cta']}
         />
       </main>
 
-      {/* 9. Harmonised academic purple footer */}
-      <Footer variant="academic" />
+      {/* 15. Stitch academic footer */}
+      <Footer variant="stitch" />
     </>
   );
 }

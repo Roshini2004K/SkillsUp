@@ -30,32 +30,32 @@ export const JOURNEY_STEPS = [
 // `hours` sizes each donut segment; `color` is shared by the segment, row swatch, and accent.
 export const WEEKLY_ACTIVITIES = [
   {
-    label: 'Live evening classes',
-    detail: '2 sessions',
-    hours: 3,
+    label: 'Core module study',
+    detail: 'online lessons & readings',
+    hours: 3.5,
     color: '#2563eb',
     textColor: '#1d4ed8',
     bg: '#eff6ff',
   },
   {
-    label: 'Weekend recordings',
-    detail: 'any time',
-    hours: 3,
+    label: 'Recorded & scheduled sessions',
+    detail: 'by programme timetable',
+    hours: 2.5,
     color: '#0d9488',
     textColor: '#0f766e',
     bg: '#f0fdfa',
   },
   {
-    label: 'Group project check-in',
-    detail: '1 session',
-    hours: 1.5,
+    label: 'Coursework & assignments',
+    detail: 'semester or module tasks',
+    hours: 2,
     color: '#ea580c',
     textColor: '#c2410c',
     bg: '#fff7ed',
   },
   {
-    label: 'Mentor office hour',
-    detail: '1 hour',
+    label: 'Academic review & prep',
+    detail: 'revision & assessments',
     hours: 1,
     color: '#7c3aed',
     textColor: '#6d28d9',
@@ -64,4 +64,4 @@ export const WEEKLY_ACTIVITIES = [
 ];
 
 // Text shown in the centre of the donut.
-export const WEEKLY_TOTAL = { value: '8–10', label: 'hours a week' };
+export const WEEKLY_TOTAL = { value: '8–10', label: 'illustrative hrs/wk' };

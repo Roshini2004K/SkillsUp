@@ -1,7 +1,42 @@
 import AlumniPhoto from './AlumniPhoto';
 import Card from './Card';
 
-export default function AlumniCard({ story, index = 0 }) {
+const STITCH_TONES = ['primary', 'coral', 'orange'];
+
+export default function AlumniCard({ story, index = 0, variant = 'default' }) {
+  if (variant === 'stitch') {
+    const tone = STITCH_TONES[index % STITCH_TONES.length];
+    return (
+      <article className={`sh-alumni-card is-tone-${tone}`}>
+        <div className="sh-alumni-top">
+          <div className="sh-alumni-head">
+            <div className="sh-alumni-avatar">
+              <AlumniPhoto
+                src={story.photo}
+                alt={story.alt}
+                initials={story.initials}
+                tone={story.tone}
+                objectPosition={story.photoPosition}
+              />
+            </div>
+
+            <div className="sh-alumni-meta">
+              <h3>{story.name}</h3>
+              <p>{story.role}</p>
+            </div>
+          </div>
+
+          <blockquote className="sh-alumni-quote">&ldquo;{story.quote}&rdquo;</blockquote>
+        </div>
+
+        <div className="sh-alumni-foot">
+          <span className="sh-alumni-pill">{story.cohort}</span>
+          <span className="sh-alumni-outcome">{story.outcome}</span>
+        </div>
+      </article>
+    );
+  }
+
   return (
     <Card
       as="article"

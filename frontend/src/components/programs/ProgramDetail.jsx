@@ -118,8 +118,17 @@ export default function ProgramDetail({ program, onApply }) {
           </div>
 
           <div className="pg-emi-card">
-            <div className="pg-emi-amount">
-              {formatCurrencyAmount(pricing.monthlyEmi, countryCode)} <span>/ month</span>
+            <div className="pg-emi-top">
+              <div>
+                <div className="pg-emi-kicker">Monthly Instalment (0% EMI)</div>
+                <div className="pg-emi-amount">
+                  {formatCurrencyAmount(pricing.monthlyEmi, countryCode)} <span>/ month</span>
+                </div>
+              </div>
+              <div className="pg-emi-total">
+                <span className="pg-emi-total-label">Total Fee ({pricing.currency})</span>
+                <strong>{formatCurrencyAmount(pricing.totalFee, countryCode)}</strong>
+              </div>
             </div>
             <div
               className="pg-emi-bars"
@@ -131,10 +140,9 @@ export default function ProgramDetail({ program, onApply }) {
               ))}
             </div>
             <p className="pg-emi-caption">
-              {program.months} instalments · 0% interest · total{' '}
-              {formatCurrencyAmount(pricing.totalFee, countryCode)} ({pricing.currency})
+              {program.months} instalments · 0% interest
             </p>
-            <p className="pg-emi-caption" style={{ marginTop: 4, opacity: 0.85 }}>
+            <p className="pg-emi-caption pg-emi-notice">
               {getFeeListNotice(pricing.currency)}
             </p>
           </div>
@@ -177,14 +185,14 @@ export default function ProgramDetail({ program, onApply }) {
                   <ul className="pg-highlights">
                     {fieldMeta.highlights.map((item) => (
                       <li key={item}>
-                        <span className="pg-check-ic" aria-hidden="true">
+                        <span className="sp-icon-box sp-icon-box--2xs pg-check-ic" aria-hidden="true">
                           <CheckIcon />
                         </span>
                         <span>{item}</span>
                       </li>
                     ))}
                     <li>
-                      <span className="pg-check-ic" aria-hidden="true">
+                      <span className="sp-icon-box sp-icon-box--2xs pg-check-ic" aria-hidden="true">
                         <CheckIcon />
                       </span>
                       <span>
@@ -194,6 +202,15 @@ export default function ProgramDetail({ program, onApply }) {
                       </span>
                     </li>
                   </ul>
+                </div>
+                <div className="pg-elig-card">
+                  <span className="sp-icon-box sp-icon-box--sm pg-elig-ic" aria-hidden="true">
+                    <GradCapIcon />
+                  </span>
+                  <div className="pg-detail-block">
+                    <h3>Eligibility</h3>
+                    <p>{fieldMeta.eligibility}</p>
+                  </div>
                 </div>
               </div>
             )}
@@ -225,6 +242,15 @@ export default function ProgramDetail({ program, onApply }) {
                 <div className="pg-detail-block">
                   <h3>Eligibility</h3>
                   <p>{fieldMeta.eligibility}</p>
+                </div>
+                <div className="pg-elig-card">
+                  <span className="sp-icon-box sp-icon-box--sm pg-elig-ic" aria-hidden="true">
+                    <GradCapIcon />
+                  </span>
+                  <div className="pg-detail-block">
+                    <h3>Eligibility</h3>
+                    <p>{fieldMeta.eligibility}</p>
+                  </div>
                 </div>
               </div>
             )}

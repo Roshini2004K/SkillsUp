@@ -157,7 +157,6 @@ export function createSeedDatabase() {
         role: 'student',
         fullName: 'Priya Sharma',
         email: 'priya.sharma@student.skillspath.edu',
-        password: 'Student@123',
         countryCode: 'IN',
         phone: '+91 98765 43210',
         city: 'Bengaluru',
@@ -173,7 +172,6 @@ export function createSeedDatabase() {
         role: 'student',
         fullName: 'Oliver Bennett',
         email: 'oliver.bennett@student.skillspath.edu',
-        password: 'Student@123',
         countryCode: 'GB',
         phone: '+44 7700 900123',
         city: 'Manchester',
@@ -737,6 +735,13 @@ export function readPlatformDb() {
       const seeded = createSeedDatabase();
       window.localStorage.setItem(PLATFORM_DB_KEY, JSON.stringify(seeded));
       return seeded;
+    }
+    const existingCourses = Array.isArray(parsed.courses) ? parsed.courses : [];
+    const existingSlugs = new Set(existingCourses.map((c) => c.slug));
+    const missingCourses = PROGRAMS.filter((p) => !existingSlugs.has(p.slug)).map((p) => ({ ...p }));
+    if (missingCourses.length > 0) {
+      parsed.courses = [...existingCourses, ...missingCourses];
+      window.localStorage.setItem(PLATFORM_DB_KEY, JSON.stringify(parsed));
     }
     return parsed;
   } catch {

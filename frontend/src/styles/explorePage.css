@@ -1,0 +1,1373 @@
+/* ==========================================================================
+   Explore Page (/program) — Scoped Styles (.sp-exp-*)
+   ========================================================================== */
+
+.sp-exp-page {
+  --exp-navy: #24105C;
+  --exp-orange: #B84D08;
+  --exp-purple: #6D4CD2;
+  --exp-amber: #E8741C;
+  --exp-teal: #0D8A7C;
+  --exp-body: #565170;
+  --exp-ink: #1B103B;
+  --exp-bg: #FFFFFF;
+  --exp-tinted: #F7F5FC;
+  --exp-cream: #FDF7F2;
+  --exp-border: #E4DFF2;
+  --exp-card-radius: 18px;
+  --exp-btn-radius: 12px;
+  --exp-shadow-sm: 0 6px 18px -8px rgba(36, 16, 92, 0.12);
+  --exp-shadow-md: 0 18px 40px -16px rgba(36, 16, 92, 0.18);
+
+  background: var(--exp-bg);
+  color: var(--exp-body);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.sp-exp-page *,
+.sp-exp-page *::before,
+.sp-exp-page *::after {
+  box-sizing: border-box;
+}
+
+.sp-exp-page :focus-visible {
+  outline: 3px solid var(--exp-amber);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.sp-exp-main {
+  padding-top: 68px;
+}
+
+.sp-exp-container {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Staggered Scroll Reveal ---------- */
+.sp-exp-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger, 0) * 65ms),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger, 0) * 65ms);
+}
+
+.sp-exp-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Cursor-following Spotlight & Border Highlight ---------- */
+.sp-exp-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+}
+
+.sp-exp-spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    280px circle at var(--mouse-x) var(--mouse-y),
+    rgba(109, 76, 210, 0.11),
+    transparent 70%
+  );
+  z-index: 0;
+}
+
+.sp-exp-spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.sp-exp-spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Buttons ---------- */
+.sp-exp-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: var(--exp-btn-radius);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.sp-exp-btn:hover {
+  transform: translateY(-2px);
+}
+
+.sp-exp-btn:active {
+  transform: translateY(0);
+}
+
+.sp-exp-btn--orange {
+  background: var(--exp-orange);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px -10px rgba(184, 77, 8, 0.55);
+}
+
+.sp-exp-btn--orange:hover {
+  background: #A04206;
+  box-shadow: 0 14px 28px -10px rgba(184, 77, 8, 0.68);
+}
+
+/* Shine sweep on orange buttons */
+.sp-exp-btn--shine::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -75%;
+  width: 50%;
+  height: 140%;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.sp-exp-btn--shine:hover::after {
+  left: 135%;
+}
+
+.sp-exp-btn--secondary {
+  background: #FFFFFF;
+  color: var(--exp-navy);
+  border-color: var(--exp-border);
+  box-shadow: var(--exp-shadow-sm);
+}
+
+.sp-exp-btn--secondary:hover {
+  border-color: var(--exp-purple);
+  box-shadow: var(--exp-shadow-md);
+}
+
+.sp-exp-btn--ghost-light {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.sp-exp-btn--ghost-light:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #FFFFFF;
+}
+
+/* ---------- Eyebrow & Section Headers ---------- */
+.sp-exp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(109, 76, 210, 0.09);
+  color: var(--exp-purple);
+  border: 1px solid rgba(109, 76, 210, 0.22);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.sp-exp-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--exp-amber);
+}
+
+.sp-exp-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.sp-exp-sec-head-copy {
+  max-width: 680px;
+}
+
+.sp-exp-sec-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--exp-navy);
+}
+
+.sp-exp-sec-sub {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--exp-body);
+}
+
+.sp-exp-sec-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sp-exp-section {
+  padding: 72px 0;
+}
+
+.sp-exp-section--tinted {
+  background: var(--exp-tinted);
+  border-block: 1px solid var(--exp-border);
+}
+
+.sp-exp-section--cream {
+  background: var(--exp-cream);
+  border-block: 1px solid #F1E1D2;
+}
+
+.sp-exp-section--dark {
+  background: var(--exp-navy);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.sp-exp-section--dark .sp-exp-eyebrow {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.sp-exp-section--dark .sp-exp-sec-title {
+  color: #FFFFFF;
+}
+
+.sp-exp-section--dark .sp-exp-sec-sub {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.sp-exp-section--closing {
+  padding-top: 24px;
+  padding-bottom: 80px;
+}
+
+/* ---------- 1. HERO ---------- */
+.sp-exp-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 0 68px;
+  background: linear-gradient(180deg, #FBF9FE 0%, #FFFFFF 100%);
+  border-bottom: 1px solid var(--exp-border);
+}
+
+@keyframes spExpGlowDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+.sp-exp-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(64px);
+  pointer-events: none;
+  z-index: 0;
+  animation: spExpGlowDrift 14s ease-in-out infinite;
+}
+
+.sp-exp-glow--1 {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  right: -80px;
+  background: rgba(109, 76, 210, 0.14);
+}
+
+.sp-exp-glow--2 {
+  width: 340px;
+  height: 340px;
+  bottom: -100px;
+  left: -80px;
+  background: rgba(232, 116, 28, 0.12);
+  animation-delay: -6s;
+}
+
+.sp-exp-hero .sp-exp-container {
+  position: relative;
+  z-index: 1;
+}
+
+.sp-exp-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.sp-exp-hero-title {
+  margin: 0 0 18px;
+  font-size: clamp(2rem, 4.1vw, 3.125rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--exp-navy);
+}
+
+.sp-exp-hero-subtitle {
+  margin: 0 0 28px;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--exp-body);
+  max-width: 56ch;
+}
+
+.sp-exp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Orbit Graphic */
+@keyframes spExpOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spExpOrbitSpinRev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes spExpTagFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.sp-exp-orbit-wrap {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sp-exp-orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(109, 76, 210, 0.28);
+}
+
+.sp-exp-orbit-ring--outer {
+  inset: 8px;
+  animation: spExpOrbitSpin 32s linear infinite;
+}
+
+.sp-exp-orbit-ring--outer::after {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--exp-amber);
+  box-shadow: 0 0 12px rgba(232, 116, 28, 0.6);
+}
+
+.sp-exp-orbit-ring--inner {
+  inset: 58px;
+  border-color: rgba(13, 138, 124, 0.3);
+  animation: spExpOrbitSpinRev 22s linear infinite;
+}
+
+.sp-exp-orbit-ring--inner::after {
+  content: '';
+  position: absolute;
+  bottom: 14px;
+  right: 20px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--exp-teal);
+}
+
+.sp-exp-orbit-core {
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--exp-navy), var(--exp-purple));
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 18px 36px -12px rgba(36, 16, 92, 0.45);
+  z-index: 2;
+}
+
+.sp-exp-orbit-core-num {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.sp-exp-orbit-core-lbl {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+.sp-exp-orbit-tag {
+  position: absolute;
+  z-index: 3;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--exp-navy);
+  border: 1px solid var(--exp-border);
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: var(--exp-shadow-sm);
+  white-space: nowrap;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: spExpTagFloat 4.5s ease-in-out infinite;
+}
+
+.sp-exp-orbit-tag--1 { top: 8px; left: 8px; animation-delay: 0s; }
+.sp-exp-orbit-tag--2 { top: 26px; right: 0; animation-delay: -1.1s; }
+.sp-exp-orbit-tag--3 { bottom: 26px; left: 0; animation-delay: -2.2s; }
+.sp-exp-orbit-tag--4 { bottom: 8px; right: 12px; animation-delay: -3.3s; }
+
+/* Four Hero Stat Cards */
+.sp-exp-stats-row {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sp-exp-stat-card {
+  background: #FFFFFF;
+  border: 1px solid var(--exp-border);
+  border-radius: var(--exp-card-radius);
+  padding: 20px 22px;
+  box-shadow: var(--exp-shadow-sm);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sp-exp-stat-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--exp-purple);
+  box-shadow: var(--exp-shadow-md);
+}
+
+.sp-exp-stat-val {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--exp-navy);
+  margin-bottom: 4px;
+}
+
+.sp-exp-stat-lbl {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--exp-body);
+}
+
+/* ---------- Loading / Error / Empty States ---------- */
+.sp-exp-state-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px;
+  border-radius: var(--exp-card-radius);
+  background: var(--exp-tinted);
+  border: 1px solid var(--exp-border);
+}
+
+.sp-exp-state-box--error {
+  background: #FFF5F2;
+  border-color: #F4C7B8;
+}
+
+.sp-exp-state-title {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--exp-navy);
+}
+
+.sp-exp-state-desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--exp-body);
+}
+
+@keyframes spExpSpin {
+  to { transform: rotate(360deg); }
+}
+
+.sp-exp-spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--exp-border);
+  border-top-color: var(--exp-purple);
+  animation: spExpSpin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+.sp-exp-empty-state {
+  text-align: center;
+  padding: 40px 24px;
+  border-radius: var(--exp-card-radius);
+  background: var(--exp-tinted);
+  border: 1px dashed var(--exp-border);
+}
+
+.sp-exp-empty-state p {
+  margin: 0 0 16px;
+  color: var(--exp-body);
+}
+
+/* ---------- 2. DISCIPLINE CARDS WITH COLOURED TOP BORDERS ---------- */
+.sp-exp-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sp-exp-field-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px 24px;
+  background: #FFFFFF;
+  border: 1px solid var(--exp-border);
+  border-top: 4px solid var(--card-accent, var(--exp-purple));
+  border-radius: var(--exp-card-radius);
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--exp-shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.sp-exp-field-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--exp-shadow-md);
+  border-color: var(--card-accent, var(--exp-purple));
+}
+
+.sp-exp-field-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sp-exp-field-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--exp-navy);
+}
+
+.sp-exp-level-count {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--exp-tinted);
+  color: var(--exp-navy);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.sp-exp-field-meta {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--exp-body);
+}
+
+.sp-exp-field-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--exp-border);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--exp-body);
+}
+
+.sp-exp-field-cta {
+  color: var(--exp-purple);
+}
+
+/* ---------- 3. FOUR QUALIFICATION LEVEL CARDS WITH PROGRESS BARS ---------- */
+.sp-exp-levels-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sp-exp-level-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px;
+  background: #FFFFFF;
+  border: 1px solid var(--exp-border);
+  border-radius: var(--exp-card-radius);
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--exp-shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.sp-exp-level-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--exp-shadow-md);
+  border-color: var(--card-accent, var(--exp-purple));
+}
+
+.sp-exp-level-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sp-exp-level-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--exp-navy);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.sp-exp-level-title {
+  margin: 0 0 6px;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--exp-navy);
+}
+
+.sp-exp-level-included {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--exp-purple);
+}
+
+.sp-exp-level-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--exp-body);
+}
+
+.sp-exp-level-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sp-exp-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--exp-body);
+}
+
+.sp-exp-level-bar-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--exp-tinted);
+  overflow: hidden;
+}
+
+.sp-exp-level-bar-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--card-accent, var(--exp-purple)), var(--exp-amber));
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sp-exp-level-bar-fill.is-filled {
+  width: var(--bar-width, 0%);
+}
+
+.sp-exp-level-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--exp-border);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--exp-navy);
+}
+
+/* ---------- 4. PROGRAMME FINDER ---------- */
+.sp-exp-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  background: var(--exp-tinted);
+  border: 1px solid var(--exp-border);
+  border-radius: var(--exp-card-radius);
+}
+
+.sp-exp-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sp-exp-filter-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--exp-navy);
+}
+
+.sp-exp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sp-exp-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--exp-border);
+  background: #FFFFFF;
+  color: var(--exp-navy);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.sp-exp-pill:hover {
+  border-color: var(--exp-purple);
+  transform: translateY(-1px);
+}
+
+.sp-exp-pill.is-active {
+  background: var(--exp-navy);
+  color: #FFFFFF;
+  border-color: var(--exp-navy);
+}
+
+.sp-exp-currency-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--exp-navy);
+}
+
+.sp-exp-select {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--exp-border);
+  background: #FFFFFF;
+  color: var(--exp-navy);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  max-width: 240px;
+}
+
+.sp-exp-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  perspective: 1100px;
+}
+
+.sp-exp-course-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #FFFFFF;
+  border: 1px solid var(--exp-border);
+  border-radius: var(--exp-card-radius);
+  box-shadow: var(--exp-shadow-sm);
+  cursor: pointer;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sp-exp-course-card:hover {
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-6px);
+    box-shadow: var(--exp-shadow-md);
+    border-color: var(--exp-purple);
+  }
+}
+
+.sp-exp-course-band {
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--exp-navy), var(--exp-purple));
+  transition: height 0.22s ease, background 0.22s ease;
+}
+
+.sp-exp-course-card:hover .sp-exp-course-band {
+  height: 9px;
+  background: linear-gradient(90deg, var(--exp-orange), var(--exp-amber), var(--exp-teal));
+}
+
+.sp-exp-course-body {
+  padding: 20px 22px 14px;
+  flex: 1;
+}
+
+.sp-exp-course-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.sp-exp-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(109, 76, 210, 0.1);
+  color: var(--exp-purple);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.sp-exp-badge--outline {
+  background: transparent;
+  border: 1px solid var(--exp-border);
+  color: var(--exp-body);
+}
+
+.sp-exp-course-title {
+  margin: 0 0 6px;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--exp-navy);
+}
+
+.sp-exp-course-inst {
+  margin: 0 0 8px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--exp-teal);
+}
+
+.sp-exp-course-tagline {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--exp-body);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sp-exp-course-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px 20px;
+  border-top: 1px solid var(--exp-border);
+}
+
+.sp-exp-course-price {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  color: var(--exp-navy);
+}
+
+.sp-exp-course-dur {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--exp-body);
+}
+
+.sp-exp-course-link {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--exp-orange);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sp-exp-course-link:hover {
+  text-decoration: underline;
+}
+
+.sp-exp-center-action {
+  margin-top: 24px;
+  text-align: center;
+}
+
+/* ---------- 5. CURRICULUM BANNER ---------- */
+.sp-exp-curriculum-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px 36px;
+  background: #FFFFFF;
+  border: 1px solid #F1E1D2;
+  border-left: 5px solid var(--exp-amber);
+  border-radius: var(--exp-card-radius);
+  box-shadow: var(--exp-shadow-sm);
+}
+
+/* ---------- 6. TUITION TABLE ---------- */
+.sp-exp-tuition-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.sp-exp-tuition-selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sp-exp-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--exp-border);
+  border-radius: var(--exp-card-radius);
+  background: #FFFFFF;
+  box-shadow: var(--exp-shadow-sm);
+}
+
+.sp-exp-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.sp-exp-table th {
+  padding: 14px 16px;
+  background: var(--exp-tinted);
+  color: var(--exp-navy);
+  font-weight: 800;
+  border-bottom: 1px solid var(--exp-border);
+  white-space: nowrap;
+}
+
+.sp-exp-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--exp-border);
+  color: var(--exp-body);
+}
+
+.sp-exp-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sp-exp-table tbody tr:hover {
+  background: #FAF8FE;
+}
+
+.sp-exp-table-prog {
+  font-weight: 700;
+  color: var(--exp-navy);
+}
+
+.sp-exp-table-fee {
+  font-weight: 800;
+  color: var(--exp-navy);
+  white-space: nowrap;
+}
+
+.sp-exp-fee-missing {
+  font-weight: 700;
+  color: var(--exp-body);
+  opacity: 0.8;
+}
+
+.sp-exp-tuition-note {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.875rem;
+  color: var(--exp-body);
+}
+
+/* ---------- 7. SEVEN-STEP ADMISSION JOURNEY ---------- */
+.sp-exp-journey-wrap {
+  position: relative;
+}
+
+.sp-exp-journey-line {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .sp-exp-journey-line {
+    display: block;
+    position: absolute;
+    top: 38px;
+    left: 4%;
+    right: 4%;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--exp-purple), var(--exp-amber), var(--exp-teal));
+    opacity: 0.7;
+    z-index: 0;
+  }
+}
+
+.sp-exp-journey-grid {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sp-exp-journey-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px;
+  border-radius: var(--exp-card-radius);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.sp-exp-journey-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232, 116, 28, 0.65);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sp-exp-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--exp-purple);
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+  transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sp-exp-journey-card:hover .sp-exp-step-num {
+  transform: scale(1.1);
+  background: var(--exp-amber);
+  box-shadow: 0 0 0 5px rgba(232, 116, 28, 0.24);
+}
+
+.sp-exp-journey-title {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.sp-exp-journey-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.sp-exp-journey-link {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #FFB37B;
+  text-decoration: none;
+}
+
+.sp-exp-journey-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 8. THREE INFORMATION CARDS ---------- */
+.sp-exp-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.sp-exp-trust-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  background: #FFFFFF;
+  border: 1px solid var(--exp-border);
+  border-radius: var(--exp-card-radius);
+  box-shadow: var(--exp-shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.sp-exp-trust-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--exp-shadow-md);
+  border-color: var(--exp-teal);
+}
+
+.sp-exp-trust-title {
+  margin: 0 0 8px;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--exp-navy);
+}
+
+.sp-exp-trust-desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--exp-body);
+}
+
+.sp-exp-step-link {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--exp-purple);
+  text-decoration: none;
+}
+
+.sp-exp-step-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 9. CLOSING NAVY CTA BANNER ---------- */
+.sp-exp-cta-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 40px 42px;
+  border-radius: var(--exp-card-radius);
+  background: linear-gradient(135deg, var(--exp-navy) 0%, #371B84 100%);
+  color: #FFFFFF;
+  box-shadow: 0 24px 48px -20px rgba(36, 16, 92, 0.55);
+}
+
+.sp-exp-cta-glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  right: -60px;
+  top: -80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 116, 28, 0.28), transparent 70%);
+  pointer-events: none;
+}
+
+.sp-exp-cta-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+}
+
+.sp-exp-cta-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FFB37B;
+  margin-bottom: 8px;
+}
+
+.sp-exp-cta-banner h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: 800;
+  line-height: 1.18;
+  color: #FFFFFF;
+}
+
+.sp-exp-cta-banner p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* ---------- Responsive Breakpoints (1440px, 768px, 360px) ---------- */
+@media (max-width: 1023px) {
+  .sp-exp-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .sp-exp-stats-row,
+  .sp-exp-levels-grid,
+  .sp-exp-journey-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sp-exp-fields-grid,
+  .sp-exp-courses-grid,
+  .sp-exp-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Hide orbit graphic below 700px */
+@media (max-width: 699px) {
+  .sp-exp-orbit-wrap {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .sp-exp-container {
+    padding: 0 16px;
+  }
+
+  .sp-exp-section {
+    padding: 48px 0;
+  }
+
+  .sp-exp-hero {
+    padding: 36px 0 44px;
+  }
+
+  .sp-exp-stats-row,
+  .sp-exp-fields-grid,
+  .sp-exp-levels-grid,
+  .sp-exp-courses-grid,
+  .sp-exp-journey-grid,
+  .sp-exp-trust-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-exp-curriculum-card,
+  .sp-exp-cta-banner {
+    padding: 24px 20px;
+  }
+
+  .sp-exp-select {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sp-exp-reveal,
+  .sp-exp-glow,
+  .sp-exp-orbit-ring--outer,
+  .sp-exp-orbit-ring--inner,
+  .sp-exp-orbit-tag,
+  .sp-exp-spinner {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .sp-exp-btn,
+  .sp-exp-btn--shine::after,
+  .sp-exp-stat-card,
+  .sp-exp-field-card,
+  .sp-exp-level-card,
+  .sp-exp-level-bar-fill,
+  .sp-exp-course-card,
+  .sp-exp-course-band,
+  .sp-exp-journey-card,
+  .sp-exp-step-num,
+  .sp-exp-trust-card {
+    transition: none !important;
+  }
+
+  .sp-exp-level-bar-fill {
+    width: var(--bar-width, 0%) !important;
+  }
+}

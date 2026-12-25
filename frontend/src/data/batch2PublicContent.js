@@ -1,33 +1,59 @@
-import { FIELD_META, PROGRAM_UNIVERSITIES, PROGRAMS } from './programs';
+import { FIELD_META } from './programs';
 
 /* ==================== 1. UNIVERSITIES & PARTNERS (/universities) ==================== */
-export const UNIVERSITIES_LIST = PROGRAM_UNIVERSITIES.map((name) => {
-  const courses = PROGRAMS.filter((p) => p.university === name);
-  const fields = [...new Set(courses.map((c) => c.field))];
-  const levels = [...new Set(courses.map((c) => c.level))];
-  const hasHybrid = courses.some((c) => c.hybrid);
-  const minMonths = Math.min(...courses.map((c) => c.months));
-  const maxMonths = Math.max(...courses.map((c) => c.months));
+export function buildUniversitiesList(courses = []) {
+  const byUniversity = new Map();
+  for (const course of courses) {
+    const name = course.university || 'Partner Institution';
+    if (!byUniversity.has(name)) {
+      byUniversity.set(name, []);
+    }
+    byUniversity.get(name).push(course);
+  }
 
-  return {
-    id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-    name,
-    monogram: name.trim().charAt(0).toUpperCase(),
-    courses,
-    courseCount: courses.length,
-    fields,
-    levels,
-    deliveryMode: hasHybrid ? 'Online & Optional Hybrid' : '100% Online',
-    hasHybrid,
-    durationLabel: minMonths === maxMonths ? `${minMonths} months` : `${minMonths}–${maxMonths} months`,
-    statusBadge: 'Awaiting Confirmation · Sample Preview',
-    catalogStatus: 'Verified Catalog Record',
-    accreditationStatus: 'Awaiting Institutional Confirmation',
-    overview: `Offers ${courses.length} postgraduate ${
-      courses.length === 1 ? 'programme' : 'programmes'
-    } in ${fields.join(' and ')} within our sample catalog. Official statutory approvals, recognition IDs and physical campus details are awaiting confirmation rather than claimed.`,
-  };
-});
+  return Array.from(byUniversity.entries())
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([name, uniCourses]) => {
+      const fields = [...new Set(uniCourses.map((c) => c.field).filter(Boolean))];
+      const levels = [...new Set(uniCourses.map((c) => c.level).filter(Boolean))];
+      const hasHybrid = uniCourses.some((c) => Boolean(c.hybrid));
+      const monthsList = uniCourses.map((c) => Number(c.months) || 0).filter((m) => m > 0);
+      const minMonths = monthsList.length ? Math.min(...monthsList) : 12;
+      const maxMonths = monthsList.length ? Math.max(...monthsList) : 24;
+
+      return {
+        id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        name,
+        monogram: name.trim().charAt(0).toUpperCase(),
+        courses: uniCourses,
+        courseCount: uniCourses.length,
+        fields,
+        levels,
+        deliveryMode: hasHybrid ? 'Online & Optional Hybrid' : '100% Online',
+        hasHybrid,
+        durationLabel:
+          minMonths === maxMonths ? `${minMonths} months` : `${minMonths}–${maxMonths} months`,
+        statusBadge: 'Awaiting Confirmation · Sample Preview',
+        catalogStatus: 'Verified Catalog Record',
+        accreditationStatus: 'Awaiting Institutional Confirmation',
+        overview: `Offers ${uniCourses.length} postgraduate ${
+          uniCourses.length === 1 ? 'programme' : 'programmes'
+        } in ${fields.join(' and ')} within our published catalog. Official statutory approvals, recognition IDs and physical campus details are awaiting confirmation rather than claimed.`,
+      };
+    });
+}
+
+export function buildCareerPathways(courses = []) {
+  return Object.entries(FIELD_META)
+    .map(([field, meta]) => ({
+      field,
+      whoFor: meta.whoFor,
+      roles: meta.jobs,
+      skills: meta.learn,
+      courses: courses.filter((p) => p.field === field),
+    }))
+    .filter((pathway) => pathway.courses.length > 0);
+}
 
 export const UNIVERSITIES_CONTENT = {
   eyebrow: 'Academic Partners',
@@ -117,7 +143,7 @@ export const UNIVERSITIES_CONTENT = {
 export const SCHOLARSHIPS_CONTENT = {
   eyebrow: 'Financial Support Overview',
   title: 'Scholarships, fee grants & monthly payment plans',
-  lead: 'Understand the types of financial assistance and instalment options planned across SkillsUp MBA and Postgraduate Diploma programmes, along with what still requires institutional confirmation.',
+  lead: 'Understand the types of financial assistance and instalment options planned across SkillsPath programmes, along with what still requires institutional confirmation.',
   notice:
     'Important Notice: Fee footnote references (such as up to 15% merit or women-in-leadership grants) are sample placeholders only. Scholarship availability, exact award percentages, deadlines and eligibility rules are NOT yet guaranteed and remain subject to institutional confirmation.',
   categories: [
@@ -244,7 +270,7 @@ export const SCHOLARSHIPS_CONTENT = {
     {
       question: 'Can I preview monthly 0% EMI amounts right now?',
       answer:
-        'Yes. Open our Fees & Country Pricing page to preview monthly instalment estimates across all 10 programmes and 9 supported markets.',
+        'Yes. Open our Fees & Country Pricing page to preview monthly instalment estimates across all published programmes and 9 supported markets.',
     },
     {
       question: 'When should I ask about financial aid?',
@@ -258,9 +284,9 @@ export const SCHOLARSHIPS_CONTENT = {
 export const CAREERS_CONTENT = {
   eyebrow: 'Career Development & Readiness',
   title: 'Practical career support built alongside your study',
-  lead: 'SkillsUp focuses on equipping working professionals and graduates with demonstrable portfolios, structured case communication and career planning tools—without overstated promises.',
+  lead: 'SkillsPath focuses on equipping working professionals and graduates with demonstrable portfolios, structured case communication and career planning tools—without overstated promises.',
   honestyNotice:
-    'Transparency Guarantee: SkillsUp provides educational career preparation (clinics, portfolio guidance and interview practice). No job guarantee, minimum salary figure, placement percentage or external hiring-partner claim is made on this site.',
+    'Transparency Guarantee: SkillsPath provides educational career preparation (clinics, portfolio guidance and interview practice). No job guarantee, minimum salary figure, placement percentage or external hiring-partner claim is made on this site.',
   approachCards: [
     {
       title: 'Portfolio-first coursework',
@@ -324,16 +350,10 @@ export const CAREERS_CONTENT = {
     'Pre-capstone proposals reviewed against realistic operational constraints, risk governance and budget logic.',
     'Applied quantitative labs focused on evidence-backed decision analysis instead of purely abstract theory.',
   ],
-  pathways: Object.entries(FIELD_META).map(([field, meta]) => ({
-    field,
-    whoFor: meta.whoFor,
-    roles: meta.jobs,
-    skills: meta.learn,
-    courses: PROGRAMS.filter((p) => p.field === field),
-  })),
+  pathways: [],
   faqs: [
     {
-      question: 'Does SkillsUp guarantee job placements or minimum salary packages?',
+      question: 'Does SkillsPath guarantee job placements or minimum salary packages?',
       answer:
         'No. We intentionally avoid invented placement rates, guaranteed job claims or unverified salary figures. Our focus is academic mastery, applied portfolio evidence and interview readiness.',
     },
@@ -495,7 +515,7 @@ export const RESOURCES_CONTENT = {
 /* ==================== 5. CERTIFICATE VERIFICATION (/verify) ==================== */
 export const VERIFY_CONTENT = {
   eyebrow: 'Credential Registry',
-  title: 'Verify a SkillsUp certificate or degree',
+  title: 'Verify a SkillsPath certificate or degree',
   lead: 'Check credential format requirements and learn how employer and university verification works across partner programmes.',
   serviceNoticeTitle: 'Verification API Pending Backend Connection',
   serviceNoticeBody:

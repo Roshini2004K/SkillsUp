@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { Link } from 'react-router-dom';
 import AnimatedButton from './AnimatedButton';
 
 const SAMPLE_NAME = 'Priya Sharma';
@@ -90,7 +91,7 @@ function RegisterScreen({ revealed }) {
       </div>
 
       <div className="adm-hybrid-strip">
-        <span className="adm-hybrid-tag">HYBRID</span>
+        <span className="adm-hybrid-tag">100% ONLINE</span>
         <span className="adm-hybrid-note">Online + campus sessions</span>
       </div>
 
@@ -177,13 +178,13 @@ function PaymentScreen({ revealed }) {
           </span>
           <div className="adm-plan-copy">
             <strong>Pay in instalments</strong>
-            <span>Monthly 0% EMI · clear schedule</span>
+            <span>Instalment schedule · subject to eligibility</span>
           </div>
           <span className="adm-plan-pill">Popular</span>
         </div>
       </div>
 
-      <AnimatedButton variant="black" className="adm-mock-cta" href="#fees">
+      <AnimatedButton variant="black" className="adm-mock-cta" href="/fees">
         Continue to payment
       </AnimatedButton>
     </div>
@@ -211,9 +212,9 @@ function WelcomeScreen({ revealed }) {
             <strong>Live online class</strong>
             <span>LearnSpace · Tonight, 7:00 PM</span>
           </div>
-          <a href="#learning" className="adm-session-btn is-join">
+          <Link to="/student/courses" className="adm-session-btn is-join">
             Join
-          </a>
+          </Link>
         </div>
 
         <div className="adm-session-row">
@@ -221,9 +222,9 @@ function WelcomeScreen({ revealed }) {
             <strong>Campus orientation</strong>
             <span>Partner centre · Weekend session</span>
           </div>
-          <a href="#admissions" className="adm-session-btn is-view">
+          <Link to="/admissions" className="adm-session-btn is-view">
             View
-          </a>
+          </Link>
         </div>
       </div>
     </div>

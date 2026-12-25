@@ -16,9 +16,7 @@ const DegreePage = lazy(() => import('./pages/DegreePage'));
 const ProgramPage = lazy(() => import('./pages/ProgramPage'));
 
 // Code-split additional public, auth, Learner Portal, and Smart Campus routes (Phase 1)
-const AdmissionsPublicPage = lazy(() =>
-  import('./pages/public/PublicPages').then((m) => ({ default: m.AdmissionsPublicPage }))
-);
+const AdmissionsPublicPage = lazy(() => import('./pages/AdmissionsPage'));
 const EligibilityPublicPage = lazy(() =>
   import('./pages/public/PublicPages').then((m) => ({ default: m.EligibilityPublicPage }))
 );
@@ -65,12 +63,18 @@ const RegisterPage = lazy(() =>
 const ForgotPasswordPage = lazy(() =>
   import('./pages/auth/AuthPages').then((m) => ({ default: m.ForgotPasswordPage }))
 );
+const InstitutionInvitePage = lazy(() =>
+  import('./pages/auth/AuthPages').then((m) => ({ default: m.InstitutionInvitePage }))
+);
 
 const StudentDashboardPage = lazy(() =>
   import('./pages/student/StudentPortalPages').then((m) => ({ default: m.StudentDashboardPage }))
 );
 const StudentProfilePage = lazy(() =>
   import('./pages/student/StudentPortalPages').then((m) => ({ default: m.StudentProfilePage }))
+);
+const SavedProgrammesPage = lazy(() =>
+  import('./pages/student/StudentPortalPages').then((m) => ({ default: m.SavedProgrammesPage }))
 );
 const AdmissionApplicationPage = lazy(() =>
   import('./pages/student/StudentPortalPages').then((m) => ({ default: m.AdmissionApplicationPage }))
@@ -81,8 +85,23 @@ const ApplicationTrackingPage = lazy(() =>
 const StudentPaymentsPage = lazy(() =>
   import('./pages/student/StudentPortalPages').then((m) => ({ default: m.StudentPaymentsPage }))
 );
+const StudentReceiptsPage = lazy(() =>
+  import('./pages/student/StudentPortalPages').then((m) => ({ default: m.StudentReceiptsPage }))
+);
 const StudentEnrollmentsPage = lazy(() =>
   import('./pages/student/StudentPortalPages').then((m) => ({ default: m.StudentEnrollmentsPage }))
+);
+const StudentCoursesPage = lazy(() =>
+  import('./pages/student/StudentPortalPages').then((m) => ({ default: m.StudentCoursesPage }))
+);
+const StudentLearningOverviewPage = lazy(() =>
+  import('./pages/student/StudentPortalPages').then((m) => ({ default: m.StudentLearningOverviewPage }))
+);
+const StudentAccountSettingsPage = lazy(() =>
+  import('./pages/student/StudentPortalPages').then((m) => ({ default: m.StudentAccountSettingsPage }))
+);
+const NotificationsPage = lazy(() =>
+  import('./pages/student/StudentPortalPages').then((m) => ({ default: m.NotificationsPage }))
 );
 
 const SmartCampusDashboardPage = lazy(() =>
@@ -90,6 +109,18 @@ const SmartCampusDashboardPage = lazy(() =>
 );
 const CourseClassroomPage = lazy(() =>
   import('./pages/campus/SmartCampusPages').then((m) => ({ default: m.CourseClassroomPage }))
+);
+const AdminLoginPage = lazy(() =>
+  import('./pages/admin/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage }))
+);
+const AdminPortalPage = lazy(() =>
+  import('./pages/admin/AdminPortalPage').then((m) => ({ default: m.AdminPortalPage }))
+);
+const UniversityProfilePage = lazy(() =>
+  import('./pages/admin/UniversityProfilePage').then((m) => ({ default: m.UniversityProfilePage }))
+);
+const InstitutionPortalPage = lazy(() =>
+  import('./pages/institution/InstitutionPortalPage').then((m) => ({ default: m.InstitutionPortalPage }))
 );
 
 function upsertMeta(attrName, attrValue, content) {
@@ -114,15 +145,15 @@ function upsertCanonical(href) {
 
 const SEO_ROUTE_MAP = {
   '/': {
-    title: 'SkillsPath University – Online MBA & Postgraduate Diplomas',
+    title: 'SkillsPath – 100% Online University Programmes',
     description:
-      'Explore flexible online and hybrid MBA programmes and Postgraduate Diplomas from partner institutions on SkillsPath.',
+      'Discover 100% online university programmes across academic disciplines and qualification levels, from undergraduate degrees and diplomas to postgraduate programmes and certificates.',
     canonical: '/',
   },
   '/courses': {
     title: 'Courses · SkillsPath University',
     description:
-      'Browse and compare all 10 MBA and Postgraduate Diploma tracks across Management, Finance, Analytics & AI, Marketing, and Technology.',
+      'Browse and compare published online university programmes across qualification levels and academic disciplines.',
     canonical: '/courses',
   },
   '/programs': {
@@ -162,15 +193,15 @@ const SEO_ROUTE_MAP = {
     canonical: '/fees',
   },
   '/faq': {
-    title: 'Frequently Asked Questions · SkillsPath University',
+    title: 'Frequently Asked Questions · SkillsPath',
     description:
-      'Answers covering SkillsPath programmes, eligibility, admissions, fees, scholarships, learning formats and certificate verification.',
+      'Answers covering SkillsPath 100% online programmes, partner institutions, eligibility, applications, fees, payments, admissions, My Learning, and support.',
     canonical: '/faq',
   },
   '/stories': {
-    title: 'Student Stories (Sample Preview) · SkillsPath University',
+    title: 'Learner Experience & Alumni · SkillsPath',
     description:
-      'Sample graduate and cohort perspectives illustrating flexible study alongside full-time work.',
+      'Explore the SkillsPath 100% online learning experience, guided admissions journey, verified academic progress, and our commitment to authentic graduate stories.',
     canonical: '/stories',
   },
   '/faculty-info': {
@@ -222,15 +253,15 @@ const SEO_ROUTE_MAP = {
     canonical: '/degree',
   },
   '/program': {
-    title: 'Program Overview · SkillsPath University',
+    title: 'Explore Programmes · SkillsPath',
     description:
-      'Review two-year MBA progression, sample faculty, achievements and tuition table overview.',
+      'Explore 100% online qualification levels, academic streams, guided admissions, and transparent country-based tuition on SkillsPath.',
     canonical: '/program',
   },
   '/program-overview': {
-    title: 'Program Overview · SkillsPath University',
+    title: 'Explore Programmes · SkillsPath',
     description:
-      'Review two-year MBA progression, sample faculty, achievements and tuition table overview.',
+      'Explore 100% online qualification levels, academic streams, guided admissions, and transparent country-based tuition on SkillsPath.',
     canonical: '/program',
   },
   '/terms': {
@@ -298,6 +329,24 @@ function ScrollAndTitleManager() {
       meta = {
         title: 'Smart Campus · SkillsPath University',
         description: 'Digital learning workspace on SkillsPath.',
+        canonical: p,
+      };
+    } else if (!meta && p === '/admin/login') {
+      meta = {
+        title: 'Admin Sign In · SkillsPath Administration',
+        description: 'Restricted administrator login with two-factor authentication.',
+        canonical: '/admin/login',
+      };
+    } else if (!meta && p.startsWith('/admin')) {
+      meta = {
+        title: 'Admin Portal · SkillsPath Administration',
+        description: 'SkillsPath Super Admin and Admissions Operations Console.',
+        canonical: p,
+      };
+    } else if (!meta && p.startsWith('/institution')) {
+      meta = {
+        title: 'Institution Portal · SkillsPath Partner Workspace',
+        description: 'Restricted academic portal for partner university programme offerings and confirmed enrolments.',
         canonical: p,
       };
     } else if (!meta) {
@@ -400,7 +449,7 @@ function RoutedApp() {
       <ScrollAndTitleManager />
       <Suspense
         fallback={
-          <div style={{ padding: '110px 24px', textAlign: 'center', fontFamily: 'sans-serif' }}>
+          <div style={{ padding: '110px 24px', textAlign: 'center', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
             Loading page...
           </div>
         }
@@ -437,8 +486,9 @@ function RoutedApp() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/institution-invite" element={<InstitutionInvitePage />} />
 
-          {/* Student Portal & Admissions */}
+          {/* Integrated Account & Admissions Routes */}
           <Route
             path="/apply"
             element={
@@ -458,8 +508,24 @@ function RoutedApp() {
           <Route
             path="/student/profile"
             element={
-              <RequireRole allowedRoles={['student']}>
+              <RequireRole allowedRoles={['student', 'admin']}>
                 <StudentProfilePage />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/student/saved"
+            element={
+              <RequireRole allowedRoles={['student']}>
+                <SavedProgrammesPage />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/student/notifications"
+            element={
+              <RequireRole allowedRoles={['student', 'admin']}>
+                <NotificationsPage />
               </RequireRole>
             }
           />
@@ -473,6 +539,14 @@ function RoutedApp() {
           />
           <Route
             path="/student/applications"
+            element={
+              <RequireRole allowedRoles={['student']}>
+                <ApplicationTrackingPage />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/student/applications/:applicationId"
             element={
               <RequireRole allowedRoles={['student']}>
                 <ApplicationTrackingPage />
@@ -496,10 +570,42 @@ function RoutedApp() {
             }
           />
           <Route
+            path="/student/receipts"
+            element={
+              <RequireRole allowedRoles={['student']}>
+                <StudentReceiptsPage />
+              </RequireRole>
+            }
+          />
+          <Route
             path="/student/enrollments"
             element={
               <RequireRole allowedRoles={['student']}>
                 <StudentEnrollmentsPage />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/student/courses"
+            element={
+              <RequireRole allowedRoles={['student']}>
+                <StudentCoursesPage />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/student/learning/:courseSlug"
+            element={
+              <RequireRole allowedRoles={['student']}>
+                <StudentLearningOverviewPage />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/student/settings"
+            element={
+              <RequireRole allowedRoles={['student']}>
+                <StudentAccountSettingsPage />
               </RequireRole>
             }
           />
@@ -518,6 +624,33 @@ function RoutedApp() {
             element={
               <RequireRole allowedRoles={['student']}>
                 <CourseClassroomPage />
+              </RequireRole>
+            }
+          />
+
+          {/* Admin Operations Console */}
+          <Route path="/admin/login" element={<AdminLoginPage />} />
+          <Route
+            path="/admin"
+            element={
+              <RequireRole allowedRoles={['admin']}>
+                <AdminPortalPage />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/admin/universities/:universityId"
+            element={
+              <RequireRole allowedRoles={['admin']}>
+                <UniversityProfilePage />
+              </RequireRole>
+            }
+          />
+          <Route
+            path="/institution"
+            element={
+              <RequireRole allowedRoles={['institution_admin']}>
+                <InstitutionPortalPage />
               </RequireRole>
             }
           />

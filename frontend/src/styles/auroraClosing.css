@@ -20,7 +20,7 @@
   isolation: isolate;
   background: var(--au-bg);
   color: var(--au-ink);
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   padding: clamp(44px, 5vw, 56px) 0 0;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -189,7 +189,7 @@
 
 .au-root .au-h1 {
   margin: 0 0 18px;
-  font-family: 'Sora', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: clamp(38px, 5vw, 64px);
   line-height: 1.06;
@@ -211,7 +211,7 @@
 
 .au-root h2.au-h2 {
   margin: 0 0 16px;
-  font-family: 'Sora', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: clamp(32px, 3.9vw, 48px);
   line-height: 1.1;
@@ -359,7 +359,7 @@
 
 .au-root .au-feature-copy h3 {
   margin: 0 0 5px;
-  font-family: 'Sora', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: 17px;
   line-height: 1.25;
@@ -514,7 +514,7 @@
   position: relative;
   z-index: 1;
   margin: 0 0 14px;
-  font-family: 'Sora', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: clamp(24px, 2.6vw, 30px);
   line-height: 1.18;
@@ -682,7 +682,7 @@
   border: 1.5px solid rgba(75, 59, 255, 0.16);
   background: rgba(255, 255, 255, 0.92);
   color: var(--au-ink);
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 15px;
   font-weight: 500;
   line-height: 1.4;
@@ -737,7 +737,7 @@
   border-radius: 14px;
   background: linear-gradient(135deg, var(--au-violet) 0%, var(--au-blue) 100%);
   color: #ffffff;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
@@ -824,7 +824,7 @@
 
 .au-root footer.au-footer h3 {
   margin: 0 0 14px;
-  font-family: 'Sora', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
   font-size: 16px;
   color: var(--au-ink);

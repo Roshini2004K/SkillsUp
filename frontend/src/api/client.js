@@ -1,10 +1,33 @@
 import axios from 'axios';
 
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
+let memoryCsrfToken = '';
+
+function readCookieValue(name) {
+  if (typeof document === 'undefined' || !document.cookie) return '';
+  const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const match = document.cookie.match(new RegExp(`(?:^|;\\s*)${escaped}=([^;]*)`));
+  return match ? decodeURIComponent(match[1]) : '';
+}
+
+export function setCsrfToken(token) {
+  if (typeof token === 'string' && token.trim() !== '') {
+    memoryCsrfToken = token.trim();
+  }
+}
+
+export function clearCsrfToken() {
+  memoryCsrfToken = '';
+}
+
+export function getCsrfToken() {
+  return readCookieValue('skillsup_csrf') || memoryCsrfToken || '';
+}
 
 /**
  * Shared Axios client for SkillsUp PHP REST API endpoints.
- * Uses HttpOnly session cookies (withCredentials: true) and normalizes API errors.
+ * Uses HttpOnly session cookies (withCredentials: true), CSRF protection on mutations,
+ * and normalized API errors.
  */
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
@@ -14,6 +37,18 @@ export const apiClient = axios.create({
     'Content-Type': 'application/json',
     Accept: 'application/json',
   },
+});
+
+apiClient.interceptors.request.use((config) => {
+  const method = String(config?.method || 'get').toUpperCase();
+  if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
+    const token = getCsrfToken();
+    if (token) {
+      config.headers = config.headers || {};
+      config.headers['X-CSRF-Token'] = token;
+    }
+  }
+  return config;
 });
 
 export class ApiRequestError extends Error {
@@ -28,7 +63,14 @@ export class ApiRequestError extends Error {
 }
 
 apiClient.interceptors.response.use(
-  (response) => response.data,
+  (response) => {
+    const payload = response.data;
+    const maybeCsrf = payload?.data?.csrfToken;
+    if (typeof maybeCsrf === 'string' && maybeCsrf.trim() !== '') {
+      setCsrfToken(maybeCsrf);
+    }
+    return payload;
+  },
   (error) => {
     const response = error?.response;
     if (!response) {

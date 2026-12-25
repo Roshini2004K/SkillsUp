@@ -12,7 +12,22 @@ require_once $rootDir . '/middleware/auth.php';
 require_once $rootDir . '/models/ContactModel.php';
 
 applyCorsHeaders();
-requireMethod('POST');
+$method = requireMethod('GET', 'POST');
+
+if ($method === 'GET') {
+    try {
+        $pdo = getDbConnection();
+        $authUser = requireAuthUser($pdo);
+        $messages = ContactModel::listForUser($pdo, (int) $authUser['dbId']);
+        jsonSuccess('Support enquiries loaded successfully.', [
+            'enquiries' => $messages,
+        ]);
+    } catch (Throwable $e) {
+        error_log('[contact] Failed to load support enquiries.');
+        jsonError('Unable to load support enquiries right now.', 503);
+    }
+}
+
 enforceRateLimit('contact_post', 10, 300);
 
 $input = readJsonBody();

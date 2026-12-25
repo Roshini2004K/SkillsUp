@@ -1,18 +1,37 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import skillsPathLogo from '../../assets/brand/skillspath-logo.png';
+import { ArrowLeft, Bell, ExternalLink, LogOut, Menu, X } from 'lucide-react';
+import BrandLogo from '../BrandLogo';
+import ThemeToggle from './ThemeToggle';
+import Header from '../Header';
+import Footer from '../Footer';
+import StitchDashboardShell from '../student/StitchDashboardShell';
+import { useDashboardTheme } from '../../hooks/useDashboardTheme';
 import { usePlatform } from '../../context/PlatformContext';
-import { authService, notificationsService } from '../../services/domainServices';
-import { resetPlatformDb } from '../../services/platformStore';
+import { fetchNotificationsApi } from '../../api/backendApi';
+import { notificationsService } from '../../services/domainServices';
 import '../../styles/portalPages.css';
 
 const PENDING_NEXT_KEY = 'skillspath_pending_auth_next';
 
 export function RequireRole({ allowedRoles, children }) {
-  const { user } = usePlatform();
+  const { user, isApiSession, authLoading } = usePlatform();
   const location = useLocation();
+  const lowerPath = location.pathname.toLowerCase();
+  const isStaffRoute = lowerPath.startsWith('/admin') || lowerPath.startsWith('/institution');
 
-  if (!user) {
+  if (authLoading && !user) {
+    return (
+      <div style={{ padding: '110px 24px', textAlign: 'center', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+        Verifying your session...
+      </div>
+    );
+  }
+
+  if (!user || (isStaffRoute && !isApiSession)) {
+    if (isStaffRoute) {
+      return <Navigate to="/admin/login" replace />;
+    }
     const targetPath = `${location.pathname}${location.search}`;
     try {
       window.sessionStorage.setItem(PENDING_NEXT_KEY, targetPath);
@@ -27,141 +46,330 @@ export function RequireRole({ allowedRoles, children }) {
   }
 
   if (allowedRoles && !allowedRoles.includes(user.role)) {
-    return <Navigate to="/student" replace />;
+    const fallback =
+      user.role === 'institution_admin'
+        ? '/institution'
+        : user.role === 'admin'
+          ? '/admin'
+          : '/';
+    return <Navigate to={fallback} replace />;
   }
 
   return children;
 }
 
-export default function PortalLayout({ title, subtitle, navItems, showCurrency = true, children }) {
-  const { user, countryConfig, refresh, logoutAuthenticatedUser } = usePlatform();
+const ACCOUNT_SECTION_LINKS = [
+  { to: '/student', label: 'My Dashboard', end: true },
+  { to: '/student/profile', label: 'My Profile' },
+  { to: '/student/saved', label: 'Saved Programmes' },
+  { to: '/student/applications', label: 'My Applications' },
+  { to: '/student/payments', label: 'My Payments' },
+  { to: '/student/receipts', label: 'Payment Receipts' },
+  { to: '/student/enrollments', label: 'My Enrolments' },
+  { to: '/student/courses', label: 'My Learning' },
+  { to: '/student/notifications', label: 'Notifications' },
+  { to: '/contact', label: 'Help & Support' },
+];
+
+export function IntegratedAccountLayout({ title, subtitle, children }) {
+  const { user, savedCourses, unreadNotificationsCount } = usePlatform();
+  const isAdminOrAdvisor = user?.role === 'admin';
+
+  if (!isAdminOrAdvisor && user?.role === 'student') {
+    return (
+      <StitchDashboardShell
+        heading={title}
+        breadcrumb={title}
+        unreadCount={unreadNotificationsCount || 0}
+        savedCount={Array.isArray(savedCourses) ? savedCourses.length : 0}
+      >
+        {subtitle && (
+          <p className="st-page-subtitle">{subtitle}</p>
+        )}
+        {children}
+      </StitchDashboardShell>
+    );
+  }
+
+  const links = isAdminOrAdvisor
+    ? [
+        { to: '/admin', label: 'Admissions Admin' },
+        { to: '/student/profile', label: 'My Profile' },
+        { to: '/student/notifications', label: 'Notifications' },
+        { to: '/contact', label: 'Help & Support' },
+      ]
+    : ACCOUNT_SECTION_LINKS;
+
+  return (
+    <div className="sp-shell">
+      <Header alwaysSolid />
+      <main id="main-content" className="sp-pub-page">
+        <div className="sp-wrap-1180">
+          <div className="sp-pub-hero" style={{ padding: '26px 28px', marginBottom: '24px' }}>
+            <h1 className="sp-h2" style={{ marginBottom: '6px' }}>{title}</h1>
+            {subtitle && (
+              <p className="sp-lead" style={{ fontSize: '15px' }}>{subtitle}</p>
+            )}
+            <nav className="sp-tabs" aria-label="Account sections" style={{ marginTop: '18px', marginBottom: 0 }}>
+              {links.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  className={({ isActive }) => `sp-tab-btn${isActive ? ' is-active' : ''}`}
+                  style={{ textDecoration: 'none' }}
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
+          </div>
+          {children}
+        </div>
+      </main>
+      <Footer variant="stitch" />
+    </div>
+  );
+}
+
+export default function PortalLayout({ title, subtitle, navItems, showCurrency = true, variant = '', children }) {
+  const { user, isApiSession, tick, countryConfig, logoutAuthenticatedUser } = usePlatform();
+  const themeScope = user?.role === 'student' ? 'learner' : 'admin';
+  const { theme, isDark, setTheme } = useDashboardTheme(themeScope);
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [apiNotifications, setApiNotifications] = useState([]);
 
-  const notifications = user ? notificationsService.listForUser(user.id) : [];
+  useEffect(() => {
+    let cancelled = false;
+    if (isApiSession && user) {
+      fetchNotificationsApi()
+        .then((list) => {
+          if (!cancelled) setApiNotifications(list);
+        })
+        .catch(() => {});
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [isApiSession, user, tick]);
+
+  const notifications = isApiSession
+    ? apiNotifications
+    : user
+      ? notificationsService.listForUser(user.id)
+      : [];
   const unreadCount = notifications.filter((n) => !n.read).length;
 
   const handleLogout = async () => {
+    const wasStaff = ['admin', 'institution_admin'].includes(user?.role);
     await logoutAuthenticatedUser();
-    navigate('/login');
+    navigate(wasStaff ? '/admin/login' : '/login');
   };
 
-  const handleResetDemo = () => {
-    resetPlatformDb();
-    refresh();
-    navigate('/login');
-  };
+  const initials = (user?.fullName || 'AD')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join('') || 'AD';
+
+  const roleLabel =
+    user?.role === 'institution_admin'
+      ? user?.assignedInstitution?.name || 'Institution Admin'
+      : user?.isSuperAdmin
+        ? 'Super Admin'
+        : user?.role || 'Staff';
 
   return (
-    <div className="sp-portal-wrap">
+    <div className={`sp-portal-wrap${variant ? ` sp-portal-wrap--${variant}` : ''}`} data-theme={theme}>
+      {sidebarOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setSidebarOpen(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(15, 23, 42, 0.5)',
+            backdropFilter: 'blur(2px)',
+            zIndex: 55,
+          }}
+        />
+      )}
       <aside className={`sp-portal-aside${sidebarOpen ? ' is-open' : ''}`} aria-label="Portal navigation">
         <div className="sp-portal-brand">
           <Link to="/" className="sp-portal-logo" onClick={() => setSidebarOpen(false)}>
-            <img
-              src={skillsPathLogo}
-              alt="SkillsPath"
-              style={{ height: '30px', width: 'auto', filter: 'brightness(0) invert(1)' }}
-            />
+            <BrandLogo tone={isDark ? 'inverse' : 'brand'} />
           </Link>
           <button
             type="button"
             className="sp-portal-burger"
-            style={{ color: '#FFFFFF', background: 'transparent', borderColor: 'rgba(255,255,255,0.28)' }}
             onClick={() => setSidebarOpen(false)}
             aria-label="Close portal menu"
           >
-            ✕
+            <X size={16} />
           </button>
         </div>
 
-        <div
-          style={{
-            padding: '12px',
-            borderRadius: '14px',
-            background: 'rgba(255,255,255,0.06)',
-            fontSize: '13px',
-          }}
-        >
-          <div style={{ fontWeight: 700, fontSize: '14px' }}>{user?.fullName}</div>
-          <div style={{ color: '#B7A3FF', textTransform: 'uppercase', fontSize: '11px', marginTop: '2px' }}>
-            {user?.role} · {countryConfig.name}{showCurrency ? ` (${countryConfig.currency})` : ''}
+        <div className="sp-portal-user-card">
+          <div className="sp-portal-avatar" aria-hidden="true">
+            {initials}
+          </div>
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <div
+              className="sp-portal-user-name"
+              style={{
+                fontWeight: 700,
+                fontSize: '13.5px',
+                color: '#FFFFFF',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+              }}
+            >
+              {user?.fullName || 'Administrator'}
+            </div>
+            <div
+              className="sp-portal-user-role"
+              style={{
+                color: '#C4B5FD',
+                textTransform: 'uppercase',
+                letterSpacing: '0.05em',
+                fontSize: '10.5px',
+                fontWeight: 700,
+                marginTop: '2px',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+              }}
+            >
+              {roleLabel}
+              {user?.role !== 'institution_admin' ? ` · ${countryConfig.name}` : ''}
+              {showCurrency ? ` (${countryConfig.currency})` : ''}
+            </div>
           </div>
         </div>
 
         <nav className="sp-portal-nav">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) => `sp-portal-link${isActive ? ' is-active' : ''}`}
-              onClick={() => setSidebarOpen(false)}
-            >
-              <span>{item.label}</span>
-              {item.badge ? (
-                <span
-                  style={{
-                    background: 'rgba(255,255,255,0.18)',
-                    padding: '2px 8px',
-                    borderRadius: '999px',
-                    fontSize: '11px',
-                  }}
-                >
-                  {item.badge}
+          {navItems.map((item) =>
+            typeof item.onClick === 'function' ? (
+              <button
+                key={item.id || item.label}
+                type="button"
+                className={`sp-portal-link${item.active ? ' is-active' : ''}`}
+                style={{
+                  background: item.active ? undefined : 'transparent',
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                  width: '100%',
+                }}
+                onClick={() => {
+                  item.onClick();
+                  setSidebarOpen(false);
+                }}
+              >
+                <span className="sp-portal-link-main">
+                  {item.icon ? <span className="sp-portal-link-icon">{item.icon}</span> : null}
+                  <span>{item.label}</span>
                 </span>
-              ) : null}
-            </NavLink>
-          ))}
+                {item.badge ? <span className="sp-portal-nav-badge">{item.badge}</span> : null}
+              </button>
+            ) : (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) => `sp-portal-link${isActive ? ' is-active' : ''}`}
+                onClick={() => setSidebarOpen(false)}
+              >
+                <span className="sp-portal-link-main">
+                  {item.icon ? <span className="sp-portal-link-icon">{item.icon}</span> : null}
+                  <span>{item.label}</span>
+                </span>
+                {item.badge ? <span className="sp-portal-nav-badge">{item.badge}</span> : null}
+              </NavLink>
+            )
+          )}
         </nav>
 
-        <div style={{ marginTop: 'auto', display: 'grid', gap: '8px' }}>
+        <div
+          className="sp-portal-aside-footer"
+          style={{
+            marginTop: 'auto',
+            paddingTop: '14px',
+            borderTop: '1px solid rgba(255,255,255,0.08)',
+            display: 'grid',
+            gap: '8px',
+          }}
+        >
           <Link to="/" className="sp-portal-link">
-            ← Public Website
+            <span className="sp-portal-link-main">
+              <span className="sp-portal-link-icon">
+                <ArrowLeft size={15} />
+              </span>
+              <span>Public Website</span>
+            </span>
           </Link>
-          <button
-            type="button"
-            className="sp-p-btn sp-p-btn--outline sp-p-btn--sm"
-            onClick={handleResetDemo}
-          >
-            Reset Demo Data
-          </button>
           <button
             type="button"
             className="sp-p-btn sp-p-btn--danger sp-p-btn--sm"
             onClick={handleLogout}
+            style={{ width: '100%', justifyContent: 'center' }}
           >
-            Log out
+            <LogOut size={14} />
+            <span>Log out</span>
           </button>
         </div>
       </aside>
 
       <div className="sp-portal-content">
         <header className="sp-portal-topbar">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
             <button
               type="button"
               className="sp-portal-burger"
               onClick={() => setSidebarOpen((prev) => !prev)}
               aria-label="Open portal navigation"
             >
-              ☰ Menu
+              <Menu size={16} />
+              <span>Menu</span>
             </button>
-            <div>
-              <h1 style={{ margin: 0, fontFamily: 'var(--sp-display)', fontSize: '20px' }}>{title}</h1>
-              {subtitle && (
-                <p style={{ margin: 0, fontSize: '13px', color: 'var(--sp-muted)' }}>{subtitle}</p>
-              )}
+            <div style={{ minWidth: 0 }}>
+              <h1 className="sp-portal-topbar-title">{title}</h1>
+              {subtitle && <p className="sp-portal-topbar-sub">{subtitle}</p>}
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            {unreadCount > 0 && (
-              <span className="sp-status-pill sp-status-pill--submitted">
-                {unreadCount} unread alert{unreadCount === 1 ? '' : 's'}
-              </span>
-            )}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0, flexWrap: 'wrap' }}>
+            <ThemeToggle theme={theme} onChange={setTheme} />
+            {unreadCount > 0 && (() => {
+              const notifNav = navItems.find((item) => item.id === 'notifications' && typeof item.onClick === 'function');
+              if (notifNav) {
+                return (
+                  <button
+                    type="button"
+                    className="sp-status-pill sp-status-pill--submitted"
+                    style={{ cursor: 'pointer', border: 'none' }}
+                    onClick={notifNav.onClick}
+                  >
+                    <Bell size={13} />
+                    <span>
+                      {unreadCount} unread alert{unreadCount === 1 ? '' : 's'}
+                    </span>
+                  </button>
+                );
+              }
+              return (
+                <span className="sp-status-pill sp-status-pill--submitted">
+                  <Bell size={13} />
+                  <span>
+                    {unreadCount} unread alert{unreadCount === 1 ? '' : 's'}
+                  </span>
+                </span>
+              );
+            })()}
             <Link to="/courses" className="sp-p-btn sp-p-btn--outline sp-p-btn--sm">
-              Browse Courses
+              <span>Browse Courses</span>
+              <ExternalLink size={13} />
             </Link>
           </div>
         </header>

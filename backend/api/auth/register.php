@@ -10,12 +10,20 @@ require_once $rootDir . '/helpers/validation.php';
 require_once $rootDir . '/helpers/rate_limit.php';
 require_once $rootDir . '/middleware/auth.php';
 require_once $rootDir . '/models/UserModel.php';
+require_once $rootDir . '/models/AuditLogModel.php';
 
 applyCorsHeaders();
 requireMethod('POST');
 enforceRateLimit('auth_register', 10, 300);
 
 $input = readJsonBody();
+$requestedRole = strtolower(trim((string) ($input['role'] ?? 'student')));
+if (($requestedRole !== '' && $requestedRole !== 'student') || !empty($input['isSuperAdmin']) || !empty($input['is_super_admin'])) {
+    jsonError('Public registration is only available for candidate accounts.', 403, [
+        'role' => 'Cannot register administrative or institution staff accounts publicly.',
+    ]);
+}
+
 [$valid, $clean, $errors] = validateRegisterPayload($input);
 
 if (!$valid) {
@@ -26,8 +34,9 @@ try {
     $pdo = getDbConnection();
     $existing = UserModel::findByEmail($pdo, $clean['email']);
     if ($existing !== null) {
-        jsonError('An account with this email address already exists.', 409, [
+        jsonError('Email already exists. Please log in or use another email.', 409, [
             'email' => 'Email address is already registered.',
+            'code' => 'DUPLICATE_EMAIL',
         ]);
     }
 
@@ -36,11 +45,23 @@ try {
         jsonError('Unable to create user account.', 500);
     }
 
-    issueAuthSession($pdo, (int) $createdUser['dbId']);
+    $csrfToken = issueAuthSession($pdo, (int) $createdUser['dbId'], false, false);
+
+    AuditLogModel::record(
+        $pdo,
+        'candidate.register_success',
+        'success',
+        (int) $createdUser['dbId'],
+        (string) ($createdUser['email'] ?? $clean['email']),
+        (string) ($createdUser['role'] ?? 'student'),
+        'user',
+        (string) ($createdUser['id'] ?? '')
+    );
 
     jsonSuccess('Account created successfully.', [
         'user' => UserModel::toApiResponse($createdUser),
         'completion' => UserModel::computeCompletion($createdUser),
+        'csrfToken' => $csrfToken,
     ], 201);
 } catch (Throwable $e) {
     error_log('[auth/register] Failed to register account.');

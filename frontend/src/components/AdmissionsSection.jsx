@@ -9,6 +9,8 @@ import {
   BEFORE_YOU_APPLY_CARDS,
   HYBRID_SECTION,
 } from '../data/admissionsData';
+import { ADVISOR_SECTION } from '../data/degree';
+import { TRENDING_COURSES } from '../data/trendingCourses';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import AnimatedButton from './admissions/AnimatedButton';
 import StepMockScreen from './admissions/StepMockScreen';
@@ -54,6 +56,16 @@ function BeforeApplyIcon({ name }) {
   }
 }
 
+function computeCountdown(targetIso) {
+  const targetMs = new Date(targetIso).getTime();
+  const diff = Math.max(0, targetMs - Date.now());
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+  return { days, hours, minutes, seconds };
+}
+
 function TickSvg() {
   return (
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -78,8 +90,17 @@ export default function AdmissionsSection({
 }) {
   const show = (key) => visibleSections.includes(key);
   const isEditorial = variant === 'editorial';
+  const isStitch = variant === 'stitch';
   const [activeStepIdx, setActiveStepIdx] = useState(0);
+  const [tickedStepIdx, setTickedStepIdx] = useState(0);
+  const [activeFaqIdx, setActiveFaqIdx] = useState(0);
+  const [faqTyping, setFaqTyping] = useState(false);
+  const intakeDate = TRENDING_COURSES[0]?.startDate || '';
+  const [countdown, setCountdown] = useState(() =>
+    intakeDate ? computeCountdown(intakeDate) : null
+  );
   const reducedMotion = useReducedMotion();
+  const faqTypingTimerRef = useRef(null);
   const [revealedSteps, setRevealedSteps] = useState(() =>
     reducedMotion ? steps.map(() => true) : steps.map(() => false)
   );
@@ -90,6 +111,47 @@ export default function AdmissionsSection({
   const innerRefs = useRef([]);
   const hybridRef = useRef(null);
   const timelineRef = useRef(null);
+
+  // Loop checklist ticks every ~7s across 4 steps in editorial Apply section
+  useEffect(() => {
+    if (!isEditorial || !show('steps')) return undefined;
+    if (reducedMotion) {
+      setTickedStepIdx(steps.length - 1);
+      return undefined;
+    }
+    const interval = window.setInterval(() => {
+      setTickedStepIdx((prev) => (prev + 1) % steps.length);
+    }, 1750);
+    return () => window.clearInterval(interval);
+  }, [isEditorial, reducedMotion, steps.length]);
+
+  // Live countdown to existing intake startDate when CTA is rendered
+  useEffect(() => {
+    if (!isEditorial || !show('cta') || !intakeDate) return undefined;
+    setCountdown(computeCountdown(intakeDate));
+    if (reducedMotion) return undefined;
+    const timer = window.setInterval(() => {
+      setCountdown(computeCountdown(intakeDate));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [isEditorial, intakeDate, reducedMotion]);
+
+  // Cleanup FAQ typing timer on unmount
+  useEffect(() => () => window.clearTimeout(faqTypingTimerRef.current), []);
+
+  const handleSelectFaq = (idx) => {
+    if (idx === activeFaqIdx && !faqTyping) return;
+    window.clearTimeout(faqTypingTimerRef.current);
+    setActiveFaqIdx(idx);
+    if (reducedMotion) {
+      setFaqTyping(false);
+      return;
+    }
+    setFaqTyping(true);
+    faqTypingTimerRef.current = window.setTimeout(() => {
+      setFaqTyping(false);
+    }, 1100);
+  };
 
   // Sync reducedMotion immediately if preference toggles
   useEffect(() => {
@@ -231,21 +293,277 @@ export default function AdmissionsSection({
   const MainHeading = headingTag === 'h1' ? 'h1' : 'h2';
   const headingId = `${id}-heading`;
 
+  if (isStitch) {
+    const stitchCardThemes = ['green', 'lavender', 'coral', 'navy'];
+    return (
+      <>
+        {show('header') && show('steps') && (
+          <section id="admissions" className="sh-apply" aria-labelledby={headingId}>
+            <div className="sh-container">
+              <div className="sh-sec-head sh-sec-head--split sh-apply__head">
+                <div className="sh-sec-head__copy">
+                  <MainHeading id={headingId} className="sh-sec-title">
+                    {(() => {
+                      const words = String(header.heading || '').trim().split(/\s+/);
+                      const last = words.pop();
+                      return (
+                        <>
+                          {words.join(' ')}{' '}
+                          {last && <span className="sh-title-accent">{last}</span>}
+                        </>
+                      );
+                    })()}
+                  </MainHeading>
+                  <p className="sh-sec-lead">{header.subtext}</p>
+                </div>
+
+                <Link className="sh-link-arrow" to="/admissions">
+                  <span>Full admissions guide</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+
+              <div className="sh-folder-stack" role="list" aria-label="Four application steps">
+                {steps.map((item, idx) => {
+                  const themeKey = stitchCardThemes[idx % stitchCardThemes.length];
+                  return (
+                    <article
+                      key={item.step}
+                      role="listitem"
+                      className={`sh-folder-card sh-folder-card--${themeKey}`}
+                      style={{ '--folder-idx': idx }}
+                    >
+                      <div className="sh-folder-tab" aria-hidden="true">
+                        <span className="sh-folder-tab__dot" />
+                        <span>
+                          STEP {item.step}
+                          {item.tabTitle ? ` · ${item.tabTitle}` : ''}
+                        </span>
+                      </div>
+
+                      <div className="sh-folder-grid">
+                        <div className="sh-folder-copy">
+                          <span className="sh-folder-pill">
+                            <span className="sh-folder-pill__dot" aria-hidden="true" />
+                            <span>
+                              Step 0{item.step} · {item.title}
+                            </span>
+                          </span>
+
+                          <h3>{item.title}</h3>
+                          <p className="sh-folder-lead">{item.lead}</p>
+
+                          <ul className="sh-folder-bullets">
+                            {item.bullets.map((bullet) => (
+                              <li key={bullet}>
+                                <span className="sh-folder-check" aria-hidden="true">
+                                  <TickSvg />
+                                </span>
+                                <span>{bullet}</span>
+                              </li>
+                            ))}
+                          </ul>
+
+                          <div className="sh-folder-tip">
+                            <strong>Tip:</strong> {item.tip}
+                          </div>
+                        </div>
+
+                      <div className="sh-folder-media">
+                        <div className="sh-folder-preview">
+                          <StepMockScreen type={item.screen} revealed />
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {show('faq') && (
+        <section id="faq" className="sh-faq" aria-labelledby={`${id}-faq-heading`}>
+          <div className="sh-container">
+            <div className="sh-faq__grid">
+              <div className="sh-faq__intro">
+                <h2 id={`${id}-faq-heading`} className="sh-sec-title">
+                  {(() => {
+                    const words = String(faq.heading || '').trim().split(/\s+/);
+                    const last = words.pop();
+                    return (
+                      <>
+                        {words.join(' ')}{' '}
+                        {last && <span className="sh-title-accent">{last}</span>}
+                      </>
+                    );
+                  })()}
+                </h2>
+                <p className="sh-sec-lead">{ADVISOR_SECTION.subtitle}</p>
+
+                <div className="sh-faq__actions">
+                  <Link className="sh-btn sh-btn--primary" to="/contact">
+                    <span>Ask an Advisor</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                  <Link className="sh-link-arrow" to="/faq">
+                    <span>All FAQs</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+
+                {faq.note && <p className="sh-faq__note">{faq.note}</p>}
+              </div>
+
+              <div className="sh-faq__list">
+                {faq.items.map((item, idx) => {
+                  const isOpen = activeFaqIdx === idx;
+                  return (
+                    <details
+                      key={item.question}
+                      className={`sh-faq__item${isOpen ? ' is-open' : ''}`}
+                      open={isOpen}
+                    >
+                      <summary
+                        className="sh-faq__summary"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          setActiveFaqIdx((prev) => (prev === idx ? -1 : idx));
+                        }}
+                      >
+                        <span>{item.question}</span>
+                        <span className="sh-faq__chev" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="m6 9 6 6 6-6" />
+                          </svg>
+                        </span>
+                      </summary>
+                      <div className="sh-faq__answer">
+                        <p>{item.answer}</p>
+                      </div>
+                    </details>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {show('cta') && (
+        <section id="cta" className="sh-cta" aria-labelledby={`${id}-cta-heading`}>
+          <div className="sh-container">
+            <div className="sh-cta__grid">
+              <div className="sh-cta__inner">
+                <h2 id={`${id}-cta-heading`} className="sh-cta__title">
+                  {cta.heading}
+                </h2>
+                <p className="sh-cta__lead">{cta.text}</p>
+
+                <div className="sh-cta__actions">
+                  <Link className="sh-cta__primary" to={cta.primaryHref}>
+                    <span>{cta.primaryLabel}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                  <Link className="sh-cta__secondary" to={cta.secondaryHref}>
+                    <span>{cta.secondaryLabel}</span>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="sh-cta__media">
+                <img
+                  src="/images/cta-student.png"
+                  alt="SkillsPath learner ready for her next academic opportunity"
+                  className="sh-cta__photo"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
+
   if (isEditorial) {
     const activeStep = steps[activeStepIdx] || steps[0];
+    const activeFaq = faq.items[activeFaqIdx] || faq.items[0];
 
     return (
-      <div id={id}>
+      <>
         {show('header') && show('steps') && (
-          <section className="su-adm-sec" aria-labelledby={headingId}>
+          <section id="admissions" className="su-adm-sec" aria-labelledby={headingId}>
             <div className="su-wrap">
               <div className="su-sec-head">
                 <div className="su-sec-head-copy">
-                  <div className="su-eyebrow">{header.eyebrow}</div>
-                  <MainHeading id={headingId} className="su-h2">
+                  <div className="su-eyebrow su-eyebrow--dark">{header.eyebrow}</div>
+                  <MainHeading id={headingId} className="su-h2 su-h2--light">
                     {header.heading}
                   </MainHeading>
-                  <p className="su-lead">{header.subtext}</p>
+                  <p className="su-lead su-lead--light">{header.subtext}</p>
+                </div>
+                <Link className="su-link-arrow su-link-arrow--dark" to="/admissions">
+                  <span>Full admissions guide</span>
+                  <span className="su-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              </div>
+
+              <div className="su-adm-split">
+                <div className="su-adm-checklist" role="tablist" aria-label="Four application steps">
+                  {steps.map((item, idx) => {
+                    const isChecked = idx <= tickedStepIdx;
+                    const isSelected = idx === activeStepIdx;
+                    return (
+                      <button
+                        key={item.step}
+                        type="button"
+                        role="tab"
+                        aria-selected={isSelected}
+                        aria-controls={`su-adm-panel-${item.step}`}
+                        id={`su-adm-tab-${item.step}`}
+                        className={`su-adm-check-row${isChecked ? ' is-checked' : ''}${isSelected ? ' is-selected' : ''}`}
+                        onClick={() => {
+                          setActiveStepIdx(idx);
+                          setTickedStepIdx(idx);
+                        }}
+                      >
+                        <span className="su-adm-circle" aria-hidden="true">
+                          {isChecked ? <TickSvg /> : <span>{item.step}</span>}
+                        </span>
+                        <span className="su-adm-check-copy">
+                          <span className="su-adm-check-head">
+                            <span className="su-adm-step-title">{item.title}</span>
+                            <span className="su-adm-step-badge">{item.tabTitle}</span>
+                          </span>
+                          <span className="su-adm-step-lead">{item.lead}</span>
+                          {isSelected && (
+                            <span className="su-adm-step-details">
+                              <ul className="su-adm-bullets">
+                                {item.bullets.map((bullet) => (
+                                  <li key={bullet}>
+                                    <span className="su-adm-tick" aria-hidden="true">
+                                      <TickSvg />
+                                    </span>
+                                    <span>{bullet}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                              <span className="su-adm-tip">
+                                <strong>Tip:</strong> {item.tip}
+                              </span>
+                            </span>
+                          )}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="su-adm-raised-card">
                   <div className="su-adm-badges" role="list" aria-label="Admissions highlights">
                     {header.badges.map((badge) => (
                       <span
@@ -260,81 +578,34 @@ export default function AdmissionsSection({
                       </span>
                     ))}
                   </div>
-                </div>
-                <Link className="su-link-arrow" to="/admissions">
-                  <span>Full admissions guide</span>
-                  <span className="su-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </Link>
-              </div>
 
-              <div className="su-adm-progress-track" aria-hidden="true">
-                <span
-                  className="su-adm-progress-fill"
-                  style={{ width: `${((activeStepIdx + 1) / steps.length) * 100}%` }}
-                />
-              </div>
+                  <h3 className="su-adm-card-heading">{header.heading}</h3>
+                  <p className="su-adm-card-sub">{header.subtext}</p>
 
-              <div className="su-adm-split">
-                <div className="su-adm-tabs" role="tablist" aria-label="Four application steps">
-                  {steps.map((item, idx) => {
-                    const isActive = idx === activeStepIdx;
-                    return (
-                      <button
-                        key={item.step}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        aria-controls={`su-adm-panel-${item.step}`}
-                        id={`su-adm-tab-${item.step}`}
-                        className={`su-adm-step-btn${isActive ? ' is-active' : ''}`}
-                        onClick={() => setActiveStepIdx(idx)}
-                      >
-                        <div className="su-adm-step-top">
-                          <span className="su-adm-step-num">0{item.step}</span>
-                          <span className="su-adm-step-title">{item.title}</span>
-                          <span className="su-adm-step-badge">{item.tabTitle}</span>
-                        </div>
-                        <p className="su-adm-step-lead">{item.lead}</p>
-                        {isActive && (
-                          <div className="su-adm-step-details">
-                            <ul className="su-adm-bullets">
-                              {item.bullets.map((bullet) => (
-                                <li key={bullet}>
-                                  <span className="su-adm-tick" aria-hidden="true">
-                                    <TickSvg />
-                                  </span>
-                                  <span>{bullet}</span>
-                                </li>
-                              ))}
-                            </ul>
-                            <div className="su-adm-tip">
-                              <strong>Tip:</strong> {item.tip}
-                            </div>
-                          </div>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {activeStep && (
-                  <div
-                    id={`su-adm-panel-${activeStep.step}`}
-                    role="tabpanel"
-                    aria-labelledby={`su-adm-tab-${activeStep.step}`}
-                    className="su-adm-preview-panel"
-                  >
-                    <div className="su-adm-preview-head">
-                      <span>
-                        Step 0{activeStep.step} · {activeStep.tabTitle}
-                      </span>
-                      <span>Interactive Preview</span>
+                  {activeStep && (
+                    <div
+                      id={`su-adm-panel-${activeStep.step}`}
+                      role="tabpanel"
+                      aria-labelledby={`su-adm-tab-${activeStep.step}`}
+                      className="su-adm-preview-panel"
+                    >
+                      <div className="su-adm-preview-head">
+                        <span>
+                          Step 0{activeStep.step} · {activeStep.tabTitle}
+                        </span>
+                        <span>Interactive Preview</span>
+                      </div>
+                      <StepMockScreen type={activeStep.screen} revealed />
                     </div>
-                    <StepMockScreen type={activeStep.screen} revealed />
-                  </div>
-                )}
+                  )}
+
+                  <Link to="/apply" className="su-btn su-btn--primary su-adm-apply-btn">
+                    <span>Apply now</span>
+                    <span className="su-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                </div>
               </div>
             </div>
           </section>
@@ -343,29 +614,72 @@ export default function AdmissionsSection({
         {show('faq') && (
           <section id="faq" className="su-faq-sec" aria-labelledby={`${id}-faq-heading`}>
             <div className="su-wrap">
-              <div className="su-faq-layout">
-                <div>
+              <div className="su-sec-head">
+                <div className="su-sec-head-copy">
                   <div className="su-eyebrow">Questions &amp; Answers</div>
                   <h2 id={`${id}-faq-heading`} className="su-h2">
                     {faq.heading}
                   </h2>
-                  <p className="su-faq-note">{faq.note}</p>
+                </div>
+              </div>
+
+              <div className="su-faq-layout">
+                <div className="su-faq-left">
+                  <div className="su-faq-questions" role="tablist" aria-label="Frequently asked questions">
+                    {faq.items.map((item, idx) => {
+                      const isActive = idx === activeFaqIdx;
+                      return (
+                        <button
+                          key={item.question}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          className={`su-faq-q-btn${isActive ? ' is-active' : ''}`}
+                          onClick={() => handleSelectFaq(idx)}
+                        >
+                          <span>{item.question}</span>
+                          <span className="su-arrow" aria-hidden="true">
+                            →
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="su-faq-adviser-card">
+                    <h3>{ADVISOR_SECTION.pill}</h3>
+                    <p>{ADVISOR_SECTION.subtitle}</p>
+                    <Link to="/contact" className="su-btn su-btn--primary su-faq-adviser-btn">
+                      <span>{ADVISOR_SECTION.pill}</span>
+                      <span className="su-arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </Link>
+                  </div>
                 </div>
 
-                <div className="su-faq-list">
-                  {faq.items.map((item) => (
-                    <details key={item.question} className="su-faq-item">
-                      <summary className="su-faq-q">
-                        <span>{item.question}</span>
-                        <span className="su-faq-plus" aria-hidden="true">
-                          +
-                        </span>
-                      </summary>
-                      <div className="su-faq-a">
-                        <p>{item.answer}</p>
+                <div className="su-faq-chat" role="tabpanel" aria-live="polite">
+                  {activeFaq && (
+                    <div className="su-faq-thread">
+                      <div className="su-faq-bubble su-faq-bubble--user">
+                        {activeFaq.question}
                       </div>
-                    </details>
-                  ))}
+
+                      {faqTyping ? (
+                        <div className="su-faq-bubble su-faq-bubble--bot su-faq-typing" aria-label="Typing answer">
+                          <i />
+                          <i />
+                          <i />
+                        </div>
+                      ) : (
+                        <div className="su-faq-bubble su-faq-bubble--bot">
+                          <p>{activeFaq.answer}</p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  <p className="su-faq-note">{faq.note}</p>
                 </div>
               </div>
             </div>
@@ -373,34 +687,58 @@ export default function AdmissionsSection({
         )}
 
         {show('cta') && (
-          <section className="su-cta-sec" aria-labelledby={`${id}-cta-heading`}>
+          <section id="cta" className="su-cta-sec" aria-labelledby={`${id}-cta-heading`}>
             <div className="su-wrap">
               <div className="su-cta-band">
-                <div>
+                <div className="su-cta-copy">
+                  <span className="su-cta-chip">
+                    January 2027 intake (sample)
+                  </span>
                   <h2 id={`${id}-cta-heading`} className="su-cta-title">
                     {cta.heading}
                   </h2>
                   <p className="su-cta-text">{cta.text}</p>
+                  <div className="su-cta-actions">
+                    <Link to={cta.primaryHref} className="su-btn su-btn--primary">
+                      <span>{cta.primaryLabel}</span>
+                      <span className="su-arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </Link>
+                    <Link to={cta.secondaryHref} className="su-btn su-btn--ghost-light">
+                      <span>{cta.secondaryLabel}</span>
+                      <span className="su-arrow" aria-hidden="true">
+                        →
+                      </span>
+                    </Link>
+                  </div>
                 </div>
-                <div className="su-cta-actions">
-                  <Link to={cta.primaryHref} className="su-btn su-btn--light">
-                    <span>{cta.primaryLabel}</span>
-                    <span className="su-arrow" aria-hidden="true">
-                      →
-                    </span>
-                  </Link>
-                  <Link to={cta.secondaryHref} className="su-btn su-btn--ghost-light">
-                    <span>{cta.secondaryLabel}</span>
-                    <span className="su-arrow" aria-hidden="true">
-                      →
-                    </span>
-                  </Link>
-                </div>
+
+                {countdown && (
+                  <div className="su-cta-countdown" aria-label={`Countdown to ${intakeDate}`}>
+                    <div className="su-cta-box">
+                      <strong>{String(countdown.days).padStart(2, '0')}</strong>
+                      <span>days</span>
+                    </div>
+                    <div className="su-cta-box">
+                      <strong>{String(countdown.hours).padStart(2, '0')}</strong>
+                      <span>hours</span>
+                    </div>
+                    <div className="su-cta-box">
+                      <strong>{String(countdown.minutes).padStart(2, '0')}</strong>
+                      <span>minutes</span>
+                    </div>
+                    <div className="su-cta-box">
+                      <strong>{String(countdown.seconds).padStart(2, '0')}</strong>
+                      <span>seconds</span>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </section>
         )}
-      </div>
+      </>
     );
   }
 

@@ -11,6 +11,8 @@ require_once $rootDir . '/models/CourseModel.php';
 
 applyCorsHeaders();
 requireMethod('GET');
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Pragma: no-cache');
 
 try {
     $pdo = getDbConnection();
@@ -29,14 +31,22 @@ try {
     $filters = [
         'level' => cleanString($_GET['level'] ?? '', 60),
         'field' => cleanString($_GET['field'] ?? '', 80),
+        'programmeLevel' => cleanString($_GET['programmeLevel'] ?? ($_GET['programme_level'] ?? ''), 30),
+        'academicStream' => cleanString($_GET['academicStream'] ?? ($_GET['academic_stream'] ?? ($_GET['stream'] ?? '')), 60),
+        'programme' => cleanString($_GET['programme'] ?? ($_GET['programme_code'] ?? ''), 40),
+        'specialization' => cleanString($_GET['specialization'] ?? '', 120),
+        'learningMode' => cleanString($_GET['learningMode'] ?? ($_GET['learning_mode'] ?? ($_GET['mode'] ?? '')), 30),
         'q' => cleanString($_GET['q'] ?? '', 120),
     ];
 
     $courses = CourseModel::listPublished($pdo, $filters);
+    $hasFilters = implode('', $filters) !== '';
+    $allPublished = $hasFilters ? CourseModel::listPublished($pdo, []) : $courses;
 
     jsonSuccess('Courses fetched successfully.', [
         'count' => count($courses),
         'courses' => $courses,
+        'taxonomy' => CourseModel::getTaxonomyMetadata($allPublished),
     ]);
 } catch (Throwable $e) {
     error_log('[courses] Database error while reading course catalogue.');

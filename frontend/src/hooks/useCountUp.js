@@ -9,23 +9,25 @@ function prefersReducedMotionNow() {
 
 /**
  * Animates a numeric value from 0 to `target` once when its observed element scrolls into view.
- * Respects `prefers-reduced-motion` by returning `target` immediately.
+ * Initializes with `target` so counters always render their final value before JS/observer runs.
+ * Respects `prefers-reduced-motion`.
  *
  * @param {number} target - Final numeric value to count up to.
  * @param {{ duration?: number, decimals?: number, threshold?: number }} [options]
  * @returns {{ ref: import('react').RefObject, value: number, formatted: string, done: boolean }}
  */
-export function useCountUp(target, { duration = 1600, decimals = 0, threshold = 0.25 } = {}) {
+export function useCountUp(target, { duration = 1500, decimals = 0, threshold = 0.2 } = {}) {
   const ref = useRef(null);
   const hasRunRef = useRef(false);
-  const [value, setValue] = useState(() => (prefersReducedMotionNow() ? target : 0));
-  const [done, setDone] = useState(() => prefersReducedMotionNow());
+  const [value, setValue] = useState(target);
+  const [done, setDone] = useState(true);
 
   useEffect(() => {
-    if (prefersReducedMotionNow()) {
+    setValue(target);
+    setDone(true);
+
+    if (prefersReducedMotionNow() || typeof IntersectionObserver === 'undefined') {
       hasRunRef.current = true;
-      setValue(target);
-      setDone(true);
       return undefined;
     }
 
@@ -37,12 +39,12 @@ export function useCountUp(target, { duration = 1600, decimals = 0, threshold = 
     const runAnimation = () => {
       if (hasRunRef.current) return;
       hasRunRef.current = true;
+      setDone(false);
 
       const start = performance.now();
       const tick = (now) => {
         const elapsed = now - start;
         const progress = Math.min(elapsed / duration, 1);
-        // Cubic ease-out curve
         const eased = 1 - Math.pow(1 - progress, 3);
         const current = target * eased;
 
@@ -57,11 +59,6 @@ export function useCountUp(target, { duration = 1600, decimals = 0, threshold = 
 
       rafId = window.requestAnimationFrame(tick);
     };
-
-    if (typeof IntersectionObserver === 'undefined') {
-      runAnimation();
-      return () => window.cancelAnimationFrame(rafId);
-    }
 
     const observer = new IntersectionObserver(
       (entries) => {

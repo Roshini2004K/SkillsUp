@@ -1,17 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
+import { submitLead } from '../api/leads';
 import { PROGRAMS } from '../data/programs';
 import { CALL_TIMES, COUNTRIES } from '../data/sections';
+import { usePublishedCourses } from '../services/domainServices';
 
 async function submitCallbackRequest(formData) {
-  // Placeholder async request — replace with real endpoint when backend is connected
-  await new Promise((resolve) => setTimeout(resolve, 900));
-  return { ok: true, data: Object.fromEntries(formData.entries()) };
+  const payload = Object.fromEntries(formData.entries());
+  return submitLead({
+    fullName: payload.fullName,
+    email: payload.email,
+    phone: payload.phone,
+    country: payload.country,
+    program: payload.program,
+    bestTime: payload.callTime,
+    source: 'apply_section',
+  });
 }
 
 export default function ApplySection({ selectedProgramTitle }) {
+  const { courses } = usePublishedCourses();
+  const availablePrograms = courses.length > 0 ? courses : PROGRAMS;
   const [submitState, setSubmitState] = useState('idle'); // 'idle' | 'loading' | 'success' | 'error'
   const [statusMessage, setStatusMessage] = useState('');
-  const [programChoice, setProgramChoice] = useState(selectedProgramTitle || PROGRAMS[0].title);
+  const [programChoice, setProgramChoice] = useState(
+    selectedProgramTitle || availablePrograms[0]?.title || ''
+  );
   const resetTimerRef = useRef(null);
 
   useEffect(() => {
@@ -46,15 +59,20 @@ export default function ApplySection({ selectedProgramTitle }) {
         throw new Error('Callback submission failed');
       }
       setSubmitState('success');
-      setStatusMessage('Thank you. An advisor will call you soon. (Demo form: nothing was sent.)');
+      setStatusMessage(
+        response?.referenceId
+          ? `Thank you. Callback request saved (Ref: ${response.referenceId}).`
+          : 'Thank you. An advisor will call you soon.'
+      );
       form.reset();
 
       resetTimerRef.current = setTimeout(() => {
         setSubmitState('idle');
         resetTimerRef.current = null;
       }, 2000);
-    } catch {
+    } catch (err) {
       setSubmitState('error');
+      setStatusMessage(err?.message || 'Unable to submit callback request. Please try again.');
     }
   };
 
@@ -106,8 +124,8 @@ export default function ApplySection({ selectedProgramTitle }) {
               value={programChoice}
               onChange={(e) => setProgramChoice(e.target.value)}
             >
-              {PROGRAMS.map((p) => (
-                <option key={p.id} value={p.title}>
+              {availablePrograms.map((p) => (
+                <option key={p.slug || p.id} value={p.title}>
                   {p.title}
                 </option>
               ))}

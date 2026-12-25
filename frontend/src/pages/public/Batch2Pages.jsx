@@ -6,16 +6,16 @@ import CertificateCard from '../../components/CertificateCard';
 import { usePlatform } from '../../context/PlatformContext';
 import { verifyCertificateById } from '../../api/backendApi';
 import { formatCurrencyAmount } from '../../services/countryCurrencyService';
-import { coursesService } from '../../services/domainServices';
-import { PROGRAM_FIELDS, PROGRAMS } from '../../data/programs';
+import { coursesService, usePublishedCourses } from '../../services/domainServices';
 import {
+  buildCareerPathways,
+  buildUniversitiesList,
   CAREERS_CONTENT,
   RESOURCES_CATEGORIES,
   RESOURCES_CONTENT,
   RESOURCES_ITEMS,
   SCHOLARSHIPS_CONTENT,
   UNIVERSITIES_CONTENT,
-  UNIVERSITIES_LIST,
   VERIFY_CONTENT,
 } from '../../data/batch2PublicContent';
 import '../../styles/batch2Public.css';
@@ -51,13 +51,17 @@ function FaqAccordionList({ items }) {
 /* ==================== 1. /universities ==================== */
 export function UniversitiesPage() {
   const { countryCode } = usePlatform();
+  const { courses, metadata } = usePublishedCourses();
   const [search, setSearch] = useState('');
   const [modeFilter, setModeFilter] = useState('All');
   const [fieldFilter, setFieldFilter] = useState('All');
 
+  const universitiesList = useMemo(() => buildUniversitiesList(courses), [courses]);
+  const programFields = metadata.fields;
+
   const filteredUniversities = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return UNIVERSITIES_LIST.filter((uni) => {
+    return universitiesList.filter((uni) => {
       if (modeFilter === 'Hybrid' && !uni.hasHybrid) return false;
       if (modeFilter === 'OnlineOnly' && uni.hasHybrid) return false;
       if (fieldFilter !== 'All' && !uni.fields.includes(fieldFilter)) return false;
@@ -67,7 +71,7 @@ export function UniversitiesPage() {
       }
       return true;
     });
-  }, [search, modeFilter, fieldFilter]);
+  }, [universitiesList, search, modeFilter, fieldFilter]);
 
   return (
     <Batch2Shell>
@@ -86,7 +90,7 @@ export function UniversitiesPage() {
                 Browse partner institutions ↓
               </a>
               <Link to="/courses" className="b2-btn b2-btn--hero-outline">
-                Compare all {PROGRAMS.length} courses
+                Compare all {courses.length} courses
               </Link>
             </div>
           </div>
@@ -95,15 +99,15 @@ export function UniversitiesPage() {
             <div className="b2-hero-card-label">Catalog Summary (Sample)</div>
             <div className="b2-hero-stat-grid">
               <div className="b2-hero-stat">
-                <strong>{UNIVERSITIES_LIST.length}</strong>
+                <strong>{universitiesList.length}</strong>
                 <span>Partner institutions</span>
               </div>
               <div className="b2-hero-stat">
-                <strong>{PROGRAMS.length}</strong>
+                <strong>{courses.length}</strong>
                 <span>Active tracks</span>
               </div>
               <div className="b2-hero-stat">
-                <strong>{PROGRAM_FIELDS.length}</strong>
+                <strong>{programFields.length}</strong>
                 <span>Specialisations</span>
               </div>
               <div className="b2-hero-stat">
@@ -121,7 +125,7 @@ export function UniversitiesPage() {
           <div className="b2-sec-head">
             <span className="b2-sec-eyebrow">Academic Partnership Model</span>
             <h2 id="uni-model-h" className="b2-sec-title">
-              How partner institutions collaborate with SkillsUp
+              How partner institutions collaborate with SkillsPath
             </h2>
             <p className="b2-sec-sub">{UNIVERSITIES_CONTENT.disclaimer}</p>
           </div>
@@ -180,7 +184,7 @@ export function UniversitiesPage() {
             </div>
 
             <div className="b2-filter-pills" role="group" aria-label="Specialisation filter">
-              {['All', ...PROGRAM_FIELDS].map((field) => (
+              {['All', ...programFields].map((field) => (
                 <button
                   key={field}
                   type="button"
@@ -540,12 +544,16 @@ export function ScholarshipsPage() {
 
 /* ==================== 3. /careers ==================== */
 export function CareersPage() {
+  const { courses, metadata } = usePublishedCourses();
   const [selectedField, setSelectedField] = useState('All');
 
+  const pathways = useMemo(() => buildCareerPathways(courses), [courses]);
+  const programFields = metadata.fields;
+
   const visiblePathways = useMemo(() => {
-    if (selectedField === 'All') return CAREERS_CONTENT.pathways;
-    return CAREERS_CONTENT.pathways.filter((p) => p.field === selectedField);
-  }, [selectedField]);
+    if (selectedField === 'All') return pathways;
+    return pathways.filter((p) => p.field === selectedField);
+  }, [pathways, selectedField]);
 
   return (
     <Batch2Shell>
@@ -579,7 +587,7 @@ export function CareersPage() {
                 <span>Support areas</span>
               </div>
               <div className="b2-hero-stat">
-                <strong>{PROGRAM_FIELDS.length}</strong>
+                <strong>{programFields.length}</strong>
                 <span>Industry domains</span>
               </div>
               <div className="b2-hero-stat">
@@ -669,7 +677,7 @@ export function CareersPage() {
           </div>
 
           <div className="b2-filter-pills" style={{ marginBottom: 24 }} role="group" aria-label="Filter career pathways">
-            {['All', ...PROGRAM_FIELDS].map((f) => (
+            {['All', ...programFields].map((f) => (
               <button
                 key={f}
                 type="button"
@@ -733,7 +741,11 @@ export function CareersPage() {
           <div className="b2-cta-band" style={{ marginTop: 48 }}>
             <div>
               <h2>Not sure which track matches your career goals?</h2>
-              <p>Compare all 10 programmes or request an individual curriculum &amp; career fit conversation.</p>
+              <p>
+                {courses.length > 0
+                  ? `Compare all ${courses.length} published programmes or request an individual curriculum & career fit conversation.`
+                  : 'Compare all published programmes or request an individual curriculum & career fit conversation.'}
+              </p>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
               <Link
@@ -755,6 +767,7 @@ export function CareersPage() {
 
 /* ==================== 4. /resources ==================== */
 export function ResourcesPage() {
+  const { courses } = usePublishedCourses();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCat = searchParams.get('category');
   const resolvedCat =
@@ -830,7 +843,7 @@ export function ResourcesPage() {
                 <span>Live interactive guides</span>
               </div>
               <div className="b2-hero-stat">
-                <strong>{PROGRAMS.length}</strong>
+                <strong>{courses.length}</strong>
                 <span>Course syllabus pages</span>
               </div>
               <div className="b2-hero-stat">
@@ -945,7 +958,7 @@ export function ResourcesPage() {
           </div>
 
           <div className="b2-grid-2">
-            {PROGRAMS.map((course) => (
+            {courses.map((course) => (
               <Link
                 key={course.id}
                 to={`/courses/${course.slug}#roadmap`}

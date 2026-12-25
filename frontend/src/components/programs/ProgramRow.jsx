@@ -34,21 +34,25 @@ export default function ProgramRow({
 
   const innerContent = (
     <>
-      <span className="pg-row-accent" aria-hidden="true" />
-
-      <span className="pg-row-icon" aria-hidden="true">
-        <FieldIcon name={fieldMeta.icon} />
+      <span className="pg-row-top">
+        <span className="pg-row-accent" aria-hidden="true" />
+        <span className="sp-icon-box pg-row-icon" aria-hidden="true">
+          <FieldIcon name={fieldMeta.icon} />
+        </span>
+        <span className="pg-row-meta-top">
+          <span className={`pg-badge pg-badge--${badgeTone}`}>{badgeLabel}</span>
+          {isSelected && !linkTo && <span className="pg-selected-pill">Selected</span>}
+        </span>
       </span>
 
       <span className="pg-row-main">
-        <span className="pg-row-meta-top">
-          <span className={`pg-badge pg-badge--${badgeTone}`}>{badgeLabel}</span>
-          <span className="pg-row-uni">
-            <span className="pg-uni-monogram" aria-hidden="true">
-              {monogram}
-            </span>
-            <span className="pg-uni-name">{program.university}</span>
+        <span className="pg-row-cat-chip">{program.field}</span>
+
+        <span className="pg-row-uni">
+          <span className="pg-uni-monogram" aria-hidden="true">
+            {monogram}
           </span>
+          <span className="pg-uni-name">{program.university}</span>
         </span>
 
         <span className="pg-row-title">{program.title}</span>
@@ -71,14 +75,20 @@ export default function ProgramRow({
       </span>
 
       <span className="pg-row-price">
-        <span className="pg-fee-label">TOTAL FEE ({pricing.currency})</span>
-        <span className="pg-fee-amount">
-          {formatCurrencyAmount(pricing.totalFee, countryCode)}
+        <span className="pg-fee-wrap">
+          <span className="pg-fee-label">TOTAL FEE ({pricing.currency})</span>
+          <span className="pg-fee-amount">
+            {formatCurrencyAmount(pricing.totalFee, countryCode)}
+          </span>
+          <span className="pg-emi-pill">
+            {formatCurrencyAmount(pricing.monthlyEmi, countryCode)}/mo · 0% EMI
+          </span>
         </span>
-        <span className="pg-emi-pill">
-          {formatCurrencyAmount(pricing.monthlyEmi, countryCode)}/mo · 0% EMI
-        </span>
-        {showViewDetails && <span className="pg-view-details">View Details →</span>}
+        {showViewDetails && (
+          <span className="pg-view-details">
+            View details <span className="pg-arrow" aria-hidden="true">→</span>
+          </span>
+        )}
       </span>
     </>
   );
@@ -120,7 +130,7 @@ export default function ProgramRow({
             <button
               type="button"
               className={`sp-utility-btn${isWishlisted ? ' is-active' : ''}`}
-              onClick={() => onToggleWishlist(program.id)}
+              onClick={() => onToggleWishlist(program.slug || program.id)}
               aria-pressed={isWishlisted}
             >
               <HeartIcon filled={isWishlisted} />

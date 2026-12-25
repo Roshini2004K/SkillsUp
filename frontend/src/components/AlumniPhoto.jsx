@@ -83,7 +83,7 @@ export default function AlumniPhoto({
           textAnchor="end"
           fill={palette.figure}
           opacity="0.35"
-          fontFamily="Sora, sans-serif"
+          fontFamily="'Plus Jakarta Sans', sans-serif"
           fontSize="14"
           fontWeight="700"
           letterSpacing="2"

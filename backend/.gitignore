@@ -1,3 +1,9 @@
 .env
 .env.*
 !.env.example
+!.env.staging.example
+!.env.production.example
+config/.totp_key
+storage/backup_*.sql
+storage/documents/*
+storage/institution_documents/*

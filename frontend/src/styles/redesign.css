@@ -5,13 +5,9 @@
    ========================================================================== */
 
 :root {
-  --bg: #FAF8F3;
   --bg-aurora: #F6F5FF;
   --ink: #14122E;
-  --muted: #55527A;
-  --violet: #4B3BFF;
   --blue: #2B7BF0;
-  --cyan: #2FD0F0;
   --pink: #FF6BD6;
   --gold: #E6A700;
   --gold-soft: #FFC24B;
@@ -19,14 +15,22 @@
   --navy: #0A1A4A;
   --line: #E7E2D6;
 
-  --ls-font-display: 'Sora', system-ui, -apple-system, sans-serif;
-  --ls-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --ls-font-display: 'Plus Jakarta Sans', sans-serif;
+  --ls-font-body: 'Plus Jakarta Sans', sans-serif;
   --ls-radius-card: 24px;
   --ls-radius-lg: 28px;
   --ls-shadow-card: 0 14px 36px -18px rgba(20, 18, 46, 0.14), 0 2px 8px -2px rgba(20, 18, 46, 0.05);
   --ls-shadow-hover: 0 24px 48px -20px rgba(20, 18, 46, 0.2), 0 6px 18px -6px rgba(230, 167, 0, 0.16);
   --ls-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ls-nav-height: 76px;
+}
+
+.ls-page,
+.ls-pro-band {
+  --bg: #FAF8F3;
+  --muted: #55527A;
+  --violet: #4B3BFF;
+  --cyan: #2FD0F0;
 }
 
 /* ---------- Utility & Accessibility ---------- */
@@ -161,10 +165,9 @@ section.ls-section.ls-sec--pro-last {
   transform: translateY(0);
 }
 
-/* ---------- Sticky Glass Navbar ---------- */
+/* ---------- Static Glass Navbar ---------- */
 header.ls-navbar {
-  position: sticky;
-  top: 0;
+  position: relative;
   left: auto;
   right: auto;
   z-index: 60;

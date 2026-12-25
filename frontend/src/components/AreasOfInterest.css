@@ -1,0 +1,569 @@
+/* AreasOfInterest.css - scoped with the aoi- prefix, safe to drop in */
+.aoi {
+    --card: #fff;
+    --ink: #14122B;
+    --muted: #5A5873;
+    --line: #E3E0EA;
+    --brand: #4B1FA3;
+    --soft: #EFEAFC;
+    --amber: #F59E0B;
+    --shadow: 0 18px 40px rgba(30, 15, 77, .14);
+    color: var(--ink);
+    line-height: 1.5
+}
+
+.aoi * {
+    box-sizing: border-box
+}
+
+@property --p1 {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #2A1270
+}
+
+@property --p2 {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #120833
+}
+
+@property --pg {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #5B2FD1
+}
+
+.aoi a:focus-visible,
+.aoi button:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 2px
+}
+
+.aoi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 48px;
+    align-items: start
+}
+
+.aoi-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px
+}
+
+.aoi-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    text-align: left;
+    font: 600 1.1rem Outfit, sans-serif;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    padding: 12px 18px;
+    cursor: pointer;
+    transition: background .25s, border-color .25s, box-shadow .25s
+}
+
+.aoi-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18%;
+    bottom: 18%;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--a, var(--brand));
+    transform: scaleY(0);
+    transition: transform .3s
+}
+
+.aoi-row:hover {
+    background: var(--card);
+    border-color: var(--line)
+}
+
+.aoi-row.aoi-on {
+    background: var(--card);
+    border-color: var(--line);
+    box-shadow: 0 8px 22px rgba(30, 15, 77, .08)
+}
+
+.aoi-row.aoi-on::before {
+    transform: scaleY(1)
+}
+
+.aoi-ico {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--a, #4B1FA3) 13%, transparent);
+    color: var(--a, var(--brand));
+    display: grid;
+    place-items: center;
+    flex: none;
+    transition: .3s
+}
+
+.aoi-ico svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.aoi-ico::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c, var(--amber));
+    border: 2px solid var(--card);
+    transform: scale(0);
+    transition: transform .3s .2s
+}
+
+.aoi-row:hover .aoi-ico {
+    transform: translateY(-2px)
+}
+
+.aoi-row.aoi-on .aoi-ico {
+    background: linear-gradient(145deg, var(--a, var(--brand)), var(--b, #2A1270));
+    color: #fff;
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--a, #4B1FA3) 40%, transparent)
+}
+
+.aoi-row.aoi-on .aoi-ico::after {
+    transform: scale(1);
+    animation: aoi-pu 2s infinite
+}
+
+.aoi-row.aoi-on .aoi-ico svg * {
+    stroke-dasharray: 1;
+    animation: aoi-dr .9s ease both
+}
+
+.aoi-ch {
+    margin-left: auto;
+    width: 18px;
+    height: 18px;
+    opacity: .35;
+    transition: .25s;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round
+}
+
+.aoi-row.aoi-on .aoi-ch,
+.aoi-row:hover .aoi-ch {
+    opacity: 1;
+    transform: translateX(3px);
+    color: var(--a, var(--brand))
+}
+
+.aoi-dt {
+    display: none
+}
+
+.aoi-pnl {
+    position: sticky;
+    top: 24px;
+    min-height: 540px;
+    border-radius: 30px;
+    padding: 30px 34px 34px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    background: radial-gradient(circle at 80% 0, var(--pg) 0, transparent 55%), linear-gradient(160deg, var(--p1), var(--p2));
+    transition: --p1 .7s, --p2 .7s, --pg .7s;
+    box-shadow: var(--shadow)
+}
+
+.aoi-pnl::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, .14) 1px, transparent 1.5px);
+    background-size: 22px 22px;
+    -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
+    mask-image: linear-gradient(180deg, #000, transparent 70%)
+}
+
+.aoi-scn {
+    position: relative;
+    margin: 0 -6px;
+    transition: transform .2s;
+    animation: aoi-in .6s both
+}
+
+.aoi-sc {
+    width: 100%;
+    display: block;
+    transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .25s
+}
+
+.aoi-bt {
+    position: relative;
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+    justify-content: space-between
+}
+
+.aoi-h3 {
+    font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+    line-height: 1.15;
+    margin: 0 0 12px;
+    letter-spacing: -.02em;
+    font-weight: 700;
+    max-width: 430px
+}
+
+.aoi-h3 .aoi-w {
+    display: inline-block;
+    margin-right: .26em;
+    animation: aoi-in .6s var(--d) both;
+    background: linear-gradient(180deg, #fff 30%, var(--lt, #CFC0FF));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent
+}
+
+.aoi-bt p {
+    margin: 0;
+    color: rgba(255, 255, 255, .78);
+    max-width: 420px;
+    font-size: 1.05rem;
+    animation: aoi-in .6s .35s both
+}
+
+.aoi-cta {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--ac, var(--amber));
+    color: #1B1200;
+    text-decoration: none;
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--ac, #F59E0B) 40%, transparent);
+    transition: transform .2s
+}
+
+.aoi-cta:hover {
+    transform: scale(1.1) rotate(-8deg)
+}
+
+.aoi-cta svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.aoi-prog {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--ac, var(--amber));
+    width: 0
+}
+
+.aoi-prog.aoi-run {
+    animation: aoi-pr 5s linear forwards
+}
+
+@keyframes aoi-pr {
+    to {
+        width: 100%
+    }
+}
+
+@keyframes aoi-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px)
+    }
+}
+
+/* scene animation kit */
+.aoi-sc * {
+    transform-box: fill-box;
+    transform-origin: center
+}
+
+.aoi-gl {
+    fill: rgba(255, 255, 255, .08);
+    stroke: rgba(255, 255, 255, .28)
+}
+
+.aoi-fl {
+    animation: aoi-fl 4s ease-in-out infinite
+}
+
+@keyframes aoi-fl {
+    50% {
+        transform: translateY(-8px)
+    }
+}
+
+.aoi-pu {
+    animation: aoi-pu 2s ease-in-out infinite
+}
+
+@keyframes aoi-pu {
+    50% {
+        transform: scale(1.18)
+    }
+}
+
+.aoi-pp {
+    animation: aoi-pp .6s var(--d, 0s) both cubic-bezier(.3, 1.6, .5, 1)
+}
+
+@keyframes aoi-pp {
+    from {
+        transform: scale(0)
+    }
+}
+
+.aoi-sp {
+    animation: aoi-sp var(--t, 8s) linear infinite
+}
+
+.aoi-sp.aoi-r {
+    animation-direction: reverse
+}
+
+@keyframes aoi-sp {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+.aoi-wv {
+    animation: aoi-wv 2s var(--d, 0s) infinite both
+}
+
+@keyframes aoi-wv {
+    0% {
+        opacity: 0
+    }
+
+    40% {
+        opacity: 1
+    }
+
+    100% {
+        opacity: 0
+    }
+}
+
+.aoi-bl {
+    animation: aoi-bl 1s steps(2) infinite
+}
+
+@keyframes aoi-bl {
+    50% {
+        opacity: 0
+    }
+}
+
+.aoi-sg {
+    stroke-dasharray: 3 7;
+    animation: aoi-sg 1.2s linear infinite
+}
+
+@keyframes aoi-sg {
+    to {
+        stroke-dashoffset: -20
+    }
+}
+
+.aoi-up {
+    animation: aoi-up 3s ease-in-out infinite
+}
+
+@keyframes aoi-up {
+
+    0%,
+    100% {
+        transform: translateY(8px)
+    }
+
+    50% {
+        transform: translateY(-10px)
+    }
+}
+
+.aoi-dr {
+    stroke-dasharray: 1;
+    animation: aoi-dr 1.6s .3s both
+}
+
+@keyframes aoi-dr {
+    from {
+        stroke-dashoffset: 1
+    }
+
+    to {
+        stroke-dashoffset: 0
+    }
+}
+
+.aoi-dl {
+    stroke-dasharray: 1;
+    animation: aoi-dl 2.8s linear infinite
+}
+
+@keyframes aoi-dl {
+    from {
+        stroke-dashoffset: 1
+    }
+
+    60% {
+        stroke-dashoffset: 0
+    }
+
+    to {
+        stroke-dashoffset: -1
+    }
+}
+
+.aoi-gr {
+    transform-origin: 50% 100%;
+    animation: aoi-gr .9s var(--d, 0s) both cubic-bezier(.3, 1.3, .5, 1)
+}
+
+@keyframes aoi-gr {
+    from {
+        transform: scaleY(0)
+    }
+}
+
+.aoi-gx {
+    transform-origin: 0 50%;
+    animation: aoi-gx .9s var(--d, 0s) both
+}
+
+@keyframes aoi-gx {
+    from {
+        transform: scaleX(0)
+    }
+}
+
+.aoi-gxl {
+    transform-origin: 0 50%;
+    animation: aoi-gx 3s ease-in-out infinite alternate
+}
+
+.aoi-rk {
+    transform-box: view-box;
+    transform-origin: 180px 60px;
+    animation: aoi-rk 4s ease-in-out infinite
+}
+
+@keyframes aoi-rk {
+
+    0%,
+    100% {
+        transform: rotate(-5deg)
+    }
+
+    50% {
+        transform: rotate(5deg)
+    }
+}
+
+.aoi-cu {
+    animation: aoi-cu 5s ease-in-out infinite
+}
+
+@keyframes aoi-cu {
+
+    0%,
+    100% {
+        transform: translate(80px, 140px)
+    }
+
+    35% {
+        transform: translate(190px, 120px)
+    }
+
+    70% {
+        transform: translate(245px, 80px)
+    }
+}
+
+@media (max-width:980px) {
+    .aoi-grid {
+        grid-template-columns: 1fr
+    }
+
+    .aoi-pnl {
+        display: none
+    }
+
+    .aoi-row.aoi-on+.aoi-dt {
+        display: block;
+        padding: 4px 18px 16px 82px;
+        animation: aoi-in .4s both
+    }
+
+    .aoi-dt p {
+        margin: 0 0 12px;
+        color: var(--muted)
+    }
+
+    .aoi-dt .aoi-cta {
+        width: 44px;
+        height: 44px
+    }
+}
+
+@media (max-width:560px) {
+    .aoi-row {
+        font-size: 1rem;
+        padding: 10px
+    }
+
+    .aoi-row.aoi-on+.aoi-dt {
+        padding-left: 70px
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    * {
+        animation-duration: .01s !important;
+        animation-iteration-count: 1 !important;
+        transition: none !important
+    }
+
+    .aoi-prog {
+        display: none
+    }
+}

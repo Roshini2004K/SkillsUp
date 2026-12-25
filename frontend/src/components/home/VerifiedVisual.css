@@ -1,0 +1,19 @@
+/* VerifiedVisual.css */
+.spv { width: 100%; height: auto; display: block; pointer-events: none; }
+.spv-rp { fill: none; stroke: #e6c458; stroke-width: 1.2; transform-origin: 340px 170px; animation: spv-rp 4.5s ease-out infinite; }
+.spv-rot { transform-origin: 340px 170px; animation: spv-rt 50s linear infinite; }
+.spv-rot2 { transform-origin: 340px 170px; animation: spv-rt 28s linear infinite reverse; }
+.spv-fl { animation: spv-fl 5s ease-in-out infinite; }
+.spv-fl2 { animation: spv-fl 6s ease-in-out infinite reverse; }
+.spv-sw { animation: spv-sw 4.5s ease-in-out infinite; }
+.spv-tw { transform-box: fill-box; transform-origin: center; animation: spv-tw 2.6s ease-in-out infinite; }
+.spv-gb { animation: spv-gb 3.4s ease-in-out infinite; }
+@keyframes spv-rp { 0% { transform: scale(.9); opacity: .65; } 100% { transform: scale(2.1); opacity: 0; } }
+@keyframes spv-rt { to { transform: rotate(360deg); } }
+@keyframes spv-fl { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes spv-sw { 0% { transform: translateX(-200px); } 55%, 100% { transform: translateX(200px); } }
+@keyframes spv-tw { 0%, 100% { transform: scale(.2); opacity: 0; } 50% { transform: scale(1); opacity: 1; } }
+@keyframes spv-gb { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .spv-rp, .spv-rot, .spv-rot2, .spv-fl, .spv-fl2, .spv-sw, .spv-tw, .spv-gb { animation: none; }
+}

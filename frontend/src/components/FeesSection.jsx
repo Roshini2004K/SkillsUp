@@ -4,6 +4,7 @@ import { getFee, getFeeListNotice } from '../data/fees.config';
 import { usePlatform } from '../context/PlatformContext';
 import { formatCurrencyAmount } from '../services/countryCurrencyService';
 import { coursesService } from '../services/domainServices';
+import { getDefaultCoursePriority, isMbaOrDiplomaCourse } from '../utils/programmeTaxonomy';
 import Reveal from './Reveal';
 
 export default function FeesSection() {
@@ -63,7 +64,10 @@ export default function FeesSection() {
                   </tr>
                 </thead>
                 <tbody id="ft">
-                  {PROGRAMS.slice(0, 8).map((p) => {
+                  {PROGRAMS.slice()
+                    .sort((a, b) => getDefaultCoursePriority(a) - getDefaultCoursePriority(b) || a.id - b.id)
+                    .slice(0, 8)
+                    .map((p) => {
                     const pricing = coursesService.getCoursePriceForCountry(p, countryCode);
                     return (
                       <tr key={p.id}>

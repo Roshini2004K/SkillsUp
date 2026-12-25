@@ -1,0 +1,372 @@
+/* ==========================================================================
+   SkillsPath Reusable Global Design Primitives
+   Creamy White + Warm Ivory + Selective Frosted Glass + Royal Violet
+   ========================================================================== */
+
+/* Hide browser edge scrollbar while keeping page scrolling functional */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.ls-footer-top-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ls-footer-top-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Selective Glass Surfaces ---------- */
+.sp-glass-milky {
+  background: var(--sp-glass-milky);
+  backdrop-filter: var(--sp-blur-md);
+  -webkit-backdrop-filter: var(--sp-blur-md);
+  border: 1px solid var(--sp-glass-border);
+  box-shadow: var(--sp-shadow-glass);
+}
+
+.sp-glass-cream {
+  background: var(--sp-glass-cream);
+  backdrop-filter: var(--sp-blur-md);
+  -webkit-backdrop-filter: var(--sp-blur-md);
+  border: 1px solid var(--sp-border);
+  box-shadow: var(--sp-shadow-sm);
+}
+
+.sp-glass-lavender {
+  background: var(--sp-glass-lavender);
+  backdrop-filter: var(--sp-blur-sm);
+  -webkit-backdrop-filter: var(--sp-blur-sm);
+  border: 1px solid var(--sp-glass-border-lavender);
+  box-shadow: var(--sp-shadow-sm);
+}
+
+/* ---------- Reusable Cards (16px–24px Radii + Soft Warm Shadows) ---------- */
+.sp-card {
+  background: var(--sp-surface-white);
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius-card);
+  padding: var(--sp-card-pad);
+  color: var(--sp-text-primary);
+  box-shadow: var(--sp-shadow-sm);
+  transition:
+    transform var(--sp-dur-base) var(--sp-ease-ui),
+    box-shadow var(--sp-dur-base) var(--sp-ease-ui),
+    border-color var(--sp-dur-base) var(--sp-ease-ui),
+    background-color var(--sp-dur-base) var(--sp-ease-ui);
+}
+
+.sp-card--ivory {
+  background: var(--sp-bg-secondary);
+}
+
+.sp-card--glass {
+  background: var(--sp-glass-milky);
+  backdrop-filter: var(--sp-blur-md);
+  -webkit-backdrop-filter: var(--sp-blur-md);
+  border-color: var(--sp-glass-border);
+  box-shadow: var(--sp-shadow-glass);
+}
+
+.sp-card--lavender {
+  background: var(--sp-glass-lavender);
+  backdrop-filter: var(--sp-blur-sm);
+  -webkit-backdrop-filter: var(--sp-blur-sm);
+  border-color: var(--sp-glass-border-lavender);
+}
+
+.sp-card--lg {
+  border-radius: var(--sp-radius-xl);
+}
+
+.sp-card--compact {
+  border-radius: var(--sp-radius-md);
+}
+
+.sp-card--interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sp-shadow-md);
+  border-color: var(--sp-lavender-secondary);
+}
+
+/* ---------- Reusable Buttons ---------- */
+.sp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--sp-radius-btn);
+  border: 1px solid transparent;
+  font-family: var(--sp-font-sans);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform var(--sp-dur-fast) var(--sp-ease-ui),
+    background var(--sp-dur-fast) var(--sp-ease-ui),
+    border-color var(--sp-dur-fast) var(--sp-ease-ui),
+    color var(--sp-dur-fast) var(--sp-ease-ui),
+    box-shadow var(--sp-dur-base) var(--sp-ease-ui);
+}
+
+.sp-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--sp-focus-ring);
+}
+
+.sp-btn--primary {
+  background: linear-gradient(135deg, var(--sp-primary) 0%, var(--sp-primary-deep) 100%);
+  color: var(--sp-surface-white);
+  border-color: rgba(84, 37, 168, 0.25);
+  box-shadow: var(--sp-shadow-violet);
+}
+
+.sp-btn--primary:hover {
+  background: linear-gradient(135deg, var(--sp-primary-hover) 0%, var(--sp-primary-deep) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 16px 32px -10px rgba(84, 37, 168, 0.5);
+}
+
+.sp-btn--secondary {
+  background: var(--sp-surface-white);
+  color: var(--sp-text-primary);
+  border-color: var(--sp-border);
+  box-shadow: var(--sp-shadow-xs);
+}
+
+.sp-btn--secondary:hover {
+  background: var(--sp-bg-lavender);
+  border-color: var(--sp-lavender-secondary);
+  color: var(--sp-primary-deep);
+  transform: translateY(-1px);
+}
+
+.sp-btn--glass {
+  background: var(--sp-glass-cream);
+  backdrop-filter: var(--sp-blur-sm);
+  -webkit-backdrop-filter: var(--sp-blur-sm);
+  color: var(--sp-text-primary);
+  border-color: var(--sp-border);
+  box-shadow: var(--sp-shadow-xs);
+}
+
+.sp-btn--glass:hover {
+  background: var(--sp-glass-milky);
+  border-color: var(--sp-lavender-secondary);
+  color: var(--sp-primary);
+  transform: translateY(-1px);
+}
+
+.sp-btn--ghost {
+  background: transparent;
+  color: var(--sp-text-primary);
+  border-color: transparent;
+}
+
+.sp-btn--ghost:hover {
+  background: var(--sp-bg-lavender);
+  color: var(--sp-primary);
+}
+
+.sp-btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* ---------- Reusable Badges ---------- */
+.sp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--sp-radius-pill);
+  font-family: var(--sp-font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.sp-badge--lavender {
+  background: var(--sp-glass-lavender);
+  backdrop-filter: var(--sp-blur-sm);
+  -webkit-backdrop-filter: var(--sp-blur-sm);
+  border: 1px solid var(--sp-glass-border-lavender);
+  color: var(--sp-primary-deep);
+}
+
+.sp-badge--cream {
+  background: var(--sp-glass-cream);
+  backdrop-filter: var(--sp-blur-sm);
+  -webkit-backdrop-filter: var(--sp-blur-sm);
+  border: 1px solid var(--sp-border);
+  color: var(--sp-text-primary);
+}
+
+.sp-badge--violet {
+  background: var(--sp-primary);
+  border: 1px solid var(--sp-primary-deep);
+  color: var(--sp-surface-white);
+}
+
+/* ---------- Reusable Glass Icon Containers ---------- */
+.sp-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    var(--sp-glass-lavender, rgba(237, 229, 250, 0.72)) 100%
+  );
+  backdrop-filter: var(--sp-blur-sm);
+  -webkit-backdrop-filter: var(--sp-blur-sm);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(112, 65, 216, 0.08),
+    0 0 0 1px rgba(112, 65, 216, 0.14),
+    0 10px 22px -14px rgba(41, 38, 56, 0.24);
+  color: var(--sp-primary, #7041D8);
+  --adv-icon-fill: rgba(112, 65, 216, 0.16);
+  transition:
+    background var(--sp-dur-base) var(--sp-ease-ui),
+    color var(--sp-dur-base) var(--sp-ease-ui),
+    transform var(--sp-dur-base) var(--sp-ease-ui),
+    border-color var(--sp-dur-base) var(--sp-ease-ui),
+    box-shadow var(--sp-dur-base) var(--sp-ease-ui);
+}
+
+.sp-icon-box--2xs {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+}
+
+.sp-icon-box--xs {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+}
+
+.sp-icon-box--sm {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+}
+
+.sp-icon-box--lg {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--sp-radius-md);
+}
+
+.sp-icon-box--milky {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 253, 248, 0.78) 100%);
+  border-color: rgba(255, 255, 255, 0.94);
+}
+
+.sp-icon-box svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sp-icon-box--sm svg {
+  width: 17px;
+  height: 17px;
+}
+
+.sp-icon-box--xs svg {
+  width: 13px;
+  height: 13px;
+}
+
+.sp-icon-box--2xs svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- Reusable Form Inputs & Selects ---------- */
+.sp-input,
+.sp-select,
+.sp-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--sp-radius-input);
+  border: 1px solid var(--sp-border);
+  background: var(--sp-surface-white);
+  color: var(--sp-text-primary);
+  font-family: var(--sp-font-sans);
+  font-size: 14.5px;
+  font-weight: 500;
+  transition:
+    border-color var(--sp-dur-fast) var(--sp-ease-ui),
+    box-shadow var(--sp-dur-fast) var(--sp-ease-ui),
+    background-color var(--sp-dur-fast) var(--sp-ease-ui);
+}
+
+.sp-input::placeholder,
+.sp-textarea::placeholder {
+  color: var(--sp-text-secondary);
+  opacity: 0.85;
+}
+
+.sp-input:hover,
+.sp-select:hover,
+.sp-textarea:hover {
+  border-color: var(--sp-lavender-secondary);
+}
+
+.sp-input:focus,
+.sp-select:focus,
+.sp-textarea:focus {
+  outline: none;
+  border-color: var(--sp-primary);
+  box-shadow: var(--sp-focus-ring);
+}
+
+.sp-textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-card,
+  .sp-btn,
+  .sp-icon-box,
+  .sp-input,
+  .sp-select,
+  .sp-textarea {
+    transition: none !important;
+  }
+}

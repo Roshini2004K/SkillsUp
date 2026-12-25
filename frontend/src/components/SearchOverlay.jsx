@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { PROGRAMS } from '../data/programs';
 import { QUICK_SEARCHES, SEARCH_SECTIONS } from '../data/navigation';
 import { usePlatform } from '../context/PlatformContext';
 import { formatCurrencyAmount } from '../services/countryCurrencyService';
-import { coursesService } from '../services/domainServices';
+import { coursesService, usePublishedCourses } from '../services/domainServices';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 const TYPEWRITER_PHRASES = [
@@ -23,6 +22,7 @@ export default function SearchOverlay({
   containerRef,
 }) {
   const { countryCode } = usePlatform();
+  const { courses } = usePublishedCourses();
   const inputRef = useRef(null);
   const resultsRef = useRef(null);
   const reducedMotion = useReducedMotion();
@@ -104,9 +104,15 @@ export default function SearchOverlay({
   const tokens = trimmed ? trimmed.split(/\s+/) : [];
 
   const matchedPrograms = trimmed
-    ? PROGRAMS.filter((p) =>
-        tokens.every((t) => `${p.title} ${p.field} ${p.level}`.toLowerCase().includes(t))
-      ).slice(0, 5)
+    ? courses
+        .filter((p) =>
+          tokens.every((t) =>
+            `${p.title} ${p.field} ${p.level} ${p.degree || ''} ${p.university || ''}`
+              .toLowerCase()
+              .includes(t)
+          )
+        )
+        .slice(0, 5)
     : [];
 
   const matchedSections = trimmed

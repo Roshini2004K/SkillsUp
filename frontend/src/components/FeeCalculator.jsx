@@ -2,10 +2,9 @@ import { useId, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { usePlatform } from '../context/PlatformContext';
 import { formatCurrencyAmount } from '../services/countryCurrencyService';
-import { coursesService } from '../services/domainServices';
+import { coursesService, usePublishedCourses } from '../services/domainServices';
 import { CALCULATOR_CONFIG, computeMonthlyEmi, computeTotalPayable } from '../data/fees';
 import { getFeeListNotice } from '../data/fees.config';
-import { PROGRAMS } from '../data/programs';
 
 export default function FeeCalculator({
   fee,
@@ -16,19 +15,20 @@ export default function FeeCalculator({
   onCtaClick,
 }) {
   const { countryCode, currencyCode } = usePlatform();
+  const { courses } = usePublishedCourses();
   const fmt = (val) => formatCurrencyAmount(val, countryCode);
   const sliderId = useId();
   const tenureGroupId = useId();
 
   const marketBounds = useMemo(() => {
     const step = currencyCode === 'INR' ? config.step || 5000 : currencyCode === 'AED' ? 500 : 100;
-    const marketFees = PROGRAMS.map(
+    const marketFees = (courses.length > 0 ? courses : [{ fee: 75000 }]).map(
       (p) => coursesService.getCoursePriceForCountry(p, countryCode).totalFee
     );
     const min = Math.floor(Math.min(...marketFees) / step) * step;
     const max = Math.ceil(Math.max(...marketFees) / step) * step;
     return { min, max, step };
-  }, [countryCode, config.step]);
+  }, [courses, countryCode, currencyCode, config.step]);
 
   const minVal = Math.min(marketBounds.min, fee);
   const maxVal = Math.max(marketBounds.max, fee);

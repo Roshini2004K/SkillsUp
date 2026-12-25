@@ -12,6 +12,7 @@ export const MORE_DROPDOWN_LINKS = [
   { label: 'Alumni Stories', href: '/stories' },
   { label: 'FAQs', href: '/faq' },
   { label: 'Contact', href: '/contact' },
+  { label: 'Student Portal', href: '/student' },
 ];
 
 export const EXPLORE_NAV_ITEMS = [

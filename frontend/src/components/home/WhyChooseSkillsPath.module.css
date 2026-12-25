@@ -1,0 +1,700 @@
+.section {
+  --sp-purple-900: #2a1450;
+  --sp-purple-800: #3b1a6b;
+  --sp-purple-700: #4a1f8a;
+  --sp-purple-500: #7c4dcc;
+  --sp-lavender-100: #efe5fa;
+  --sp-lavender-border: #e6dcf2;
+  --sp-gold-600: #a8821a;
+  --sp-gold-500: #c9a227;
+  --sp-gold-300: #f1d36b;
+  --sp-cream: #faf7fc;
+  --sp-text: #6b5a85;
+  --sp-green: #1d9e75;
+
+  position: relative;
+  overflow: hidden;
+  background: var(--sp-cream);
+  padding-block: 72px;
+}
+
+/* Decorative floating gold diamond outlines */
+.floatDiamond {
+  position: absolute;
+  border: 1px solid #d9b94a;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  will-change: transform;
+}
+
+.floatDiamondLeft {
+  width: 90px;
+  height: 90px;
+  top: 72px;
+  left: 32px;
+  animation: sp-diamond-drift-1 8.5s ease-in-out infinite;
+}
+
+.floatDiamondRight {
+  width: 60px;
+  height: 60px;
+  top: 120px;
+  right: 40px;
+  animation: sp-diamond-drift-2 10.5s ease-in-out infinite;
+}
+
+.floatDiamondBottom {
+  width: 46px;
+  height: 46px;
+  bottom: 28px;
+  left: 50%;
+  animation: sp-diamond-drift-3 7.5s ease-in-out infinite;
+}
+
+@keyframes sp-diamond-drift-1 {
+  0%, 100% {
+    transform: rotate(45deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(45deg) translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes sp-diamond-drift-2 {
+  0%, 100% {
+    transform: rotate(45deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(45deg) translate3d(-6px, 10px, 0);
+  }
+}
+
+@keyframes sp-diamond-drift-3 {
+  0%, 100% {
+    transform: translateX(-50%) rotate(45deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translateX(-50%) rotate(45deg) translate3d(6px, -10px, 0);
+  }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 80%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding-inline: 24px;
+  box-sizing: border-box;
+}
+
+.head {
+  margin: 0 auto 36px;
+  max-width: 640px;
+  text-align: center;
+}
+
+.heading {
+  margin: 0 0 12px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--sp-purple-800);
+}
+
+.headingLine {
+  display: block;
+}
+
+.headingAccent {
+  display: inline-block;
+  margin-top: 2px;
+  padding-inline: 0.16em 0.18em;
+  color: #c85b0f;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  border-radius: 4px;
+  background: linear-gradient(180deg, transparent 64%, rgba(200, 91, 15, 0.15) 64%);
+}
+
+.subcopy {
+  margin: 0 auto;
+  max-width: 520px;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--sp-text);
+}
+
+/* 3-column Grid (>=1024px) */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 22px 24px;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid var(--sp-lavender-border);
+}
+
+/* Row 1 Left (spans 2 of 3 columns): Featured Royal Purple */
+.tileFeatured {
+  grid-column: span 2;
+  background: var(--sp-purple-800);
+  border-color: var(--sp-purple-800);
+  color: #ffffff;
+  overflow: hidden;
+  padding: 28px;
+  min-height: 270px;
+  display: flex;
+  align-items: center;
+}
+
+.featuredCopy {
+  position: relative;
+  z-index: 2;
+  max-width: 46%;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sp-gold-300);
+  margin-top: 4px;
+}
+
+.featuredTitle {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.featuredDesc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #d9c9f0;
+}
+
+.featuredLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin-top: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sp-gold-300);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: gap 0.18s ease, opacity 0.18s ease;
+}
+
+.featuredLink:hover {
+  gap: 10px;
+  opacity: 0.9;
+}
+
+.featuredLink:focus-visible {
+  outline: 2px solid var(--sp-gold-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.featuredVisual {
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(460px, 58%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Row 1 Right: Multiple Academic Tracks */
+.tileTracks {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.tracksTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tracksMiniStack {
+  display: grid;
+  gap: 7px;
+  min-width: 148px;
+}
+
+.trackMiniCard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--sp-lavender-border);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sp-purple-800);
+}
+
+.trackMiniMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 1;
+}
+
+.trackSkeleton {
+  width: 24px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--sp-lavender-100);
+}
+
+.trackMiniCard:nth-child(2) {
+  transform: translateX(-8px);
+}
+
+.trackMiniCard:nth-child(3) {
+  transform: translateX(4px);
+}
+
+/* Row 2 Left: World-Class Programme Choices */
+.tileChoices {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.choicesCopy {
+  display: grid;
+  gap: 14px;
+}
+
+.choicesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ratingMiniCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--sp-lavender-border);
+}
+
+.ratingMiniTop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ratingSkeleton {
+  height: 5px;
+  flex: 1;
+  border-radius: 999px;
+  background: var(--sp-lavender-100);
+}
+
+.ratingStars {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--sp-gold-500);
+  line-height: 1;
+}
+
+/* Row 2 Center: Clear Program Information */
+.tileInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.infoTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.infoChecklistCard {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--sp-lavender-border);
+  display: grid;
+  gap: 6px;
+  min-width: 96px;
+}
+
+.infoCheckRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.infoCheckMark {
+  color: var(--sp-green);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.infoCheckBar {
+  height: 4px;
+  flex: 1;
+  border-radius: 999px;
+  background: var(--sp-lavender-100);
+}
+
+/* Row 2 Right: Flexible Payment Options */
+.tilePayments {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.paymentsCopy {
+  display: grid;
+  gap: 14px;
+}
+
+.fundingRows {
+  display: grid;
+  gap: 8px;
+}
+
+.fundingRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--sp-lavender-border);
+}
+
+.fundingDot {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(29, 158, 117, 0.14);
+  color: var(--sp-green);
+  font-size: 9.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fundingBar {
+  height: 5px;
+  flex: 1;
+  border-radius: 999px;
+  background: var(--sp-lavender-100);
+}
+
+.fundingPill {
+  width: 26px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--sp-gold-500);
+  opacity: 0.35;
+  flex-shrink: 0;
+}
+
+.tileTitle {
+  margin: 0 0 6px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--sp-purple-800);
+  line-height: 1.25;
+}
+
+.tileDesc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--sp-text);
+}
+
+/* Tablet: 640px - 1023px (2 columns, featured spans 2) */
+@media (max-width: 1023px) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tileFeatured {
+    grid-column: span 2;
+  }
+
+  .featuredCopy {
+    max-width: 50%;
+  }
+}
+
+/* Featured visual stacks below text under 700px */
+@media (max-width: 700px) {
+  .tileFeatured {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .featuredCopy {
+    max-width: 100%;
+  }
+
+  .featuredVisual {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: 360px;
+    margin: 16px auto 0;
+  }
+}
+
+/* Mobile: < 640px (1 column) */
+@media (max-width: 639px) {
+  .section {
+    padding-block: 48px;
+  }
+
+  .container {
+    width: 100%;
+  }
+
+  .bento {
+    grid-template-columns: 1fr;
+  }
+
+  .tileFeatured {
+    grid-column: span 1;
+    padding: 22px 20px;
+  }
+
+  .floatDiamondLeft {
+    width: 64px;
+    height: 64px;
+    left: -12px;
+  }
+
+  .floatDiamondRight {
+    width: 44px;
+    height: 44px;
+    right: -10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floatDiamond,
+  .tile,
+  .featuredLink,
+  :global(.sp-card),
+  :global(.sp-card)::before,
+  :global(.sp-card__title),
+  :global(.sp-card__title)::after,
+  :global(.sp-card__desc),
+  :global(.sp-arrow),
+  .trackMiniCard,
+  .ratingMiniCard,
+  .infoChecklistCard,
+  .fundingRow {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .tile:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Card Hover & Focus-Within Effects (Desktop / Fine Pointer)
+   ========================================================================== */
+
+:global(.sp-arrow) {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  color: var(--sp-gold-300);
+  opacity: 0;
+  transform: translateX(-8px);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :global(.sp-card) {
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+
+  :global(.sp-card:not(.sp-card--featured))::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--card-hover-bg, var(--sp-purple-800));
+    transform: translateY(101%);
+    transition: transform 0.45s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  .tileTracks::before {
+    --card-hover-bg: #134e4a;
+  }
+
+  .tileChoices::before {
+    --card-hover-bg: #1e3a8a;
+  }
+
+  .tileInfo::before {
+    --card-hover-bg: #1e293b;
+  }
+
+  .tilePayments::before {
+    --card-hover-bg: #6b1d45;
+  }
+
+  :global(.sp-card:not(.sp-card--featured):hover)::before,
+  :global(.sp-card:not(.sp-card--featured):focus-within)::before {
+    transform: translateY(0);
+  }
+
+  :global(.sp-card:not(.sp-card--featured):hover),
+  :global(.sp-card:not(.sp-card--featured):focus-within) {
+    border-color: var(--sp-gold-500);
+    transform: translateY(-4px);
+  }
+
+  /* Featured card: no wipe, keep border/background unchanged; optionally speed up float */
+  :global(.sp-card--featured:hover) :global(.spv-fl) {
+    animation-duration: 3.5s;
+  }
+
+  /* White card title, underline & description */
+  :global(.sp-card:not(.sp-card--featured)) :global(.sp-card__title) {
+    transition: color 0.3s 0.1s ease;
+  }
+
+  :global(.sp-card:not(.sp-card--featured)) :global(.sp-card__title)::after {
+    content: "";
+    display: block;
+    height: 1.5px;
+    width: 0;
+    background: var(--sp-gold-300);
+    margin-top: 4px;
+    transition: width 0.4s 0.15s ease;
+  }
+
+  :global(.sp-card:not(.sp-card--featured)) :global(.sp-card__desc) {
+    transition: color 0.3s 0.1s ease;
+  }
+
+  :global(.sp-card:not(.sp-card--featured):hover) :global(.sp-card__title),
+  :global(.sp-card:not(.sp-card--featured):focus-within) :global(.sp-card__title) {
+    color: #ffffff;
+  }
+
+  :global(.sp-card:not(.sp-card--featured):hover) :global(.sp-card__title)::after,
+  :global(.sp-card:not(.sp-card--featured):focus-within) :global(.sp-card__title)::after {
+    width: 44px;
+  }
+
+  :global(.sp-card:not(.sp-card--featured):hover) :global(.sp-card__desc),
+  :global(.sp-card:not(.sp-card--featured):focus-within) :global(.sp-card__desc) {
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  /* Arrow slide-in */
+  :global(.sp-arrow) {
+    transition: opacity 0.35s 0.15s ease, transform 0.35s 0.15s ease;
+  }
+
+  :global(.sp-card:not(.sp-card--featured):hover) :global(.sp-arrow),
+  :global(.sp-card:not(.sp-card--featured):focus-within) :global(.sp-arrow) {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Inner illustrations recolor on hover */
+  .trackMiniCard,
+  .ratingMiniCard,
+  .infoChecklistCard,
+  .fundingRow {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  }
+
+  :global(.sp-card:not(.sp-card--featured):hover) .trackMiniCard,
+  :global(.sp-card:not(.sp-card--featured):focus-within) .trackMiniCard,
+  :global(.sp-card:not(.sp-card--featured):hover) .ratingMiniCard,
+  :global(.sp-card:not(.sp-card--featured):focus-within) .ratingMiniCard,
+  :global(.sp-card:not(.sp-card--featured):hover) .infoChecklistCard,
+  :global(.sp-card:not(.sp-card--featured):focus-within) .infoChecklistCard,
+  :global(.sp-card:not(.sp-card--featured):hover) .fundingRow,
+  :global(.sp-card:not(.sp-card--featured):focus-within) .fundingRow {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(241, 211, 107, 0.4);
+    color: #ffffff;
+  }
+
+  :global(.sp-card:not(.sp-card--featured):hover) .trackMiniCard svg,
+  :global(.sp-card:not(.sp-card--featured):focus-within) .trackMiniCard svg,
+  :global(.sp-card:not(.sp-card--featured):hover) .ratingMiniCard svg,
+  :global(.sp-card:not(.sp-card--featured):focus-within) .ratingMiniCard svg {
+    stroke: var(--sp-gold-300);
+  }
+
+  :global(.sp-card:not(.sp-card--featured):hover) .trackSkeleton,
+  :global(.sp-card:not(.sp-card--featured):focus-within) .trackSkeleton,
+  :global(.sp-card:not(.sp-card--featured):hover) .ratingSkeleton,
+  :global(.sp-card:not(.sp-card--featured):focus-within) .ratingSkeleton,
+  :global(.sp-card:not(.sp-card--featured):hover) .infoCheckBar,
+  :global(.sp-card:not(.sp-card--featured):focus-within) .infoCheckBar,
+  :global(.sp-card:not(.sp-card--featured):hover) .fundingBar,
+  :global(.sp-card:not(.sp-card--featured):focus-within) .fundingBar {
+    background: rgba(255, 255, 255, 0.28);
+  }
+}
+
+@media (hover: none) {
+  :global(.sp-arrow) {
+    display: none;
+  }
+}

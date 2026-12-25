@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillsPath — Course Catalog &amp; Programme Discovery</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'navy-surface': '#0D152B',
+                        'navy-surface-elevated': '#162242',
+                        'navy-on-surface': '#F8FAFC',
+                        'navy-on-surface-muted': '#CBD5E1',
+                        'coral': '#D95D4B',
+                        'coral-soft': '#FDF2F0',
+                        'muted-orange': '#B2622D',
+                        'muted-orange-soft': '#FFF4EC',
+                        'lavender': '#EBDDFF',
+                        'lavender-soft': '#F7F3FF',
+                        'success': '#15803D',
+                        'success-soft': '#ECFDF5',
+                        'light-primary': '#420093',
+                        'light-on-primary': '#FFFFFF',
+                        'light-primary-container': '#5B21B6',
+                        'light-on-primary-container': '#FFFFFF',
+                        'light-secondary': '#68548F',
+                        'light-on-secondary': '#FFFFFF',
+                        'light-secondary-container': '#EBDDFF',
+                        'light-on-secondary-container': '#250059',
+                        'light-tertiary': '#934B16',
+                        'light-on-tertiary': '#FFFFFF',
+                        'light-tertiary-container': '#FFEDE5',
+                        'light-on-tertiary-container': '#522300',
+                        'light-error': '#BA1A1A',
+                        'light-on-error': '#FFFFFF',
+                        'light-error-container': '#FFDAD6',
+                        'light-on-error-container': '#93000A',
+                        'light-background': '#FAF8F5',
+                        'light-on-background': '#0F172A',
+                        'light-surface': '#FAF8F5',
+                        'light-surface-dim': '#EFECE6',
+                        'light-surface-bright': '#FFFFFF',
+                        'light-surface-container-lowest': '#FFFFFF',
+                        'light-surface-container-low': '#F5F2EC',
+                        'light-surface-container': '#EFECE6',
+                        'light-surface-container-high': '#E7E3DC',
+                        'light-surface-container-highest': '#DFDBD2',
+                        'light-on-surface': '#0F172A',
+                        'light-surface-variant': '#E8DFF2',
+                        'light-on-surface-variant': '#334155',
+                        'light-outline': '#64748B',
+                        'light-outline-variant': '#CBD5E1',
+                        'light-inverse-surface': '#0D152B',
+                        'light-inverse-on-surface': '#F8FAFC',
+                        'light-inverse-primary': '#D3BBFF',
+                        'dark-primary': '#D3BBFF',
+                        'dark-on-primary': '#3F008D',
+                        'dark-primary-container': '#5B21B6',
+                        'dark-on-primary-container': '#EBDDFF',
+                        'dark-secondary': '#D3BBFE',
+                        'dark-on-secondary': '#38255D',
+                        'dark-secondary-container': '#503C76',
+                        'dark-on-secondary-container': '#EBDDFF',
+                        'dark-tertiary': '#FFB68B',
+                        'dark-on-tertiary': '#522300',
+                        'dark-tertiary-container': '#783600',
+                        'dark-on-tertiary-container': '#FFDBC8',
+                        'dark-error': '#FFB4AB',
+                        'dark-on-error': '#690005',
+                        'dark-error-container': '#93000A',
+                        'dark-on-error-container': '#FFDAD6',
+                        'dark-background': '#0D152B',
+                        'dark-on-background': '#F8FAFC',
+                        'dark-surface': '#0D152B',
+                        'dark-surface-dim': '#090F20',
+                        'dark-surface-bright': '#1E293B',
+                        'dark-surface-container-lowest': '#080D1C',
+                        'dark-surface-container-low': '#131C36',
+                        'dark-surface-container': '#162242',
+                        'dark-surface-container-high': '#1E2D52',
+                        'dark-surface-container-highest': '#273863',
+                        'dark-on-surface': '#F8FAFC',
+                        'dark-surface-variant': '#334155',
+                        'dark-on-surface-variant': '#CBD5E1',
+                        'dark-outline': '#94A3B8',
+                        'dark-outline-variant': '#334155',
+                        'dark-inverse-surface': '#FAF8F5',
+                        'dark-inverse-on-surface': '#0F172A',
+                        'dark-inverse-primary': '#5B21B6',
+                    },
+                    borderRadius: {
+                        'sm': '6px',
+                        'DEFAULT': '10px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section-sm': '48px',
+                        'section-md': '72px',
+                        'section-lg': '96px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Red Hat Text"', 'sans-serif'],
+                        'headline': ['"Red Hat Text"', 'sans-serif'],
+                        'title': ['"Instrument Sans"', 'sans-serif'],
+                        'body': ['"Instrument Sans"', 'sans-serif'],
+                        'label': ['"Instrument Sans"', 'sans-serif'],
+                        'mono': ['"Spline Sans Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.75px', fontWeight: '700' }],
+                        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+                        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '700' }],
+                        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '700' }],
+                        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+                        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+                        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+                        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+                        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+                        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+                        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'card-hover': '240ms',
+                        'surface-enter': '400ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'card-hover': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+                        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .cat-card {
+            transition: transform 240ms cubic-bezier(0.2, 0, 0, 1), box-shadow 240ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms ease-out;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cat-card {
+                transition: none !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-light-background text-light-on-background font-body antialiased selection:bg-lavender selection:text-light-primary">
+    <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+        <!-- STICKY NAVIGATION (EXISTING SKILLSPATH SHELL) -->
+        <header
+            class="sticky top-0 z-50 bg-light-surface-container-lowest/95 backdrop-blur-md border-b border-light-outline-variant/60">
+            <div
+                class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg h-20 flex items-center justify-between gap-gutter-md">
+                <!-- Left Cluster: Brand Logo + Search Pill -->
+                <div class="flex items-center gap-gutter-md lg:gap-gutter-lg min-w-0">
+                    <a href="../skillsup-homepage/SkillsUpHomepage.html"
+                        class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm">
+                        <span
+                            class="w-9 h-9 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary shadow-sm">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M4 17L10.5 7L14.5 13L20 5" stroke="currentColor" stroke-width="2.4"
+                                    stroke-linecap="round" stroke-linejoin="round"></path>
+                                <path d="M16 5H20V9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                                    stroke-linejoin="round"></path>
+                            </svg>
+                        </span>
+                        <span class="font-headline text-headline-sm text-light-on-surface tracking-tight"
+                            data-design-text-token="headline-sm">SkillsPath</span>
+                    </a>
+
+                    <!-- Navbar Search Bar -->
+                    <form onsubmit="event.preventDefault(); syncSearchFromNav();"
+                        class="hidden md:flex items-center relative w-56 xl:w-72">
+                        <span
+                            class="material-symbols-outlined absolute left-3.5 text-title-md text-light-outline pointer-events-none"
+                            aria-hidden="true">search</span>
+                        <input id="nav-search-input" type="search" aria-label="Search courses, universities"
+                            placeholder="Search courses, universities"
+                            class="w-full rounded-full border border-light-outline-variant/80 bg-light-surface-container-lowest pl-10 pr-4 py-2 font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/15 transition-colors">
+                    </form>
+                </div>
+
+                <!-- Right Cluster: Navigation Links, More Dropdown & Get Started CTA -->
+                <div class="hidden lg:flex items-center gap-gutter-md xl:gap-gutter-lg shrink-0">
+                    <nav class="flex items-center gap-gutter-md xl:gap-gutter-lg" aria-label="Primary navigation">
+                        <div class="relative group">
+                            <a href="#catalogue-section" aria-current="page"
+                                class="inline-flex items-center gap-1 py-2 font-label text-label-lg text-light-primary border-b-2 border-light-primary whitespace-nowrap">
+                                <span data-design-text-token="label-lg">Our Courses</span>
+                                <span
+                                    class="material-symbols-outlined text-title-md transition-transform duration-state-change group-hover:rotate-180"
+                                    aria-hidden="true">expand_more</span>
+                            </a>
+                            <div
+                                class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-card-hover absolute left-0 top-full pt-2 w-72 z-50">
+                                <div
+                                    class="bg-light-surface-container-lowest border border-light-outline-variant/70 rounded-lg shadow-lg p-gutter-sm flex flex-col gap-1">
+                                    <button type="button" onclick="quickQualFilter(&#39;MBA&#39;)"
+                                        class="text-left px-gutter-md py-gutter-sm rounded-md hover:bg-lavender-soft transition-colors flex items-center justify-between">
+                                        <span class="font-title text-title-md text-light-on-surface"
+                                            data-design-text-token="title-md">MBA Programmes</span>
+                                        <span class="material-symbols-outlined text-light-primary text-title-md"
+                                            aria-hidden="true">arrow_forward</span>
+                                    </button>
+                                    <button type="button" onclick="quickQualFilter(&#39;Postgraduate Diploma&#39;)"
+                                        class="text-left px-gutter-md py-gutter-sm rounded-md hover:bg-lavender-soft transition-colors flex items-center justify-between">
+                                        <span class="font-title text-title-md text-light-on-surface"
+                                            data-design-text-token="title-md">Postgraduate Diplomas</span>
+                                        <span class="material-symbols-outlined text-light-primary text-title-md"
+                                            aria-hidden="true">arrow_forward</span>
+                                    </button>
+                                    <a href="../skillspath-course-detail/SkillsPathCourseDetail.html"
+                                        class="px-gutter-md py-gutter-sm rounded-md hover:bg-lavender-soft transition-colors flex items-center justify-between">
+                                        <span class="font-title text-title-md text-light-on-surface"
+                                            data-design-text-token="title-md">Sample MBA Details</span>
+                                        <span class="material-symbols-outlined text-light-primary text-title-md"
+                                            aria-hidden="true">arrow_forward</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="../skillspath-admission/SkillsPathAdmissionPage.html"
+                            class="py-2 font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change whitespace-nowrap">
+                            <span data-design-text-token="label-lg">Admissions</span>
+                        </a>
+
+                        <a href="../skillsup-homepage/SkillsUpHomepage.html#why-skillsup"
+                            class="py-2 font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change whitespace-nowrap">
+                            <span data-design-text-token="label-lg">Why SkillsPath</span>
+                        </a>
+
+                        <a href="#help-choose"
+                            class="py-2 font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change whitespace-nowrap">
+                            <span data-design-text-token="label-lg">Career Support</span>
+                        </a>
+
+                        <a href="#admissions-support"
+                            class="py-2 font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change whitespace-nowrap">
+                            <span data-design-text-token="label-lg">Contact</span>
+                        </a>
+
+                        <div class="relative group">
+                            <button type="button"
+                                class="inline-flex items-center gap-1 py-2 font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change whitespace-nowrap">
+                                <span data-design-text-token="label-lg">More</span>
+                                <span
+                                    class="material-symbols-outlined text-title-md transition-transform duration-state-change group-hover:rotate-180"
+                                    aria-hidden="true">expand_more</span>
+                            </button>
+                            <div
+                                class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-card-hover absolute right-0 top-full pt-2 w-60 z-50">
+                                <div
+                                    class="bg-light-surface-container-lowest border border-light-outline-variant/70 rounded-lg shadow-lg p-gutter-sm flex flex-col gap-1">
+                                    <a href="../skillsup-universities/SkillsUpUniversities.html"
+                                        class="px-gutter-md py-gutter-sm rounded-md hover:bg-lavender-soft transition-colors font-body text-body-md text-light-on-surface"
+                                        data-design-text-token="body-md">Universities</a>
+                                    <a href="#featured-section"
+                                        class="px-gutter-md py-gutter-sm rounded-md hover:bg-lavender-soft transition-colors font-body text-body-md text-light-on-surface"
+                                        data-design-text-token="body-md">Featured Programmes</a>
+                                    <a href="#faq-section"
+                                        class="px-gutter-md py-gutter-sm rounded-md hover:bg-lavender-soft transition-colors font-body text-body-md text-light-on-surface"
+                                        data-design-text-token="body-md">Catalog FAQ</a>
+                                    <a href="../skillspath-admission/SkillsPathAdmissionPage.html#status-tracking"
+                                        class="px-gutter-md py-gutter-sm rounded-md hover:bg-lavender-soft transition-colors font-body text-body-md text-light-on-surface border-t border-light-outline-variant/40 mt-1 pt-2"
+                                        data-design-text-token="body-md">Track Application</a>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+
+                    <a href="../skillspath-admission/SkillsPathAdmissionPage.html#application-form"
+                        data-component-id="button-primary" data-component-type="button" data-component-variant="primary"
+                        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:bg-light-primary-container hover:-translate-y-0.5 whitespace-nowrap shadow-sm">
+                        <span data-design-text-token="label-lg">Get Started</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+                    class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low shrink-0">
+                    <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation Drawer -->
+            <div id="mobile-menu" hidden
+                class="lg:hidden border-t border-light-outline-variant/60 bg-light-surface-container-lowest px-gutter-md py-gutter-lg">
+                <nav class="flex flex-col gap-gutter-sm" aria-label="Mobile navigation">
+                    <a href="#catalogue-section"
+                        class="px-gutter-md py-2.5 rounded-md font-label text-label-lg text-light-primary bg-lavender-soft"
+                        data-design-text-token="label-lg">Our Courses</a>
+                    <a href="../skillspath-admission/SkillsPathAdmissionPage.html"
+                        class="px-gutter-md py-2.5 rounded-md font-label text-label-lg text-light-on-surface hover:bg-lavender-soft"
+                        data-design-text-token="label-lg">Admissions</a>
+                    <a href="../skillsup-homepage/SkillsUpHomepage.html#why-skillsup"
+                        class="px-gutter-md py-2.5 rounded-md font-label text-label-lg text-light-on-surface hover:bg-lavender-soft"
+                        data-design-text-token="label-lg">Why SkillsPath</a>
+                    <a href="#help-choose"
+                        class="px-gutter-md py-2.5 rounded-md font-label text-label-lg text-light-on-surface hover:bg-lavender-soft"
+                        data-design-text-token="label-lg">Career Support</a>
+                    <a href="#admissions-support"
+                        class="px-gutter-md py-2.5 rounded-md font-label text-label-lg text-light-on-surface hover:bg-lavender-soft"
+                        data-design-text-token="label-lg">Contact</a>
+                    <div
+                        class="pt-gutter-sm mt-gutter-xs border-t border-light-outline-variant/50 flex items-center gap-gutter-sm">
+                        <a href="#featured-section"
+                            class="flex-1 text-center py-2.5 rounded-full border border-light-outline-variant font-label text-label-lg text-light-on-surface"
+                            data-design-text-token="label-lg">Featured</a>
+                        <a href="../skillspath-admission/SkillsPathAdmissionPage.html#application-form"
+                            class="flex-1 text-center py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg"
+                            data-design-text-token="label-lg">Get Started</a>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <main class="flex-1">
+
+            <!-- SECTION 1 — COURSE DISCOVERY HERO -->
+            <section class="relative bg-navy-surface overflow-hidden">
+                <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-section-sm md:py-section-md">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+                        <!-- Left Discovery Column -->
+                        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+                            <div
+                                class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-1.5 rounded-full bg-navy-surface-elevated border border-navy-on-surface/20">
+                                <span class="w-2 h-2 rounded-full bg-lavender" aria-hidden="true"></span>
+                                <span id="hero-availability-badge"
+                                    class="font-label text-label-md text-navy-on-surface tabular-nums"
+                                    data-design-text-token="label-md">
+                                    6 Sample Programmes Listed · MBA &amp; Postgraduate Diplomas
+                                </span>
+                            </div>
+
+                            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-navy-on-surface text-balance"
+                                data-design-text-token="display-lg">
+                                Find the Right Programme for Your Next Step
+                            </h1>
+
+                            <p class="font-body text-body-lg text-navy-on-surface-muted max-w-2xl text-pretty"
+                                data-design-text-token="body-lg">
+                                Explore MBA and Postgraduate Diploma programmes designed to help you develop your
+                                knowledge, strengthen your expertise and move towards your professional goals.
+                            </p>
+
+                            <!-- Prominent Search Field -->
+                            <form onsubmit="event.preventDefault(); applyHeroSearch();"
+                                class="flex flex-col sm:flex-row gap-gutter-sm mt-gutter-xs">
+                                <div class="relative flex-1">
+                                    <span
+                                        class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-title-md text-light-outline pointer-events-none"
+                                        aria-hidden="true">search</span>
+                                    <input id="hero-search-input" type="search"
+                                        aria-label="Search by programme, subject or institution"
+                                        placeholder="Search by programme, subject or institution..."
+                                        class="w-full rounded-full border border-navy-on-surface/20 bg-light-surface-container-lowest pl-11 pr-4 py-3.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-lavender focus:ring-2 focus:ring-lavender/30">
+                                </div>
+                                <button type="submit"
+                                    class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors shrink-0">
+                                    <span data-design-text-token="label-lg">Browse Programmes</span>
+                                    <span class="material-symbols-outlined text-title-md"
+                                        aria-hidden="true">arrow_forward</span>
+                                </button>
+                            </form>
+
+                            <!-- Qualification Shortcuts -->
+                            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+                                <span
+                                    class="font-label text-label-sm uppercase tracking-wider text-navy-on-surface-muted mr-1"
+                                    data-design-text-token="label-sm">Shortcuts:</span>
+                                <button type="button" onclick="quickQualFilter(&#39;all&#39;)"
+                                    class="hero-qual-btn px-gutter-md py-1.5 rounded-full bg-lavender text-light-primary font-label text-label-md transition-colors">
+                                    All Programmes
+                                </button>
+                                <button type="button" onclick="quickQualFilter(&#39;MBA&#39;)"
+                                    class="hero-qual-btn px-gutter-md py-1.5 rounded-full bg-navy-surface-elevated text-navy-on-surface border border-navy-on-surface/25 font-label text-label-md hover:border-lavender transition-colors">
+                                    MBA
+                                </button>
+                                <button type="button" onclick="quickQualFilter(&#39;Postgraduate Diploma&#39;)"
+                                    class="hero-qual-btn px-gutter-md py-1.5 rounded-full bg-navy-surface-elevated text-navy-on-surface border border-navy-on-surface/25 font-label text-label-md hover:border-lavender transition-colors">
+                                    Postgraduate Diploma
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right Editorial Visual -->
+                        <div class="lg:col-span-5">
+                            <div
+                                class="rounded-xl overflow-hidden border border-navy-on-surface/15 bg-navy-surface-elevated shadow-xl">
+                                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXXgPvrKpIDy6yT2VYwdGiN_j_C8kX_FHNc2NPZBfk5N_FKUlilyJpXhMpobOOll2ULdWfx2Gn-FwZAuqR7L5RjK3po5iFRDUM2IiW4D8oB9-FMlUUHZ8ZFzAYCVX04ERKnwr1-KOvU9xr5-We5Ckb689L9Gwaw9t7vvJYTF6E5EteeJ8Hrt0L_e17LBcmkql_acRz8NCvR8r-D92txP4s1qtFENID_hsuTJf35HFYKtU6iYdKyjviII06XTY"
+                                    alt="Postgraduate learners collaborating with laptops and course materials in a sunlit university library atrium"
+                                    class="w-full aspect-[4/3] object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2 — EXPLORE BY YOUR GOAL -->
+            <section class="bg-light-surface border-b border-light-outline-variant/60 py-section-md">
+                <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg">
+                    <div class="max-w-2xl mb-gutter-xl">
+                        <span
+                            class="inline-flex px-3 py-1 rounded-full bg-lavender-soft text-light-primary font-label text-label-md mb-gutter-sm"
+                            data-design-text-token="label-md">
+                            Explore by Your Goal
+                        </span>
+                        <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface text-balance"
+                            data-design-text-token="display-md">
+                            Discover Programmes Aligned With Your Direction.
+                        </h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+                        <article
+                            class="cat-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/70 overflow-hidden flex flex-col justify-between">
+                            <div>
+                                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDK7zAfe_qldHdUwH08aMUgdH9_P9w1H0KdgRAX0JFZ_BN6fcoQiLFbJCvKF6FjDtd577MRWvX9yCSKrupjxMO1lufWXZnCmpY1pvB1uEzrB1G8uH1CYznOZ1k93Uwydna40ELmqIp9so1pKucHU3a5JgSrTjIq1-BVe49aoO5IjFpSNHk-eZVPz2csxmtndHfifgMmLeIFhnZjdBC50nucP8O-3rVNWW5MA-B-iVjdwiDCKKHqtH-wdg"
+                                    alt="Working professional advancing leadership skills"
+                                    class="w-full h-40 object-cover">
+                                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                                    <h3 class="font-headline text-headline-sm text-light-on-surface"
+                                        data-design-text-token="headline-sm">Advance My Career</h3>
+                                    <p class="font-body text-body-sm text-light-on-surface-variant"
+                                        data-design-text-token="body-sm">Broaden management fluency and prepare for
+                                        wider leadership responsibilities.</p>
+                                </div>
+                            </div>
+                            <div class="px-gutter-md pb-gutter-md">
+                                <button type="button" onclick="quickQualFilter(&#39;MBA&#39;)"
+                                    class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:underline">
+                                    <span>Explore MBA paths</span>
+                                    <span class="material-symbols-outlined text-title-md"
+                                        aria-hidden="true">arrow_forward</span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <article
+                            class="cat-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/70 overflow-hidden flex flex-col justify-between">
+                            <div>
+                                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvg1HII2vxk4f1ec99mGIfo2Ab_A0fB--hSVQvu8VSUDg1jKWENrLgQpRagZ-pjt9C2I_2PWqYv3fNgE7E-LRPPOrj0b3ekV315og7idDnyZeDvowPhuPcOeYqwR_4Z3pk_ILq-AHJPCGHze9ynPcsd56Bst29rCN49PIKrC81xCERokLohTlSREdYQbkpITrM4pMf4diErCuHm2OXvvYBl3GlNtgfbzv_HyD9RNcClCtjV34rViWVXg"
+                                    alt="University graduate pursuing postgraduate qualification"
+                                    class="w-full h-40 object-cover">
+                                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                                    <h3 class="font-headline text-headline-sm text-light-on-surface"
+                                        data-design-text-token="headline-sm">Earn a Qualification</h3>
+                                    <p class="font-body text-body-sm text-light-on-surface-variant"
+                                        data-design-text-token="body-sm">Complete a structured postgraduate degree or
+                                        diploma from a partner institution.</p>
+                                </div>
+                            </div>
+                            <div class="px-gutter-md pb-gutter-md">
+                                <button type="button" onclick="quickQualFilter(&#39;all&#39;)"
+                                    class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:underline">
+                                    <span>View all qualifications</span>
+                                    <span class="material-symbols-outlined text-title-md"
+                                        aria-hidden="true">arrow_forward</span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <article
+                            class="cat-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/70 overflow-hidden flex flex-col justify-between">
+                            <div>
+                                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA7SEGHNmqoCy6drR2m8pKCCL3R8YCFB5HB0g3V9Eqd0ZHHf00V9Rlv_R2YOfuc9wSt34gE6DG21XO9QTWz2TmAQUoEX5w3UVvu00-P-8Di4G0A6-3aiKKkZuz4-ZMRuHCQHO6RfcsmLbMFNwq-NAzWW0sWgQ6oS7rEEjQHsuiAm_vtcg25rCHlZ6N54aqTyc3AcyAYEva0sDKGaxFJz79r4QGGX2ZvlNugeK_lOQ_j77--4i5xMAXMLvQ2CP2h"
+                                    alt="Specialist analytics and technical learning" class="w-full h-40 object-cover">
+                                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                                    <h3 class="font-headline text-headline-sm text-light-on-surface"
+                                        data-design-text-token="headline-sm">Build a Specialisation</h3>
+                                    <p class="font-body text-body-sm text-light-on-surface-variant"
+                                        data-design-text-token="body-sm">Focus on analytics, fintech, cloud systems, or
+                                        AI business applications.</p>
+                                </div>
+                            </div>
+                            <div class="px-gutter-md pb-gutter-md">
+                                <button type="button" onclick="quickQualFilter(&#39;Postgraduate Diploma&#39;)"
+                                    class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:underline">
+                                    <span>Explore Diplomas</span>
+                                    <span class="material-symbols-outlined text-title-md"
+                                        aria-hidden="true">arrow_forward</span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <article
+                            class="cat-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/70 overflow-hidden flex flex-col justify-between">
+                            <div>
+                                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZ1XyiIy8dMTOMUFyOw4JYRUOCFRQCY-rt_-YWdIf5Us_GiS7UE3lUaUs1dHV-QMQajCCSeOchZB7oivO4sWk_kfWrF5Zmd7O3gWsxCQsYuKOCi4QjleLqHLvqAbr3Xp8WEXwfbVIdkB_UADr7087cWYnEC93qnHiPTTK3jefRdJV5sYkrLLeideBdctQAjKvh1MzMWiGZrxaW8sTDhYJPt0Cp11bSHFOLhr5Acg-_ud1GqZYziVrwozQfhZKe3ac"
+                                    alt="Flexible online and blended study setup" class="w-full h-40 object-cover">
+                                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                                    <h3 class="font-headline text-headline-sm text-light-on-surface"
+                                        data-design-text-token="headline-sm">Study Flexibly</h3>
+                                    <p class="font-body text-body-sm text-light-on-surface-variant"
+                                        data-design-text-token="body-sm">Balance live faculty sessions and recorded
+                                        study alongside full-time work.</p>
+                                </div>
+                            </div>
+                            <div class="px-gutter-md pb-gutter-md">
+                                <button type="button" onclick="quickModeFilter(&#39;Online / Blended&#39;)"
+                                    class="inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:underline">
+                                    <span>Filter flexible modes</span>
+                                    <span class="material-symbols-outlined text-title-md"
+                                        aria-hidden="true">arrow_forward</span>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3 — FEATURED PROGRAMMES CAROUSEL -->
+            <section id="featured-section"
+                class="bg-light-surface-container-low border-b border-light-outline-variant/60 py-section-md">
+                <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-xl">
+                        <div>
+                            <span
+                                class="inline-flex px-3 py-1 rounded-full bg-lavender-soft text-light-primary font-label text-label-md mb-gutter-sm"
+                                data-design-text-token="label-md">
+                                Featured Programmes
+                            </span>
+                            <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface text-balance"
+                                data-design-text-token="display-md">
+                                Highlighted Academic Pathways.
+                            </h2>
+                        </div>
+
+                        <!-- Accessible Carousel Controls -->
+                        <div class="flex items-center gap-gutter-sm">
+                            <button id="carousel-prev" type="button" aria-label="Previous featured programme"
+                                class="w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors">
+                                <span class="material-symbols-outlined text-title-lg"
+                                    aria-hidden="true">arrow_back</span>
+                            </button>
+                            <button id="carousel-next" type="button" aria-label="Next featured programme"
+                                class="w-11 h-11 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors">
+                                <span class="material-symbols-outlined text-title-lg"
+                                    aria-hidden="true">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Featured Slide Card -->
+                    <div
+                        class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/70 overflow-hidden shadow-sm">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                            <div class="lg:col-span-6 relative min-h-64">
+                                <img id="feat-img"
+                                    src="https://lh3.googleusercontent.com/aida/ALJJyrCyNsyX7qAQqV2_Xs8A_RAvdgo3C0KdSVZ37kJRadsDJ7PDB3Rhb1ynoOlc-BfFjNhERkiORG8Y8nVvNZHikbYzFpjMd51zczUv1XQt8X54-NsCM8w6jLdTJ4F1j0cvpqwT7fXqD35XllwmxYUoW6DocgLnqEfwwAsyYLSMMX8xwBa2n-U5snTiYU9tCDP5sK_s3nGoew_rwBVnDJLZYvu9P4VfPRTu3Ixkb2ZcGAyeip1M3C3cUfLaKg"
+                                    alt="Master of Business Administration (MBA)"
+                                    class="w-full h-full object-cover min-h-64">
+                            </div>
+                            <div
+                                class="lg:col-span-6 p-gutter-lg md:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+                                <div class="flex flex-col gap-gutter-sm">
+                                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                                        <span id="feat-qual"
+                                            class="px-3 py-1 rounded-full bg-lavender-soft text-light-primary font-label text-label-md"
+                                            data-design-text-token="label-md">MBA · Postgraduate Degree</span>
+                                        <span id="feat-inst"
+                                            class="font-label text-label-md text-light-on-surface-variant"
+                                            data-design-text-token="label-md">[Partner Institution — Editable]</span>
+                                    </div>
+                                    <h3 id="feat-title"
+                                        class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface"
+                                        data-design-text-token="headline-lg">
+                                        Master of Business Administration (MBA)
+                                    </h3>
+                                    <p id="feat-desc" class="font-body text-body-lg text-light-on-surface-variant"
+                                        data-design-text-token="body-lg">
+                                        Build the knowledge, strategic thinking and practical capabilities required to
+                                        understand modern business and management.
+                                    </p>
+                                </div>
+
+                                <div class="flex flex-col gap-gutter-md">
+                                    <dl
+                                        class="grid grid-cols-2 gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-low">
+                                        <div>
+                                            <dt class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant"
+                                                data-design-text-token="label-sm">Duration</dt>
+                                            <dd id="feat-duration"
+                                                class="font-title text-title-md text-light-on-surface tabular-nums"
+                                                data-design-text-token="title-md">24 Months (Sample)</dd>
+                                        </div>
+                                        <div>
+                                            <dt class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant"
+                                                data-design-text-token="label-sm">Learning Mode</dt>
+                                            <dd id="feat-mode" class="font-title text-title-md text-light-on-surface"
+                                                data-design-text-token="title-md">Online / Blended (Editable)</dd>
+                                        </div>
+                                    </dl>
+
+                                    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                                        <a id="feat-link" href="../skillspath-course-detail/SkillsPathCourseDetail.html"
+                                            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+                                            <span data-design-text-token="label-lg">View Programme</span>
+                                            <span class="material-symbols-outlined text-title-md"
+                                                aria-hidden="true">arrow_forward</span>
+                                        </a>
+
+                                        <!-- Pagination Dots -->
+                                        <div id="carousel-dots" class="flex items-center gap-2" role="tablist"
+                                            aria-label="Featured programme slides">
+                                            <button type="button" data-slide="0" aria-label="Slide 1"
+                                                aria-selected="true"
+                                                class="w-8 h-2.5 rounded-full bg-light-primary transition-all"></button>
+                                            <button type="button" data-slide="1" aria-label="Slide 2"
+                                                aria-selected="false"
+                                                class="w-2.5 h-2.5 rounded-full bg-light-outline-variant hover:bg-light-primary/50 transition-all"></button>
+                                            <button type="button" data-slide="2" aria-label="Slide 3"
+                                                aria-selected="false"
+                                                class="w-2.5 h-2.5 rounded-full bg-light-outline-variant hover:bg-light-primary/50 transition-all"></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4 & 5 — MAIN PROGRAMME CATALOGUE & PREMIUM COURSE CARDS -->
+            <section id="catalogue-section"
+                class="bg-light-surface border-b border-light-outline-variant/60 py-section-md">
+                <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+                        <div class="max-w-2xl">
+                            <span
+                                class="inline-flex px-3 py-1 rounded-full bg-lavender-soft text-light-primary font-label text-label-md mb-gutter-sm"
+                                data-design-text-token="label-md">
+                                Programme Directory
+                            </span>
+                            <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface text-balance mb-gutter-xs"
+                                data-design-text-token="display-md">
+                                Explore All Programmes
+                            </h2>
+                            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty"
+                                data-design-text-token="body-lg">
+                                Discover programmes that match your interests, qualifications and learning preferences.
+                            </p>
+                        </div>
+
+                        <!-- Mobile Filter Slide-out Trigger -->
+                        <button id="open-mobile-filters" type="button"
+                            class="lg:hidden inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-light-on-surface">
+                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+                            <span>Filters</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+                        <!-- Filter Sidebar (Desktop) & Slide-out Drawer (Mobile) -->
+                        <aside id="filter-sidebar"
+                            class="hidden lg:block lg:col-span-4 xl:col-span-3 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/70 p-gutter-lg">
+                            <div
+                                class="flex items-center justify-between pb-gutter-md mb-gutter-md border-b border-light-outline-variant/50">
+                                <h3 class="font-headline text-headline-sm text-light-on-surface"
+                                    data-design-text-token="headline-sm">Filters</h3>
+                                <button type="button" onclick="clearAllFilters()"
+                                    class="font-label text-label-md text-light-primary hover:underline">Clear
+                                    all</button>
+                            </div>
+
+                            <div class="flex flex-col gap-gutter-md">
+                                <div>
+                                    <label for="f-qual"
+                                        class="block font-label text-label-md text-light-on-surface mb-1">Qualification</label>
+                                    <select id="f-qual"
+                                        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                                        <option value="all">All Qualifications</option>
+                                        <option value="MBA">MBA</option>
+                                        <option value="Postgraduate Diploma">Postgraduate Diploma</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="f-spec"
+                                        class="block font-label text-label-md text-light-on-surface mb-1">Subject /
+                                        Specialisation</label>
+                                    <select id="f-spec"
+                                        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                                        <option value="all">All Specialisations</option>
+                                        <option value="General Management">General Management</option>
+                                        <option value="Finance &amp; Fintech">Finance &amp; Fintech</option>
+                                        <option value="Business Analytics">Business Analytics</option>
+                                        <option value="AI &amp; Digital Strategy">AI &amp; Digital Strategy</option>
+                                        <option value="Cloud &amp; Operations">Cloud &amp; Operations</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="f-inst"
+                                        class="block font-label text-label-md text-light-on-surface mb-1">Institution</label>
+                                    <select id="f-inst"
+                                        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                                        <option value="all">All Institutions</option>
+                                        <option value="[Partner Institution — Editable]">[Partner Institution —
+                                            Editable]</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="f-mode"
+                                        class="block font-label text-label-md text-light-on-surface mb-1">Learning
+                                        Mode</label>
+                                    <select id="f-mode"
+                                        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                                        <option value="all">All Modes</option>
+                                        <option value="Online / Blended">Online / Blended</option>
+                                        <option value="Online">Online</option>
+                                        <option value="Details to be confirmed">Details to be confirmed</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="f-dur"
+                                        class="block font-label text-label-md text-light-on-surface mb-1">Duration</label>
+                                    <select id="f-dur"
+                                        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                                        <option value="all">Any Duration</option>
+                                        <option value="24 Months">24 Months</option>
+                                        <option value="12 Months">12 Months</option>
+                                        <option value="Details to be confirmed">Details to be confirmed</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="f-fee"
+                                        class="block font-label text-label-md text-light-on-surface mb-1">Fee
+                                        Availability</label>
+                                    <select id="f-fee"
+                                        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                                        <option value="all">All Programmes</option>
+                                        <option value="configured">Configured Sample Fee Listed</option>
+                                        <option value="tbc">Details to be confirmed</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="f-elig"
+                                        class="block font-label text-label-md text-light-on-surface mb-1">Eligibility</label>
+                                    <select id="f-elig"
+                                        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                                        <option value="all">Any</option>
+                                        <option value="Bachelor&#39;s degree">Bachelor&#39;s degree</option>
+                                        <option value="Details to be confirmed">Details to be confirmed</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="f-intake"
+                                        class="block font-label text-label-md text-light-on-surface mb-1">Intake</label>
+                                    <select id="f-intake"
+                                        class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                                        <option value="all">All Intakes</option>
+                                        <option value="July 2027 (Sample)">July 2027 (Sample)</option>
+                                        <option value="Details to be confirmed">Details to be confirmed</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </aside>
+
+                        <!-- Results Area -->
+                        <div class="lg:col-span-8 xl:col-span-9 flex flex-col gap-gutter-md">
+                            <!-- Top Toolbar: Search, Sort, Count -->
+                            <div
+                                class="rounded-xl bg-light-surface-container-low border border-light-outline-variant/60 p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                                <div class="relative flex-1">
+                                    <span
+                                        class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-title-md text-light-outline pointer-events-none"
+                                        aria-hidden="true">search</span>
+                                    <input id="cat-search-input" type="search" aria-label="Filter programmes by keyword"
+                                        placeholder="Filter by programme, subject or institution..."
+                                        class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-4 py-2.5 font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-light-primary">
+                                </div>
+
+                                <div class="flex items-center justify-between sm:justify-end gap-gutter-md shrink-0">
+                                    <span id="results-count"
+                                        class="font-label text-label-md text-light-on-surface-variant tabular-nums"
+                                        data-design-text-token="label-md">Showing 6 programmes</span>
+                                    <div class="flex items-center gap-2">
+                                        <label for="cat-sort"
+                                            class="font-label text-label-sm text-light-on-surface-variant">Sort:</label>
+                                        <select id="cat-sort"
+                                            class="rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-label text-label-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                                            <option value="recommended">Recommended</option>
+                                            <option value="name">Programme Name</option>
+                                            <option value="duration">Duration</option>
+                                            <option value="fee">Fee</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Active Filter Chips -->
+                            <div id="active-filter-chips" hidden class="flex flex-wrap items-center gap-gutter-sm">
+                            </div>
+
+                            <!-- Course Cards Grid -->
+                            <div id="course-cards-grid"
+                                class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch"></div>
+
+                            <!-- Empty Results State -->
+                            <div id="empty-results" hidden
+                                class="rounded-xl bg-light-surface-container-low border border-light-outline-variant/70 p-section-sm text-center flex flex-col items-center gap-gutter-md">
+                                <span
+                                    class="w-12 h-12 rounded-full bg-lavender-soft text-light-primary flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-headline-md"
+                                        aria-hidden="true">search_off</span>
+                                </span>
+                                <div>
+                                    <h3 class="font-headline text-headline-sm text-light-on-surface"
+                                        data-design-text-token="headline-sm">No matching programmes found</h3>
+                                    <p class="font-body text-body-md text-light-on-surface-variant mt-1"
+                                        data-design-text-token="body-md">Try adjusting your search keywords or clearing
+                                        active filters to view all available programmes.</p>
+                                </div>
+                                <button type="button" onclick="clearAllFilters()"
+                                    class="px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+                                    Clear All Filters
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 7 — HELP ME CHOOSE -->
+            <section id="help-choose"
+                class="bg-light-surface-container-low border-b border-light-outline-variant/60 py-section-md">
+                <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg">
+                    <div class="max-w-2xl mb-gutter-xl">
+                        <span
+                            class="inline-flex px-3 py-1 rounded-full bg-lavender-soft text-light-primary font-label text-label-md mb-gutter-sm"
+                            data-design-text-token="label-md">
+                            Simple Programme Finder
+                        </span>
+                        <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface text-balance mb-gutter-xs"
+                            data-design-text-token="display-md">
+                            Not Sure Which Programme Is Right for You?
+                        </h2>
+                        <p class="font-body text-body-lg text-light-on-surface-variant text-pretty"
+                            data-design-text-token="body-lg">
+                            Select three preferences below to filter matching programmes from our catalogue.
+                        </p>
+                    </div>
+
+                    <div
+                        class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/70 p-gutter-lg md:p-gutter-xl">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg mb-gutter-lg">
+                            <div>
+                                <span class="font-label text-label-sm uppercase tracking-wider text-light-primary"
+                                    data-design-text-token="label-sm">Step 1</span>
+                                <label for="finder-qual"
+                                    class="block font-title text-title-md text-light-on-surface mt-1 mb-2">Choose your
+                                    qualification</label>
+                                <select id="finder-qual"
+                                    class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                                    <option value="all">Any Qualification</option>
+                                    <option value="MBA">MBA</option>
+                                    <option value="Postgraduate Diploma">Postgraduate Diploma</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <span class="font-label text-label-sm uppercase tracking-wider text-light-primary"
+                                    data-design-text-token="label-sm">Step 2</span>
+                                <label for="finder-interest"
+                                    class="block font-title text-title-md text-light-on-surface mt-1 mb-2">Select your
+                                    area of interest</label>
+                                <select id="finder-interest"
+                                    class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                                    <option value="all">Any Area of Interest</option>
+                                    <option value="General Management">General Management</option>
+                                    <option value="Finance &amp; Fintech">Finance &amp; Fintech</option>
+                                    <option value="Business Analytics">Business Analytics</option>
+                                    <option value="AI &amp; Digital Strategy">AI &amp; Digital Strategy</option>
+                                    <option value="Cloud &amp; Operations">Cloud &amp; Operations</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <span class="font-label text-label-sm uppercase tracking-wider text-light-primary"
+                                    data-design-text-token="label-sm">Step 3</span>
+                                <label for="finder-mode"
+                                    class="block font-title text-title-md text-light-on-surface mt-1 mb-2">Preferred
+                                    learning mode</label>
+                                <select id="finder-mode"
+                                    class="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                                    <option value="all">Any Learning Mode</option>
+                                    <option value="Online / Blended">Online / Blended</option>
+                                    <option value="Online">Online</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div
+                            class="rounded-lg bg-light-surface-container-low border border-light-outline-variant/50 p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                            <div>
+                                <span
+                                    class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant"
+                                    data-design-text-token="label-sm">Matching Programmes</span>
+                                <p id="finder-result-text" class="font-title text-title-md text-light-on-surface mt-0.5"
+                                    data-design-text-token="title-md">6 programmes match your current selection.</p>
+                            </div>
+                            <button type="button" onclick="applyFinderToCatalog()"
+                                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors shrink-0">
+                                <span>Show in Catalogue</span>
+                                <span class="material-symbols-outlined text-title-md"
+                                    aria-hidden="true">arrow_upward</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 8 — ADMISSIONS SUPPORT -->
+            <section id="admissions-support"
+                class="bg-light-surface border-b border-light-outline-variant/60 py-section-md">
+                <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg">
+                    <div
+                        class="rounded-xl bg-navy-surface text-navy-on-surface overflow-hidden border border-navy-on-surface/15">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+                            <div class="lg:col-span-7 p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+                                <span
+                                    class="inline-flex self-start px-3 py-1 rounded-full bg-navy-surface-elevated text-lavender border border-navy-on-surface/20 font-label text-label-md"
+                                    data-design-text-token="label-md">
+                                    Admissions Support
+                                </span>
+                                <h2 class="font-headline text-display-md-mobile md:text-display-md text-navy-on-surface text-balance"
+                                    data-design-text-token="display-md">
+                                    Have Questions Before You Apply?
+                                </h2>
+                                <p class="font-body text-body-lg text-navy-on-surface-muted max-w-xl text-pretty"
+                                    data-design-text-token="body-lg">
+                                    Speak with an admissions advisor for guidance on programme structure, eligibility
+                                    criteria, or application steps.
+                                </p>
+                                <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                                    <button type="button" onclick="openAdvisorModal()"
+                                        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors w-full sm:w-auto">
+                                        <span class="material-symbols-outlined text-title-md"
+                                            aria-hidden="true">support_agent</span>
+                                        <span>Talk to an Advisor</span>
+                                    </button>
+                                    <a href="../skillspath-admission/SkillsPathAdmissionPage.html"
+                                        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-navy-surface-elevated text-navy-on-surface border border-navy-on-surface/30 font-label text-label-lg hover:border-lavender transition-colors w-full sm:w-auto">
+                                        <span>Explore Admission Process</span>
+                                        <span class="material-symbols-outlined text-title-md"
+                                            aria-hidden="true">arrow_forward</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5 h-full">
+                                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCvisWN2VVoagtiyf7TMBfZ0jvsnYvIBtsG6BjxBssi2m_3Pm1nYiNNGxvGOtzaBSlBA2WWjn1QHFWYKP6B-8EUTjnbXfEP6mFe0gb5qaqpwLr8Mog2Z6tIwreX69M0kRFXS0IN0G0xXGFOURvwReQnCZ-HTNqpURIif9avOKc5BpLdC-W360sOvmTX5k7zez_wK52RAPPPiidhu9JIPbHhGEku3cLyUmFL08t2P9g9HNRrqkgsvl-tggM"
+                                    alt="Admissions advisor assisting a prospective learner"
+                                    class="w-full h-64 lg:h-full object-cover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 9 — FAQS -->
+            <section id="faq-section" class="bg-light-surface-container-low py-section-md pb-24">
+                <div class="max-w-4xl mx-auto px-gutter-md md:px-gutter-lg">
+                    <div class="text-center mb-gutter-xl">
+                        <span
+                            class="inline-flex px-3 py-1 rounded-full bg-lavender-soft text-light-primary font-label text-label-md mb-gutter-sm"
+                            data-design-text-token="label-md">
+                            Catalogue FAQs
+                        </span>
+                        <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface text-balance"
+                            data-design-text-token="display-md">
+                            Common Questions About Exploring Programmes.
+                        </h2>
+                    </div>
+
+                    <div id="catalog-faq-list" class="flex flex-col gap-gutter-sm"></div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FLOATING COMPARISON TRAY (SECTION 6) -->
+        <div id="compare-tray" hidden
+            class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-4xl rounded-xl bg-navy-surface text-navy-on-surface border border-navy-on-surface/20 shadow-2xl px-gutter-md py-gutter-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-sm min-w-0">
+                <span id="compare-count-label" class="font-label text-label-md text-lavender shrink-0 tabular-nums">0 /
+                    3 Selected</span>
+                <div id="compare-tray-chips" class="flex flex-wrap items-center gap-1.5 min-w-0"></div>
+            </div>
+            <div class="flex items-center gap-gutter-sm shrink-0">
+                <button type="button" onclick="clearCompare()"
+                    class="px-3 py-2 rounded-full border border-navy-on-surface/25 font-label text-label-md text-navy-on-surface-muted hover:text-navy-on-surface">Clear
+                    All</button>
+                <button type="button" onclick="openCompareModal()"
+                    class="px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors">Compare
+                    Now</button>
+            </div>
+        </div>
+
+        <!-- COMPARISON MODAL (SECTION 6) -->
+        <div id="compare-modal" hidden role="dialog" aria-modal="true" aria-labelledby="compare-modal-title"
+            class="fixed inset-0 z-50 bg-navy-surface/70 backdrop-blur-sm flex items-center justify-center p-gutter-md">
+            <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant max-w-5xl w-full max-h-[921px] flex flex-col shadow-2xl overflow-hidden"
+                data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+                <div
+                    class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/60 flex items-center justify-between gap-gutter-md">
+                    <div>
+                        <h3 id="compare-modal-title" class="font-headline text-headline-md text-light-on-surface"
+                            data-design-text-token="headline-md">Programme Comparison</h3>
+                        <p class="font-body text-body-sm text-light-on-surface-variant"
+                            data-design-text-token="body-sm">Compare up to three programmes side by side. Unconfirmed
+                            fields are marked clearly.</p>
+                    </div>
+                    <div class="flex items-center gap-gutter-sm">
+                        <label
+                            class="inline-flex items-center gap-2 font-label text-label-md text-light-on-surface cursor-pointer">
+                            <input id="highlight-diff-toggle" type="checkbox" checked
+                                class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+                            <span>Highlight differences</span>
+                        </label>
+                        <button type="button" onclick="closeCompareModal()" aria-label="Close comparison"
+                            class="w-9 h-9 rounded-full border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low">
+                            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                        </button>
+                    </div>
+                </div>
+                <div id="compare-table-wrap" class="overflow-auto p-gutter-lg"></div>
+            </div>
+        </div>
+
+        <!-- MOBILE FILTER SLIDE-OUT PANEL -->
+        <div id="mobile-filter-drawer" hidden role="dialog" aria-modal="true" aria-label="Filter programmes"
+            class="fixed inset-0 z-50 bg-navy-surface/60 lg:hidden flex justify-end">
+            <div
+                class="w-full max-w-sm bg-light-surface-container-lowest h-full overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md shadow-2xl">
+                <div class="flex items-center justify-between pb-gutter-md border-b border-light-outline-variant/60">
+                    <h3 class="font-headline text-headline-sm text-light-on-surface">Filter Programmes</h3>
+                    <button id="close-mobile-filters" type="button" aria-label="Close filters"
+                        class="w-9 h-9 rounded-full border border-light-outline-variant flex items-center justify-center">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                    </button>
+                </div>
+                <div id="mobile-filter-mount" class="flex flex-col gap-gutter-md"></div>
+                <div
+                    class="pt-gutter-md border-t border-light-outline-variant/60 flex items-center gap-gutter-sm mt-auto">
+                    <button type="button" onclick="clearAllFilters(); closeMobileDrawer();"
+                        class="flex-1 py-2.5 rounded-full border border-light-outline-variant font-label text-label-lg">Clear
+                        All</button>
+                    <button type="button" onclick="closeMobileDrawer()"
+                        class="flex-1 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">Apply</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADVISOR MODAL -->
+        <div id="advisor-modal" hidden role="dialog" aria-modal="true" aria-labelledby="advisor-modal-title"
+            class="fixed inset-0 z-50 bg-navy-surface/70 backdrop-blur-sm flex items-center justify-center p-gutter-md">
+            <div
+                class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant max-w-md w-full p-gutter-lg shadow-2xl flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                    <h3 id="advisor-modal-title" class="font-headline text-headline-sm text-light-on-surface">Talk to an
+                        Admissions Advisor</h3>
+                    <button type="button" onclick="closeAdvisorModal()" aria-label="Close advisor dialog"
+                        class="w-8 h-8 rounded-full border border-light-outline-variant flex items-center justify-center">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                    </button>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Leave your contact details for sample
+                    advisor callback guidance (placeholder form).</p>
+                <form
+                    onsubmit="event.preventDefault(); document.getElementById(&#39;advisor-confirm&#39;).removeAttribute(&#39;hidden&#39;);"
+                    class="flex flex-col gap-gutter-sm">
+                    <input type="text" required placeholder="Full Name"
+                        class="rounded-lg border border-light-outline-variant px-3 py-2 font-body text-body-sm">
+                    <input type="email" required placeholder="Email Address"
+                        class="rounded-lg border border-light-outline-variant px-3 py-2 font-body text-body-sm">
+                    <button type="submit"
+                        class="mt-2 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">Request
+                        Callback</button>
+                </form>
+                <div id="advisor-confirm" hidden
+                    class="rounded-lg bg-success-soft p-gutter-sm font-body text-body-sm text-success">
+                    Callback request noted (sample placeholder).
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER (EXISTING SKILLSPATH SHELL) -->
+        <footer
+            class="bg-light-surface-container-lowest border-t border-light-outline-variant/70 pt-section-sm pb-gutter-xl">
+            <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg">
+                <div
+                    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl pb-section-sm border-b border-light-outline-variant/50">
+                    <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+                        <a href="../skillsup-homepage/SkillsUpHomepage.html" class="flex items-center gap-gutter-sm">
+                            <span
+                                class="w-8 h-8 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M4 17L10.5 7L14.5 13L20 5" stroke="currentColor" stroke-width="2.4"
+                                        stroke-linecap="round" stroke-linejoin="round"></path>
+                                    <path d="M16 5H20V9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+                                        stroke-linejoin="round"></path>
+                                </svg>
+                            </span>
+                            <span class="font-headline text-headline-sm text-light-on-surface"
+                                data-design-text-token="headline-sm">SkillsPath</span>
+                        </a>
+                        <p class="font-body text-body-md text-light-on-surface-variant max-w-sm"
+                            data-design-text-token="body-md">
+                            Online and hybrid university degrees and postgraduate diplomas designed for working
+                            professionals worldwide.
+                        </p>
+                        <div class="flex items-center gap-gutter-sm">
+                            <a href="../skillspath-admission/SkillsPathAdmissionPage.html" aria-label="LinkedIn"
+                                class="w-9 h-9 rounded-full border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:text-light-primary hover:border-light-primary transition-colors">
+                                <span class="font-label text-label-md" data-design-text-token="label-md">in</span>
+                            </a>
+                            <a href="../skillspath-admission/SkillsPathAdmissionPage.html" aria-label="X"
+                                class="w-9 h-9 rounded-full border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:text-light-primary hover:border-light-primary transition-colors">
+                                <span class="font-label text-label-md" data-design-text-token="label-md">X</span>
+                            </a>
+                            <a href="../skillspath-admission/SkillsPathAdmissionPage.html" aria-label="YouTube"
+                                class="w-9 h-9 rounded-full border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:text-light-primary hover:border-light-primary transition-colors">
+                                <span class="material-symbols-outlined text-title-md"
+                                    aria-hidden="true">play_arrow</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+                        <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                            Explore Programs</h3>
+                        <a href="../skillspath-course-detail/SkillsPathCourseDetail.html"
+                            class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
+                            data-design-text-token="body-sm">Master of Business Administration</a>
+                        <a href="#catalogue-section"
+                            class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
+                            data-design-text-token="body-sm">Digital Finance &amp; Fintech</a>
+                        <a href="#catalogue-section"
+                            class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
+                            data-design-text-token="body-sm">Data Analytics</a>
+                        <a href="#catalogue-section"
+                            class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
+                            data-design-text-token="body-sm">Cloud &amp; DevOps</a>
+                    </div>
+
+                    <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+                        <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                            University Partners</h3>
+                        <a href="../skillsup-universities/SkillsUpUniversities.html"
+                            class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
+                            data-design-text-token="body-sm">Partner Universities</a>
+                        <a href="../skillspath-admission/SkillsPathAdmissionPage.html"
+                            class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
+                            data-design-text-token="body-sm">Admissions</a>
+                    </div>
+
+                    <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+                        <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                            About SkillsPath</h3>
+                        <a href="../skillsup-homepage/SkillsUpHomepage.html#why-skillsup"
+                            class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
+                            data-design-text-token="body-sm">Why SkillsPath</a>
+                        <a href="../skillspath-admission/SkillsPathAdmissionPage.html"
+                            class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
+                            data-design-text-token="body-sm">Admissions Guide</a>
+                        <a href="#faq-section"
+                            class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
+                            data-design-text-token="body-sm">Catalog FAQ</a>
+                    </div>
+
+                    <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+                        <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">
+                            Contact</h3>
+                        <p class="font-body text-body-sm text-light-on-surface-variant"
+                            data-design-text-token="body-sm">admissions@skillspath.edu</p>
+                        <p class="font-body text-body-sm text-light-on-surface-variant"
+                            data-design-text-token="body-sm">[Support Phone Placeholder]</p>
+                    </div>
+                </div>
+
+                <div class="pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+                    <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                        © 2026 SkillsPath. All rights reserved.
+                    </p>
+                    <div class="flex items-center gap-gutter-lg">
+                        <a href="#faq-section"
+                            class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
+                            data-design-text-token="body-sm">Privacy Policy</a>
+                        <a href="#faq-section"
+                            class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary"
+                            data-design-text-token="body-sm">Terms &amp; Conditions</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script
+        data-stitch-original-script="c9752eebdc229a31===../../images/course_exec_mba.jpg|||15eae7411e5f7c45===../../images/homepage_hero_campus.jpg|||5c45b8bb828cc217===../../images/course_fintech.jpg|||9a2d91059fe36925===../../images/course_data_analytics.jpg|||cce644d099e277b4===../../images/course_ai_business.jpg|||8e367416dd0c2fe3===../../images/course_cloud_devops.jpg">
+            // Mobile Nav Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.hasAttribute('hidden');
+                    if (isHidden) {
+                        mobileMenu.removeAttribute('hidden');
+                        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                    } else {
+                        mobileMenu.setAttribute('hidden', '');
+                        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+
+            // Actual Catalogue Data (strictly using SkillsPath project sample values & neutral placeholders)
+            const programmes = [
+                {
+                    id: 'mba-core',
+                    title: 'Master of Business Administration (MBA)',
+                    qualification: 'MBA',
+                    institution: '[Partner Institution — Editable]',
+                    specialisation: 'General Management',
+                    desc: 'Build the knowledge, strategic thinking and practical capabilities required to understand modern business and management.',
+                    duration: '24 Months',
+                    durationMonths: 24,
+                    mode: 'Online / Blended',
+                    feeLabel: '₹1,50,000 (Sample)',
+                    feeValue: 150000,
+                    feeConfigured: true,
+                    eligibility: "Bachelor's degree",
+                    intake: 'July 2027 (Sample)',
+                    image: 'https://lh3.googleusercontent.com/aida/ALJJyrCyNsyX7qAQqV2_Xs8A_RAvdgo3C0KdSVZ37kJRadsDJ7PDB3Rhb1ynoOlc-BfFjNhERkiORG8Y8nVvNZHikbYzFpjMd51zczUv1XQt8X54-NsCM8w6jLdTJ4F1j0cvpqwT7fXqD35XllwmxYUoW6DocgLnqEfwwAsyYLSMMX8xwBa2n-U5snTiYU9tCDP5sK_s3nGoew_rwBVnDJLZYvu9P4VfPRTu3Ixkb2ZcGAyeip1M3C3cUfLaKg',
+                    highlights: 'Management Principles, Financial Management, Business Analytics, Strategic Management, Capstone Project',
+                    url: '../skillspath-course-detail/SkillsPathCourseDetail.html'
+                },
+                {
+                    id: 'mba-exec',
+                    title: 'Executive MBA in Strategic Leadership',
+                    qualification: 'MBA',
+                    institution: '[Partner Institution — Editable]',
+                    specialisation: 'General Management',
+                    desc: 'Designed for experienced professionals developing cross-functional leadership, corporate strategy, and financial decision-making.',
+                    duration: '24 Months',
+                    durationMonths: 24,
+                    mode: 'Online / Blended',
+                    feeLabel: 'Details to be confirmed',
+                    feeValue: 9999999,
+                    feeConfigured: false,
+                    eligibility: 'Details to be confirmed',
+                    intake: 'Details to be confirmed',
+                    image: 'https://lh3.googleusercontent.com/aida/ALJJyrDT0Ym9WXFkWyU3rs-O7Vfwv8quUx-jsQ6HTO4mtOQFeBPPLPjcXR-a4Flruy4ny99lvFbTXWO4hcT663-WRjLa-_1Svb8u6yDngGawTVvMjToBubKoSJmJ7bzlcLJV7YBCOozz31e_PLcU0ugjtYT2CCJGnMukE4xb7w2V1EVLCrEkYmEOnm6ToJE_2w-82dwp44eVvcEErJHZtjKbicRpGVUXSde-NZwKRqKGovSKV3fMWGBzIdxogcKDIhgg',
+                    highlights: 'Strategic Thinking, Organisational Leadership, Corporate Finance, Applied Strategy Project',
+                    url: '../skillspath-course-detail/SkillsPathCourseDetail.html'
+                },
+                {
+                    id: 'pgd-fintech',
+                    title: 'Postgraduate Diploma in Digital Finance & Fintech',
+                    qualification: 'Postgraduate Diploma',
+                    institution: '[Partner Institution — Editable]',
+                    specialisation: 'Finance & Fintech',
+                    desc: 'Explore modern financial systems, digital payments, risk analysis, and financial management frameworks.',
+                    duration: '12 Months',
+                    durationMonths: 12,
+                    mode: 'Online',
+                    feeLabel: 'Details to be confirmed',
+                    feeValue: 9999999,
+                    feeConfigured: false,
+                    eligibility: 'Details to be confirmed',
+                    intake: 'Details to be confirmed',
+                    image: 'https://lh3.googleusercontent.com/aida/ALJJyrA1bhmcK6WV7AtmaM_KL4HUSWCGCku6-CK281kXdai6NWBMnRqtbHINBGw50_gSWq2JMEmXHu_TcaxhEtGjF20Au78tmvcN9bVfcGCZ5V9t4C83HObu6ER20AneCUIe3RVLtMP8h3xxB5R4xOARN5Chd2huuwIFwhUo1ufjb50_-TNZPGfnjcPnF7NhRiDAXP1tyOlsgLdF_d59aZKKpjaHowDoR8A9Ch_DrHSztkXeODYJQ4LE0k8',
+                    highlights: 'Financial Accounting, Digital Banking Foundations, Risk Analysis, Applied Finance Case Study',
+                    url: '../skillspath-course-detail/SkillsPathCourseDetail.html'
+                },
+                {
+                    id: 'pgd-analytics',
+                    title: 'Postgraduate Diploma in Data & Business Analytics',
+                    qualification: 'Postgraduate Diploma',
+                    institution: '[Partner Institution — Editable]',
+                    specialisation: 'Business Analytics',
+                    desc: 'Develop practical skills in data interpretation, business metrics, and evidence-based management decisions.',
+                    duration: '12 Months',
+                    durationMonths: 12,
+                    mode: 'Online / Blended',
+                    feeLabel: 'Details to be confirmed',
+                    feeValue: 9999999,
+                    feeConfigured: false,
+                    eligibility: 'Details to be confirmed',
+                    intake: 'Details to be confirmed',
+                    image: 'https://lh3.googleusercontent.com/aida/ALJJyrA7SEGHNmqoCy6drR2m8pKCCL3R8YCFB5HB0g3V9Eqd0ZHHf00V9Rlv_R2YOfuc9wSt34gE6DG21XO9QTWz2TmAQUoEX5w3UVvu00-P-8Di4G0A6-3aiKKkZuz4-ZMRuHCQHO6RfcsmLbMFNwq-NAzWW0sWgQ6oS7rEEjQHsuiAm_vtcg25rCHlZ6N54aqTyc3AcyAYEva0sDKGaxFJz79r4QGGX2ZvlNugeK_lOQ_j77--4i5xMAXMLvQ2CP2h',
+                    highlights: 'Business Analytics, Quantitative Reasoning, KPI Dashboards, Decision Modelling',
+                    url: '../skillspath-course-detail/SkillsPathCourseDetail.html'
+                },
+                {
+                    id: 'pgd-ai',
+                    title: 'Postgraduate Diploma in AI for Business Strategy',
+                    qualification: 'Postgraduate Diploma',
+                    institution: '[Partner Institution — Editable]',
+                    specialisation: 'AI & Digital Strategy',
+                    desc: 'Understand how artificial intelligence tools and digital workflows support strategic planning and operations.',
+                    duration: 'Details to be confirmed',
+                    durationMonths: 99,
+                    mode: 'Online',
+                    feeLabel: 'Details to be confirmed',
+                    feeValue: 9999999,
+                    feeConfigured: false,
+                    eligibility: 'Details to be confirmed',
+                    intake: 'Details to be confirmed',
+                    image: 'https://lh3.googleusercontent.com/aida/ALJJyrDGPSlSM-nwDKx66e8p5I44K7N0CaOHZA7N_GAvd9k3k_6Smcrz0OV-vIR13h71AWdc2muURQCrdzhS55OQjuO3Mk9r-LmcX37v98B-27tumc_BfnV7XPZdJeH0a0Lngm_e6Rfg9pl9MxMzh0giYZjjGvDhfU4xKI6R6UM1vnRe9RZwPimX1zzbBAsctBME2qGZ8Q3ooJj06-ttK9NcZ8JVPVADk05dEDgLQtDRHijBl_CUO_VD00gO2MIMjA',
+                    highlights: 'Digital Strategy, AI Adoption Frameworks, Governance & Ethics, Applied Business Case',
+                    url: '../skillspath-course-detail/SkillsPathCourseDetail.html'
+                },
+                {
+                    id: 'pgd-cloud',
+                    title: 'Postgraduate Diploma in Cloud & Operations Systems',
+                    qualification: 'Postgraduate Diploma',
+                    institution: '[Partner Institution — Editable]',
+                    specialisation: 'Cloud & Operations',
+                    desc: 'Examine scalable digital operations, cloud architecture concepts, and technology project coordination.',
+                    duration: 'Details to be confirmed',
+                    durationMonths: 99,
+                    mode: 'Details to be confirmed',
+                    feeLabel: 'Details to be confirmed',
+                    feeValue: 9999999,
+                    feeConfigured: false,
+                    eligibility: 'Details to be confirmed',
+                    intake: 'Details to be confirmed',
+                    image: 'https://lh3.googleusercontent.com/aida/ALJJyrAPjZk1RSaQ22fVUQ9fYGN25YNPq0g2OqL4-IvwjpzFwvnnobYJwSTRvycZcaejA6lOLLwS0MTVTxtRk-2L03myLviNq6XiE6mU-W2MXDuOVCJGeZS10cEKgBYsDDIFpKFMu8Xq5jPII5xQsJ9SRUFzW6_vSN3-A_jZj7jq98_ELe6SUgRkOTWkD64zd8QpTWtkjrldMjaGyTLXaoP0suaY6qvAchO5cZ_nLjjUfMwG23GoRMH_SfI4KAHAAbY',
+                    highlights: 'Operations Management, Cloud Foundations, Project Coordination, Applied Systems Review',
+                    url: '../skillspath-course-detail/SkillsPathCourseDetail.html'
+                }
+            ];
+
+            // Section 3: Featured Carousel
+            const featuredIds = ['mba-core', 'pgd-fintech', 'pgd-analytics'];
+            let currentSlide = 0;
+
+            function renderSlide(idx) {
+                currentSlide = (idx + featuredIds.length) % featuredIds.length;
+                const item = programmes.find(p => p.id === featuredIds[currentSlide]) || programmes[0];
+                document.getElementById('feat-img').src = item.image;
+                document.getElementById('feat-img').alt = item.title;
+                document.getElementById('feat-qual').textContent = `${item.qualification}`;
+                document.getElementById('feat-inst').textContent = item.institution;
+                document.getElementById('feat-title').textContent = item.title;
+                document.getElementById('feat-desc').textContent = item.desc;
+                document.getElementById('feat-duration').textContent = item.duration;
+                document.getElementById('feat-mode').textContent = item.mode;
+                document.getElementById('feat-link').href = item.url;
+
+                document.querySelectorAll('#carousel-dots button').forEach((dot, dIdx) => {
+                    if (dIdx === currentSlide) {
+                        dot.className = 'w-8 h-2.5 rounded-full bg-light-primary transition-all';
+                        dot.setAttribute('aria-selected', 'true');
+                    } else {
+                        dot.className = 'w-2.5 h-2.5 rounded-full bg-light-outline-variant hover:bg-light-primary/50 transition-all';
+                        dot.setAttribute('aria-selected', 'false');
+                    }
+                });
+            }
+
+            document.getElementById('carousel-prev')?.addEventListener('click', () => renderSlide(currentSlide - 1));
+            document.getElementById('carousel-next')?.addEventListener('click', () => renderSlide(currentSlide + 1));
+            document.querySelectorAll('#carousel-dots button').forEach((dot) => {
+                dot.addEventListener('click', () => renderSlide(Number(dot.getAttribute('data-slide'))));
+            });
+
+            // State: Saved & Compare
+            let savedIds = [];
+            try {
+                savedIds = JSON.parse(localStorage.getItem('skillspath_catalog_saved') || '[]');
+            } catch (e) { }
+            let compareIds = [];
+
+            function toggleSave(id) {
+                if (savedIds.includes(id)) {
+                    savedIds = savedIds.filter(x => x !== id);
+                } else {
+                    savedIds.push(id);
+                }
+                try {
+                    localStorage.setItem('skillspath_catalog_saved', JSON.stringify(savedIds));
+                } catch (e) { }
+                renderCatalogue();
+            }
+
+            function toggleCompare(id) {
+                if (compareIds.includes(id)) {
+                    compareIds = compareIds.filter(x => x !== id);
+                } else {
+                    if (compareIds.length >= 3) {
+                        compareIds.shift();
+                    }
+                    compareIds.push(id);
+                }
+                renderCompareTray();
+                renderCatalogue();
+            }
+
+            function clearCompare() {
+                compareIds = [];
+                renderCompareTray();
+                renderCatalogue();
+            }
+
+            function renderCompareTray() {
+                const tray = document.getElementById('compare-tray');
+                const countEl = document.getElementById('compare-count-label');
+                const chipsEl = document.getElementById('compare-tray-chips');
+                if (!tray) return;
+
+                if (compareIds.length === 0) {
+                    tray.setAttribute('hidden', '');
+                    return;
+                }
+                tray.removeAttribute('hidden');
+                countEl.textContent = `${compareIds.length} / 3 Selected`;
+                chipsEl.innerHTML = compareIds.map(id => {
+                    const p = programmes.find(x => x.id === id);
+                    if (!p) return '';
+                    return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-navy-surface-elevated border border-navy-on-surface/20 font-body text-body-sm text-navy-on-surface">
+          <span>${p.title.split('(')[0].trim()}</span>
+          <button type="button" onclick="toggleCompare('${p.id}')" aria-label="Remove ${p.title} from comparison" class="hover:text-lavender">&times;</button>
+        </span>`;
+                }).join('');
+            }
+
+            function openCompareModal() {
+                if (compareIds.length === 0) return;
+                renderCompareTable();
+                document.getElementById('compare-modal').removeAttribute('hidden');
+            }
+
+            function closeCompareModal() {
+                document.getElementById('compare-modal').setAttribute('hidden', '');
+            }
+
+            document.getElementById('highlight-diff-toggle')?.addEventListener('change', renderCompareTable);
+
+            function renderCompareTable() {
+                const wrap = document.getElementById('compare-table-wrap');
+                const highlight = document.getElementById('highlight-diff-toggle')?.checked;
+                const items = compareIds.map(id => programmes.find(p => p.id === id)).filter(Boolean);
+                if (items.length === 0) {
+                    closeCompareModal();
+                    return;
+                }
+                const rows = [
+                    { label: 'Qualification', key: 'qualification' },
+                    { label: 'Institution', key: 'institution' },
+                    { label: 'Duration', key: 'duration' },
+                    { label: 'Learning Mode', key: 'mode' },
+                    { label: 'Tuition Fee', key: 'feeLabel' },
+                    { label: 'Specialisation', key: 'specialisation' },
+                    { label: 'Eligibility', key: 'eligibility' },
+                    { label: 'Curriculum Highlights', key: 'highlights' }
+                ];
+
+                wrap.innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-light-outline-variant/60">
+              <th class="py-3 pr-4 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant w-44">Attribute</th>
+              ${items.map(p => `
+                <th class="py-3 px-4 align-top min-w-[200px]">
+                  <div class="font-title text-title-md text-light-on-surface">${p.title}</div>
+                  <button type="button" onclick="toggleCompare('${p.id}'); renderCompareTable();" class="mt-1 font-label text-label-sm text-light-primary hover:underline">Remove</button>
+                </th>
+              `).join('')}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => {
+                    const vals = items.map(p => p[r.key]);
+                    const isDiff = highlight && new Set(vals).size > 1;
+                    return `<tr class="border-b border-light-outline-variant/40 ${isDiff ? 'bg-lavender-soft/60' : ''}">
+                <td class="py-3 pr-4 font-label text-label-md text-light-on-surface align-top">${r.label}</td>
+                ${items.map(p => `<td class="py-3 px-4 font-body text-body-sm text-light-on-surface-variant align-top">${p[r.key]}</td>`).join('')}
+              </tr>`;
+                }).join('')}
+          </tbody>
+        </table>
+      `;
+            }
+
+            // Filters & Sorting
+            const filterEls = {
+                search: document.getElementById('cat-search-input'),
+                qual: document.getElementById('f-qual'),
+                spec: document.getElementById('f-spec'),
+                inst: document.getElementById('f-inst'),
+                mode: document.getElementById('f-mode'),
+                dur: document.getElementById('f-dur'),
+                fee: document.getElementById('f-fee'),
+                elig: document.getElementById('f-elig'),
+                intake: document.getElementById('f-intake'),
+                sort: document.getElementById('cat-sort')
+            };
+
+            Object.values(filterEls).forEach(el => {
+                if (el) el.addEventListener('input', renderCatalogue);
+                if (el) el.addEventListener('change', renderCatalogue);
+            });
+
+            function clearAllFilters() {
+                filterEls.search.value = '';
+                filterEls.qual.value = 'all';
+                filterEls.spec.value = 'all';
+                filterEls.inst.value = 'all';
+                filterEls.mode.value = 'all';
+                filterEls.dur.value = 'all';
+                filterEls.fee.value = 'all';
+                filterEls.elig.value = 'all';
+                filterEls.intake.value = 'all';
+                renderCatalogue();
+            }
+
+            function applyHeroSearch() {
+                const val = document.getElementById('hero-search-input').value;
+                filterEls.search.value = val;
+                renderCatalogue();
+                document.getElementById('catalogue-section')?.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            function syncSearchFromNav() {
+                const val = document.getElementById('nav-search-input').value;
+                filterEls.search.value = val;
+                renderCatalogue();
+                document.getElementById('catalogue-section')?.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            function quickQualFilter(qual) {
+                filterEls.qual.value = qual;
+                renderCatalogue();
+                document.getElementById('catalogue-section')?.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            function quickModeFilter(mode) {
+                filterEls.mode.value = mode;
+                renderCatalogue();
+                document.getElementById('catalogue-section')?.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            function renderCatalogue() {
+                const q = (filterEls.search.value || '').trim().toLowerCase();
+                const qual = filterEls.qual.value;
+                const spec = filterEls.spec.value;
+                const inst = filterEls.inst.value;
+                const mode = filterEls.mode.value;
+                const dur = filterEls.dur.value;
+                const fee = filterEls.fee.value;
+                const elig = filterEls.elig.value;
+                const intake = filterEls.intake.value;
+                const sort = filterEls.sort.value;
+
+                let list = programmes.filter(p => {
+                    if (q && !(`${p.title} ${p.specialisation} ${p.institution} ${p.desc}`.toLowerCase().includes(q))) return false;
+                    if (qual !== 'all' && p.qualification !== qual) return false;
+                    if (spec !== 'all' && p.specialisation !== spec) return false;
+                    if (inst !== 'all' && p.institution !== inst) return false;
+                    if (mode !== 'all' && p.mode !== mode) return false;
+                    if (dur !== 'all' && p.duration !== dur) return false;
+                    if (fee === 'configured' && !p.feeConfigured) return false;
+                    if (fee === 'tbc' && p.feeConfigured) return false;
+                    if (elig !== 'all' && p.eligibility !== elig) return false;
+                    if (intake !== 'all' && p.intake !== intake) return false;
+                    return true;
+                });
+
+                if (sort === 'name') list.sort((a, b) => a.title.localeCompare(b.title));
+                if (sort === 'duration') list.sort((a, b) => a.durationMonths - b.durationMonths);
+                if (sort === 'fee') list.sort((a, b) => a.feeValue - b.feeValue);
+
+                document.getElementById('results-count').textContent = `Showing ${list.length} ${list.length === 1 ? 'programme' : 'programmes'}`;
+
+                // Active filter chips
+                const chips = [];
+                if (q) chips.push({ label: `Search: "${q}"`, clear: () => { filterEls.search.value = ''; } });
+                if (qual !== 'all') chips.push({ label: qual, clear: () => { filterEls.qual.value = 'all'; } });
+                if (spec !== 'all') chips.push({ label: spec, clear: () => { filterEls.spec.value = 'all'; } });
+                if (mode !== 'all') chips.push({ label: mode, clear: () => { filterEls.mode.value = 'all'; } });
+                if (dur !== 'all') chips.push({ label: dur, clear: () => { filterEls.dur.value = 'all'; } });
+                if (fee !== 'all') chips.push({ label: fee === 'configured' ? 'Sample Fee Listed' : 'Fee TBC', clear: () => { filterEls.fee.value = 'all'; } });
+                if (elig !== 'all') chips.push({ label: `Eligibility: ${elig}`, clear: () => { filterEls.elig.value = 'all'; } });
+                if (intake !== 'all') chips.push({ label: `Intake: ${intake}`, clear: () => { filterEls.intake.value = 'all'; } });
+
+                const chipsWrap = document.getElementById('active-filter-chips');
+                if (chips.length > 0) {
+                    chipsWrap.removeAttribute('hidden');
+                    chipsWrap.innerHTML = chips.map((c, idx) => `
+          <button type="button" data-chip-idx="${idx}" class="active-chip inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lavender-soft text-light-primary font-label text-label-sm">
+            <span>${c.label}</span>
+            <span aria-hidden="true">&times;</span>
+          </button>
+        `).join('') + `<button type="button" onclick="clearAllFilters()" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary underline ml-1">Clear all</button>`;
+
+                    chipsWrap.querySelectorAll('.active-chip').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            const idx = Number(btn.getAttribute('data-chip-idx'));
+                            chips[idx]?.clear();
+                            renderCatalogue();
+                        });
+                    });
+                } else {
+                    chipsWrap.setAttribute('hidden', '');
+                }
+
+                const grid = document.getElementById('course-cards-grid');
+                const empty = document.getElementById('empty-results');
+
+                if (list.length === 0) {
+                    grid.innerHTML = '';
+                    empty.removeAttribute('hidden');
+                    return;
+                }
+                empty.setAttribute('hidden', '');
+
+                grid.innerHTML = list.map(p => {
+                    const isSaved = savedIds.includes(p.id);
+                    const isCompared = compareIds.includes(p.id);
+                    return `
+          <article class="cat-card rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/70 overflow-hidden flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="relative h-48 overflow-hidden">
+                <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-light-surface-container-lowest/95 text-light-primary border border-light-outline-variant/60 font-label text-label-sm">${p.qualification}</span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-on-surface-variant">${p.institution}</span>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">${p.title}</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant line-clamp-2">${p.desc}</p>
+
+                <dl class="grid grid-cols-2 gap-gutter-sm p-gutter-sm rounded-lg bg-light-surface-container-low mt-gutter-xs">
+                  <div>
+                    <dt class="font-label text-label-sm text-light-on-surface-variant">Duration</dt>
+                    <dd class="font-title text-title-md text-light-on-surface tabular-nums">${p.duration}</dd>
+                  </div>
+                  <div>
+                    <dt class="font-label text-label-sm text-light-on-surface-variant">Mode</dt>
+                    <dd class="font-title text-title-md text-light-on-surface">${p.mode}</dd>
+                  </div>
+                  <div>
+                    <dt class="font-label text-label-sm text-light-on-surface-variant">Specialisation</dt>
+                    <dd class="font-body text-body-sm text-light-on-surface">${p.specialisation}</dd>
+                  </div>
+                  <div>
+                    <dt class="font-label text-label-sm text-light-on-surface-variant">Tuition Fee</dt>
+                    <dd class="font-body text-body-sm text-light-on-surface tabular-nums">${p.feeLabel}</dd>
+                  </div>
+                </dl>
+                <p class="font-body text-body-sm text-light-on-surface-variant"><strong class="text-light-on-surface">Eligibility:</strong> ${p.eligibility}</p>
+              </div>
+            </div>
+
+            <div class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-light-outline-variant/40 flex flex-wrap items-center gap-gutter-sm">
+              <a href="${p.url}" class="flex-1 min-w-[140px] inline-flex items-center justify-center gap-1.5 px-gutter-md py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+                <span>View Details</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+              <button type="button" onclick="toggleSave('${p.id}')" aria-pressed="${isSaved}" class="px-3 py-2.5 rounded-full border ${isSaved ? 'border-light-primary bg-lavender-soft text-light-primary' : 'border-light-outline-variant text-light-on-surface'} font-label text-label-md hover:border-light-primary transition-colors">
+                ${isSaved ? 'Saved' : 'Save'}
+              </button>
+              <button type="button" onclick="toggleCompare('${p.id}')" aria-pressed="${isCompared}" class="px-3 py-2.5 rounded-full border ${isCompared ? 'border-light-primary bg-lavender-soft text-light-primary' : 'border-light-outline-variant text-light-on-surface'} font-label text-label-md hover:border-light-primary transition-colors">
+                ${isCompared ? 'Comparing' : 'Compare'}
+              </button>
+            </div>
+          </article>
+        `;
+                }).join('');
+            }
+
+            // Mobile Filter Drawer
+            const mobileFilterDrawer = document.getElementById('mobile-filter-drawer');
+            const mobileFilterMount = document.getElementById('mobile-filter-mount');
+            const desktopSidebar = document.getElementById('filter-sidebar');
+
+            document.getElementById('open-mobile-filters')?.addEventListener('click', () => {
+                if (mobileFilterMount && desktopSidebar) {
+                    const inner = desktopSidebar.querySelector('.flex.flex-col.gap-gutter-md');
+                    if (inner) mobileFilterMount.appendChild(inner);
+                }
+                mobileFilterDrawer.removeAttribute('hidden');
+            });
+
+            function closeMobileDrawer() {
+                if (mobileFilterMount && desktopSidebar) {
+                    const inner = mobileFilterMount.querySelector('.flex.flex-col.gap-gutter-md');
+                    if (inner) desktopSidebar.appendChild(inner);
+                }
+                mobileFilterDrawer.setAttribute('hidden', '');
+            }
+            document.getElementById('close-mobile-filters')?.addEventListener('click', closeMobileDrawer);
+
+            // Section 7: Help Me Choose Finder
+            const finderQual = document.getElementById('finder-qual');
+            const finderInt = document.getElementById('finder-interest');
+            const finderMode = document.getElementById('finder-mode');
+
+            function updateFinder() {
+                const q = finderQual.value;
+                const s = finderInt.value;
+                const m = finderMode.value;
+                const matches = programmes.filter(p => {
+                    if (q !== 'all' && p.qualification !== q) return false;
+                    if (s !== 'all' && p.specialisation !== s) return false;
+                    if (m !== 'all' && p.mode !== m) return false;
+                    return true;
+                });
+                document.getElementById('finder-result-text').textContent = `${matches.length} ${matches.length === 1 ? 'programme matches' : 'programmes match'} your current selection.`;
+            }
+            [finderQual, finderInt, finderMode].forEach(el => el?.addEventListener('change', updateFinder));
+
+            function applyFinderToCatalog() {
+                filterEls.qual.value = finderQual.value;
+                filterEls.spec.value = finderInt.value;
+                filterEls.mode.value = finderMode.value;
+                renderCatalogue();
+                document.getElementById('catalogue-section')?.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // Advisor Modal
+            function openAdvisorModal() { document.getElementById('advisor-modal').removeAttribute('hidden'); }
+            function closeAdvisorModal() { document.getElementById('advisor-modal').setAttribute('hidden', ''); }
+
+            // Section 9: Catalog FAQs
+            const catalogFaqs = [
+                { q: 'What is the difference between an MBA and a Postgraduate Diploma?', a: 'An MBA is a broader postgraduate degree covering core management disciplines, whereas a Postgraduate Diploma focuses on a specialised subject area. Exact structure varies by programme.' },
+                { q: 'How can I compare programmes?', a: 'Click the Compare button on up to three programme cards to add them to the comparison tray, then select Compare Now to review them side by side.' },
+                { q: 'Where can I find programme eligibility?', a: 'Each programme card displays verified eligibility where available, and full details appear on the respective Course Details page.' },
+                { q: 'How can I check the fee?', a: 'Confirmed tuition fees are shown on the programme card and detailed on the Course Details page. Where fees are not yet published, the card notes "Details to be confirmed".' },
+                { q: 'How do I apply for a programme?', a: 'Open any programme’s Course Details page and select Apply Now to proceed to the SkillsPath Admission Page.' },
+                { q: 'Can I save a programme for later?', a: 'Yes. Select Save on any programme card to shortlist it while you browse and compare options.' }
+            ];
+
+            const faqList = document.getElementById('catalog-faq-list');
+            if (faqList) {
+                faqList.innerHTML = catalogFaqs.map((item, idx) => `
+        <div class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/70 overflow-hidden">
+          <button type="button" class="cat-faq-btn w-full px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low transition-colors" aria-expanded="${idx === 0 ? 'true' : 'false'}" data-faq-id="catfaq-${idx}">
+            <span class="font-title text-title-md text-light-on-surface">${item.q}</span>
+            <span class="material-symbols-outlined text-light-on-surface-variant shrink-0 transition-transform ${idx === 0 ? 'rotate-180' : ''}" aria-hidden="true">expand_more</span>
+          </button>
+          <div id="catfaq-${idx}" ${idx === 0 ? '' : 'hidden'} class="px-gutter-lg pb-gutter-md pt-gutter-xs border-t border-light-outline-variant/40 font-body text-body-md text-light-on-surface-variant">
+            ${item.a}
+          </div>
+        </div>
+      `).join('');
+
+                faqList.querySelectorAll('.cat-faq-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const target = document.getElementById(btn.getAttribute('data-faq-id'));
+                        const icon = btn.querySelector('.material-symbols-outlined');
+                        const expanded = btn.getAttribute('aria-expanded') === 'true';
+                        btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+                        if (expanded) {
+                            target.setAttribute('hidden', '');
+                            icon.classList.remove('rotate-180');
+                        } else {
+                            target.removeAttribute('hidden');
+                            icon.classList.add('rotate-180');
+                        }
+                    });
+                });
+            }
+
+            // Initial render
+            renderCatalogue();
+            updateFinder();
+        </script>
+
+
+</body>
+
+</html>

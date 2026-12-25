@@ -5,7 +5,7 @@ import { ADVISOR_SECTION } from '../data/degree';
 import { PROGRAMS } from '../data/programs';
 import { getFeeListNotice } from '../data/fees.config';
 import { formatCurrencyAmount } from '../services/countryCurrencyService';
-import { coursesService } from '../services/domainServices';
+import { coursesService, usePublishedCourses } from '../services/domainServices';
 import Stepper from './Stepper';
 
 const STORAGE_KEY = 'learnsphere_lead_form_v1';
@@ -106,12 +106,20 @@ export default function LeadForm({
   const [submitError, setSubmitError] = useState('');
   const [receipt, setReceipt] = useState(null);
 
+  const { courses } = usePublishedCourses();
+  const availablePrograms = courses.length > 0 ? courses : PROGRAMS;
+  const programOptions = useMemo(() => {
+    const titles = availablePrograms.map((p) => p.title).filter(Boolean);
+    if (titles.length > 0) return titles;
+    return content.programOptions || [];
+  }, [availablePrograms, content.programOptions]);
+
   // Sync external program selection (e.g. clicking "Apply now" on a program card)
   useEffect(() => {
-    if (defaultProgram && content.programOptions.includes(defaultProgram)) {
+    if (defaultProgram && programOptions.includes(defaultProgram)) {
       setValues((prev) => ({ ...prev, program: defaultProgram }));
     }
-  }, [defaultProgram, content.programOptions]);
+  }, [defaultProgram, programOptions]);
 
   // Persist state in sessionStorage so refreshes never lose entered data
   useEffect(() => {
@@ -136,8 +144,8 @@ export default function LeadForm({
   const canProceed = currentFields.every((field) => !allErrors[field]);
 
   const selectedProgramRecord = useMemo(
-    () => PROGRAMS.find((p) => p.title === values.program) || PROGRAMS[0],
-    [values.program]
+    () => availablePrograms.find((p) => p.title === values.program) || availablePrograms[0],
+    [availablePrograms, values.program]
   );
   const selectedPricing = useMemo(
     () => coursesService.getCoursePriceForCountry(selectedProgramRecord, countryCode),
@@ -407,7 +415,7 @@ export default function LeadForm({
                       aria-describedby={fieldError('program') ? `${baseId}-program-err` : undefined}
                       className={`ls-select${fieldError('program') ? ' is-invalid' : ''}`}
                     >
-                      {content.programOptions.map((option) => (
+                      {programOptions.map((option) => (
                         <option key={option} value={option}>
                           {option}
                         </option>

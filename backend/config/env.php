@@ -63,3 +63,10 @@ function envValue(string $key, ?string $default = null): ?string
 
     return $default;
 }
+
+// Suppress public PHP error output in staging/production environments
+if (in_array(strtolower((string) envValue('APP_ENV', 'development')), ['staging', 'production'], true)) {
+    @ini_set('display_errors', '0');
+    @ini_set('display_startup_errors', '0');
+    @ini_set('log_errors', '1');
+}

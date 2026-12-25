@@ -43,12 +43,12 @@ class LeadModel
         $stmt = $pdo->prepare(
             'INSERT INTO leads (
                 reference_id, user_id, course_id, programme_slug, programme_label,
-                full_name, email, country_code, phone, study_mode, best_time,
-                source, consent_given, ip_address, status
+                full_name, email, country_code, phone, qualification, study_mode, best_time,
+                message, source, consent_given, ip_address, status
              ) VALUES (
                 :reference_id, :user_id, :course_id, :programme_slug, :programme_label,
-                :full_name, :email, :country_code, :phone, :study_mode, :best_time,
-                :source, :consent_given, :ip_address, :status
+                :full_name, :email, :country_code, :phone, :qualification, :study_mode, :best_time,
+                :message, :source, :consent_given, :ip_address, :status
              )'
         );
         $stmt->execute([
@@ -61,8 +61,10 @@ class LeadModel
             ':email' => $data['email'],
             ':country_code' => $data['country_code'],
             ':phone' => $data['phone'],
+            ':qualification' => $data['qualification'] ?? null,
             ':study_mode' => $data['study_mode'],
             ':best_time' => $data['best_time'],
+            ':message' => $data['message'] ?? null,
             ':source' => $data['source'],
             ':consent_given' => $data['consent_given'],
             ':ip_address' => $ipAddress,
@@ -73,6 +75,9 @@ class LeadModel
             'id' => (int) $pdo->lastInsertId(),
             'referenceId' => $referenceId,
             'programme' => $data['programme_label'],
+            'programmeSlug' => $data['programme_slug'],
+            'qualification' => $data['qualification'] ?? null,
+            'message' => $data['message'] ?? null,
             'studyMode' => $data['study_mode'],
             'status' => 'new',
             'savedAt' => gmdate('c'),

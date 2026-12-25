@@ -56,4 +56,27 @@ class ContactModel
             'savedAt' => gmdate('c'),
         ];
     }
+
+    public static function listForUser(PDO $pdo, int $userId): array
+    {
+        $stmt = $pdo->prepare(
+            'SELECT reference_id, full_name, email, subject, message, status, created_at
+             FROM contact_messages
+             WHERE user_id = :user_id
+             ORDER BY id DESC
+             LIMIT 25'
+        );
+        $stmt->execute([':user_id' => $userId]);
+        return array_map(static function (array $row): array {
+            return [
+                'referenceId' => $row['reference_id'],
+                'fullName' => $row['full_name'],
+                'email' => $row['email'],
+                'subject' => $row['subject'],
+                'message' => $row['message'],
+                'status' => $row['status'],
+                'createdAt' => gmdate('c', strtotime((string) $row['created_at']) ?: time()),
+            ];
+        }, $stmt->fetchAll());
+    }
 }

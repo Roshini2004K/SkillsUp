@@ -17,8 +17,8 @@
   --b2-ok-ink: #166534;
   --b2-warn-bg: #fef3c7;
   --b2-warn-ink: #92400e;
-  --b2-display: 'Plus Jakarta Sans', 'Bricolage Grotesque', system-ui, sans-serif;
-  --b2-body: 'Inter', 'Instrument Sans', system-ui, sans-serif;
+  --b2-display: 'Plus Jakarta Sans', sans-serif;
+  --b2-body: 'Plus Jakarta Sans', sans-serif;
 
   background: var(--b2-wash);
   color: var(--b2-ink);

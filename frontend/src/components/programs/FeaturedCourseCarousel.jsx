@@ -122,11 +122,11 @@ function SlideArtwork({ field }) {
           {/* Floating coins */}
           <g className="cp-art-float">
             <circle cx="378" cy="146" r="28" fill="#FFE9B8" stroke="#14122B" strokeWidth="2.5" />
-            <text x="378" y="154" textAnchor="middle" fill="#14122B" fontSize="22" fontWeight="800" fontFamily="Bricolage Grotesque, sans-serif">
+            <text x="378" y="154" textAnchor="middle" fill="#14122B" fontSize="22" fontWeight="800" fontFamily="'Plus Jakarta Sans', sans-serif">
               ₹
             </text>
             <circle cx="350" cy="214" r="22" fill="#DDF5E8" stroke="#14122B" strokeWidth="2.5" />
-            <text x="350" y="221" textAnchor="middle" fill="#12663A" fontSize="17" fontWeight="800" fontFamily="Bricolage Grotesque, sans-serif">
+            <text x="350" y="221" textAnchor="middle" fill="#12663A" fontSize="17" fontWeight="800" fontFamily="'Plus Jakarta Sans', sans-serif">
               %
             </text>
           </g>

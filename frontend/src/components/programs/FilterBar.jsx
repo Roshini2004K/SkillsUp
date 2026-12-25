@@ -1,29 +1,31 @@
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { BUDGET_OPTIONS } from '../../data/programs';
+import { usePublishedCourses } from '../../services/domainServices';
 import { ChevronDownIcon, CloseIcon, SearchIcon } from './Icons';
-
-export const CATEGORY_PILLS = [
-  { id: 'All', label: 'All' },
-  { id: 'Executive MBA', label: 'Executive MBA' },
-  { id: 'MBA Specializations', label: 'MBA Specializations' },
-  { id: 'Postgraduate Diplomas', label: 'Postgraduate Diplomas' },
-  { id: 'Management', label: 'Management' },
-  { id: 'Finance', label: 'Finance' },
-  { id: 'Analytics & AI', label: 'Analytics & AI' },
-  { id: 'Marketing', label: 'Marketing' },
-  { id: 'Technology', label: 'Technology' },
-  { id: 'Hybrid', label: 'Hybrid' },
-];
 
 export const SORT_OPTIONS = [
   { value: 'recommended', label: 'Recommended' },
   { value: 'fee-asc', label: 'Fee: Low to High' },
   { value: 'fee-desc', label: 'Fee: High to Low' },
   { value: 'duration-asc', label: 'Duration: Shortest first' },
-  { value: 'hybrid-first', label: 'Hybrid available first' },
 ];
+
+export function FilterHead() {
+  return (
+    <div className="pg-filter-head">
+      <div className="pg-filter-eyebrow">FIND YOUR DIRECTION</div>
+      <h2 className="pg-filter-heading">Find the Right Program for Your Goals</h2>
+      <p className="pg-filter-sub">
+        Explore academic pathways designed to support your educational and professional
+        development.
+      </p>
+    </div>
+  );
+}
 
 export default function FilterBar({
   category,
+  categories,
   search,
   budget,
   budgetOptions = BUDGET_OPTIONS,
@@ -35,21 +37,55 @@ export default function FilterBar({
   onBudgetChange,
   onSortChange,
   onReset,
+  showHeader = true,
 }) {
+  const { metadata } = usePublishedCourses();
+  const categoryPills = useMemo(() => {
+    if (Array.isArray(categories) && categories.length > 0) return categories;
+    const items = [
+      { id: 'All', label: 'All' },
+      ...metadata.qualifications.map((q) => ({ id: q, label: q })),
+      ...metadata.fields
+        .filter((f) => !metadata.qualifications.includes(f))
+        .map((f) => ({ id: f, label: f })),
+    ];
+    return items;
+  }, [categories, metadata.qualifications, metadata.fields]);
+
+  const pillsRef = useRef(null);
+  const [indicatorStyle, setIndicatorStyle] = useState(null);
+
+  useLayoutEffect(() => {
+    const updateIndicator = () => {
+      const container = pillsRef.current;
+      if (!container) return;
+      const activeEl = container.querySelector('.pg-cat-pill.is-active');
+      if (!activeEl) {
+        setIndicatorStyle(null);
+        return;
+      }
+      setIndicatorStyle({
+        width: `${activeEl.offsetWidth}px`,
+        height: `${activeEl.offsetHeight}px`,
+        transform: `translate3d(${activeEl.offsetLeft}px, ${activeEl.offsetTop}px, 0)`,
+      });
+    };
+
+    updateIndicator();
+    window.addEventListener('resize', updateIndicator);
+    return () => window.removeEventListener('resize', updateIndicator);
+  }, [category, categoryPills]);
+
   return (
     <section className="pg-filter-section" aria-label="Filter programs">
-      <div className="pg-filter-head">
-        <div className="pg-filter-eyebrow">FIND YOUR DIRECTION</div>
-        <h2 className="pg-filter-heading">Find the Right Program for Your Goals</h2>
-        <p className="pg-filter-sub">
-          Explore academic pathways designed to support your educational and professional
-          development.
-        </p>
-      </div>
+      {showHeader && <FilterHead />}
 
       <div className="pg-filter-card">
-        <div className="pg-cat-pills" role="group" aria-label="Program categories">
-          {CATEGORY_PILLS.map((pill) => {
+        <div ref={pillsRef} className="pg-cat-pills" role="group" aria-label="Program categories">
+          {indicatorStyle && (
+            <span className="pg-cat-indicator" aria-hidden="true" style={indicatorStyle} />
+          )}
+          {categoryPills.map((pill) => {
             const isActive = category === pill.id;
             return (
               <button
